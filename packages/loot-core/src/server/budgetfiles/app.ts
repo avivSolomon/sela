@@ -427,10 +427,9 @@ async function createBudget({
       await fs.removeDirRecursively(fs.getBudgetDir(id));
     }
   } else {
-    // Generate budget name if not given
-    if (!budgetName) {
-      budgetName = await uniqueBudgetName();
-    }
+    // Generate budget name if not given; keep a given name unique too
+    // (Sela passes the translated default, e.g. "הכספים שלי")
+    budgetName = await uniqueBudgetName(budgetName || undefined);
 
     id = await idFromBudgetName(budgetName);
   }

@@ -65,10 +65,12 @@ export function BankImportButton({ mix, onChange }: BankImportButtonProps) {
         setPreview({ ...result, fileName: file.name });
       }
     } catch (err) {
+      // the technical reason goes to the console; the user gets a clear message
+      console.error('Bank file import failed', err);
       setError(
-        t('The file could not be read: {{message}}', {
-          message: err instanceof Error ? err.message : String(err),
-        }),
+        t(
+          'The file could not be read. Check that it is the mortgage report from your bank and that it is not password-protected.',
+        ),
       );
     } finally {
       setBusy(false);

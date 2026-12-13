@@ -7,9 +7,11 @@ import {
   SvgCheveronRight,
   SvgCog,
   SvgCreditCard,
+  SvgHome,
   SvgReports,
   SvgStoreFront,
   SvgTag,
+  SvgTime,
   SvgTuning,
   SvgWallet,
 } from '@actual-app/components/icons/v1';
@@ -51,7 +53,8 @@ export function PrimaryButtons() {
       <Item title={t('Budget')} Icon={SvgWallet} to="/budget" />
       <Item title={t('Reports')} Icon={SvgReports} to="/reports" />
       <Item title={t('Schedules')} Icon={SvgCalendar3} to="/schedules" />
-      <Item title={t('Mortgage')} Icon={SvgCreditCard} to="/mortgage" />
+      <Item title={t('Monthly review')} Icon={SvgTime} to="/review" />
+      <Item title={t('Mortgage')} Icon={SvgHome} to="/mortgage" />
       <Item
         title={t('More')}
         Icon={isOpen ? SvgCheveronDown : SvgCheveronRight}

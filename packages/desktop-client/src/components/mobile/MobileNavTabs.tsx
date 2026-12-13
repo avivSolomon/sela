@@ -9,9 +9,11 @@ import {
   SvgAdd,
   SvgCog,
   SvgCreditCard,
+  SvgHome,
   SvgPiggyBank,
   SvgReports,
   SvgStoreFront,
+  SvgTime,
   SvgTuning,
   SvgWallet,
 } from '@actual-app/components/icons/v1';
@@ -122,6 +124,19 @@ export function MobileNavTabs() {
       path: '/schedules',
       style: navTabStyle,
       Icon: SvgCalendar3,
+    },
+    // Sela
+    {
+      name: t('Mortgage'),
+      path: '/mortgage',
+      style: navTabStyle,
+      Icon: SvgHome,
+    },
+    {
+      name: t('Monthly review'),
+      path: '/review',
+      style: navTabStyle,
+      Icon: SvgTime,
     },
     {
       name: t('Payees'),

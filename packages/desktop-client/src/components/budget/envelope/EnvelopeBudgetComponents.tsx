@@ -32,7 +32,10 @@ import type { SheetCellProps } from '#components/table';
 import { useCategoryScheduleGoalTemplateIndicator } from '#hooks/useCategoryScheduleGoalTemplateIndicator';
 import { useFormat } from '#hooks/useFormat';
 import { useNavigate } from '#hooks/useNavigate';
-import { useScheduledCategoryAmount } from '#hooks/useScheduledCategoryAmount';
+import {
+  useScheduledGroupProjection,
+  useScheduledProjection,
+} from '#hooks/useScheduledProjection';
 import { useSheetName } from '#hooks/useSheetName';
 import { useSheetValue } from '#hooks/useSheetValue';
 import { useUndo } from '#hooks/useUndo';
@@ -149,7 +152,77 @@ export const ExpenseGroupMonth = memo(function ExpenseGroupMonth({
   month,
   group,
 }: CategoryGroupMonthProps) {
+  const { t } = useTranslation();
+  const format = useFormat();
   const { id } = group;
+  // Sela: recurring transactions still to come in this group
+  const projection = useScheduledGroupProjection(id, month);
+  const projectionTitle = projection
+    ? t('Includes {{amount}} expected from recurring transactions', {
+        amount: format(projection.expected, 'financial'),
+      })
+    : undefined;
+
+  if (projection) {
+    const cell = {
+      fontWeight: 600,
+      fontStyle: 'italic',
+      ...styles.tnum,
+    } as const;
+    return (
+      <View
+        style={{
+          flex: 1,
+          flexDirection: 'row',
+          backgroundColor: monthUtils.isCurrentMonth(month)
+            ? theme.budgetHeaderCurrentMonth
+            : theme.budgetHeaderOtherMonth,
+        }}
+      >
+        <EnvelopeSheetCell
+          name="budgeted"
+          width="flex"
+          textAlign="right"
+          style={{ fontWeight: 600, ...styles.tnum }}
+          valueProps={{
+            binding: envelopeBudget.groupBudgeted(id),
+            type: 'financial',
+          }}
+        />
+        <Field name="spent" width="flex" style={{ textAlign: 'right' }}>
+          <EnvelopeCellValue
+            binding={envelopeBudget.groupSumAmount(id)}
+            type="financial"
+          >
+            {props => (
+              <span title={projectionTitle}>
+                <CellValueText
+                  {...props}
+                  value={(props.value ?? 0) + projection.expected}
+                  className={css({ ...cell, color: theme.upcomingText })}
+                />
+              </span>
+            )}
+          </EnvelopeCellValue>
+        </Field>
+        <Field
+          name="balance"
+          width="flex"
+          style={{
+            textAlign: 'right',
+            paddingRight: styles.monthRightPadding,
+          }}
+        >
+          <Text
+            title={projectionTitle}
+            style={{ ...cell, ...makeBalanceAmountStyle(projection.projected) }}
+          >
+            {format(projection.projected, 'financial')}
+          </Text>
+        </Field>
+      </View>
+    );
+  }
 
   return (
     <View
@@ -265,10 +338,12 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
 
   const showScheduleIndicator = schedule && scheduleStatus;
 
-  // Sela: standing orders that will still hit this category this month
-  const expectedAmount = useScheduledCategoryAmount(category.id, month);
-  const expectedTitle = expectedAmount
-    ? t('Includes {{amount}} expected from scheduled payments', {
+  // Sela: recurring transactions that will still hit this category, and the
+  // balance they lead to (carried over the coming months like the budget does)
+  const projection = useScheduledProjection(category.id, month);
+  const expectedAmount = projection?.expected ?? 0;
+  const expectedTitle = projection
+    ? t('Includes {{amount}} expected from recurring transactions', {
         amount: format(expectedAmount, 'financial'),
       })
     : undefined;
@@ -492,7 +567,7 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
             type="financial"
           >
             {props =>
-              expectedAmount ? (
+              expectedAmount !== 0 ? (
                 <span title={expectedTitle}>
                   <CellValueText
                     {...props}
@@ -555,9 +630,9 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
             longGoal={envelopeBudget.catLongGoal(category.id)}
             tooltipDisabled={balanceMenuOpen}
           >
-            {expectedAmount
-              ? ({ type, name, value, className }) => {
-                  const projected = (value ?? 0) + expectedAmount;
+            {projection
+              ? ({ type, name, className }) => {
+                  const projected = projection.projected;
                   return (
                     <span title={expectedTitle}>
                       <CellValueText

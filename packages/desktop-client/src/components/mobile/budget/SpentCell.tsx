@@ -17,6 +17,7 @@ import { PrivacyFilter } from '#components/PrivacyFilter';
 import { CellValue } from '#components/spreadsheet/CellValue';
 import { useCategoryScheduleGoalTemplateIndicator } from '#hooks/useCategoryScheduleGoalTemplateIndicator';
 import { useFormat } from '#hooks/useFormat';
+import { useScheduledProjection } from '#hooks/useScheduledProjection';
 import type { Binding } from '#spreadsheet';
 
 import { getColumnWidth, PILL_STYLE } from './BudgetTable';
@@ -47,6 +48,8 @@ export function SpentCell({
       category,
       month,
     });
+  // Sela: recurring transactions still to come this month
+  const expected = useScheduledProjection(category.id, month)?.expected ?? 0;
 
   return (
     <CellValue<'envelope-budget' | 'tracking-budget', 'sum-amount'>
@@ -56,61 +59,66 @@ export function SpentCell({
         categoryName: category.name,
       })}
     >
-      {({ type, value }) => (
-        <>
-          <Button
-            variant="bare"
-            style={{
-              ...PILL_STYLE,
-            }}
-            onPress={onPress}
-            aria-label={t('Show transactions for {{categoryName}} category', {
-              categoryName: category.name,
-            })}
-          >
-            <PrivacyFilter>
-              <AutoTextSize
-                key={value}
-                as={Text}
-                minFontSizePx={6}
-                maxFontSizePx={12}
-                mode="oneline"
+      {({ type, value: posted }) => {
+        const value = (posted ?? 0) + expected;
+        return (
+          <>
+            <Button
+              variant="bare"
+              style={{
+                ...PILL_STYLE,
+              }}
+              onPress={onPress}
+              aria-label={t('Show transactions for {{categoryName}} category', {
+                categoryName: category.name,
+              })}
+            >
+              <PrivacyFilter>
+                <AutoTextSize
+                  key={value}
+                  as={Text}
+                  minFontSizePx={6}
+                  maxFontSizePx={12}
+                  mode="oneline"
+                  style={{
+                    ...styles.tnum,
+                    ...(expected !== 0
+                      ? { fontStyle: 'italic', color: theme.upcomingText }
+                      : makeAmountGrey(value)),
+                    maxWidth: columnWidth,
+                    textAlign: 'right',
+                    fontSize: 12,
+                  }}
+                >
+                  {format(value, type)}
+                </AutoTextSize>
+              </PrivacyFilter>
+            </Button>
+            {schedule && scheduleStatus && (
+              <View
                 style={{
-                  ...styles.tnum,
-                  ...makeAmountGrey(value),
-                  maxWidth: columnWidth,
-                  textAlign: 'right',
-                  fontSize: 12,
+                  position: 'absolute',
+                  right: '-3px',
+                  top: '-5px',
+                  borderRadius: '50%',
+                  color:
+                    scheduleStatus === 'missed'
+                      ? theme.errorText
+                      : scheduleStatus === 'due'
+                        ? theme.warningText
+                        : theme.upcomingText,
                 }}
               >
-                {format(value, type)}
-              </AutoTextSize>
-            </PrivacyFilter>
-          </Button>
-          {schedule && scheduleStatus && (
-            <View
-              style={{
-                position: 'absolute',
-                right: '-3px',
-                top: '-5px',
-                borderRadius: '50%',
-                color:
-                  scheduleStatus === 'missed'
-                    ? theme.errorText
-                    : scheduleStatus === 'due'
-                      ? theme.warningText
-                      : theme.upcomingText,
-              }}
-            >
-              {isScheduleRecurring ? (
-                <SvgArrowsSynchronize width={11} height={11} />
-              ) : (
-                <SvgCalendar3 width={10} height={10} />
-              )}
-            </View>
-          )}
-        </>
-      )}
+                {isScheduleRecurring ? (
+                  <SvgArrowsSynchronize width={11} height={11} />
+                ) : (
+                  <SvgCalendar3 width={10} height={10} />
+                )}
+              </View>
+            )}
+          </>
+        );
+      }}
     </CellValue>
   );
 }

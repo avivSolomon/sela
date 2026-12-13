@@ -1,6 +1,6 @@
 import React from 'react';
 import type { CSSProperties } from 'react';
-import { Trans } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 import { AlignedText } from '@actual-app/components/aligned-text';
 import { Block } from '@actual-app/components/block';
@@ -12,6 +12,7 @@ import { EnvelopeCellValue } from '#components/budget/envelope/EnvelopeBudgetCom
 import { CellValueText } from '#components/spreadsheet/CellValue';
 import { useFormat } from '#hooks/useFormat';
 import type { FormatType } from '#hooks/useFormat';
+import { useScheduledMonthTotal } from '#hooks/useScheduledProjection';
 import { envelopeBudget } from '#spreadsheet/bindings';
 
 /**
@@ -43,11 +44,15 @@ function makeSignedFormatter(
 
 type TotalsListProps = {
   prevMonthName: string;
+  /** Sela: to show the recurring transactions still expected this month */
+  month?: string;
   style?: CSSProperties;
 };
 
-export function TotalsList({ prevMonthName, style }: TotalsListProps) {
+export function TotalsList({ prevMonthName, month, style }: TotalsListProps) {
+  const { t } = useTranslation();
   const format = useFormat();
+  const expectedTotal = useScheduledMonthTotal(month ?? '');
   const signedFormatter = makeSignedFormatter(format);
   const invertedSignedFormatter = makeSignedFormatter(format, true);
   return (
@@ -72,7 +77,7 @@ export function TotalsList({ prevMonthName, style }: TotalsListProps) {
           content={
             <>
               <AlignedText
-                left="Income:"
+                left={t('Income:')}
                 right={
                   <EnvelopeCellValue
                     binding={envelopeBudget.totalIncome}
@@ -81,7 +86,7 @@ export function TotalsList({ prevMonthName, style }: TotalsListProps) {
                 }
               />
               <AlignedText
-                left="From Last Month:"
+                left={t('From Last Month:')}
                 right={
                   <EnvelopeCellValue
                     binding={envelopeBudget.fromLastMonth}
@@ -139,6 +144,12 @@ export function TotalsList({ prevMonthName, style }: TotalsListProps) {
             />
           )}
         </EnvelopeCellValue>
+
+        {expectedTotal !== 0 && (
+          <Block style={{ fontWeight: 600, fontStyle: 'italic' }}>
+            {signedFormatter(expectedTotal, 'financial')}
+          </Block>
+        )}
       </View>
 
       <View>
@@ -157,6 +168,12 @@ export function TotalsList({ prevMonthName, style }: TotalsListProps) {
         <Block>
           <Trans>For next month</Trans>
         </Block>
+
+        {expectedTotal !== 0 && (
+          <Block style={{ fontStyle: 'italic' }}>
+            <Trans>Expected recurring transactions</Trans>
+          </Block>
+        )}
       </View>
     </View>
   );

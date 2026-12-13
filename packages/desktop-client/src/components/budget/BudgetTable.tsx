@@ -15,6 +15,7 @@ import { SchedulesProvider } from '#hooks/useCachedSchedules';
 import { useCategories } from '#hooks/useCategories';
 import { useGlobalPref } from '#hooks/useGlobalPref';
 import { useLocalPref } from '#hooks/useLocalPref';
+import { ScheduledProjectionProvider } from '#hooks/useScheduledProjection';
 
 import { BudgetCategories } from './BudgetCategories';
 import { BudgetSummaries } from './BudgetSummaries';
@@ -246,93 +247,100 @@ export function BudgetTable(props: BudgetTableProps) {
   const schedulesQuery = useMemo(() => q('schedules').select('*'), []);
 
   return (
-    <View
-      data-testid="budget-table"
-      style={{
-        flex: 1,
-        ...(styles.lightScrollbar && {
-          '& ::-webkit-scrollbar': {
-            backgroundColor: 'transparent',
-          },
-          '& ::-webkit-scrollbar-thumb:vertical': {
-            backgroundColor: theme.pageTextSubdued,
-            // changed from tableHeaderBackground. pageTextSubdued is always visible on pageBackground
-          },
-        }),
-      }}
-    >
-      <View
-        style={{
-          flexDirection: 'row',
-          overflow: 'hidden',
-          flexShrink: 0,
-          // This is necessary to align with the table because the
-          // table has this padding to allow the shadow to show
-          paddingInlineStart: 5,
-          paddingInlineEnd: 5 + getScrollbarWidth(),
-        }}
-      >
-        <View style={{ width: 200 + 100 * categoryExpandedState }} />
-        <MonthsProvider
-          startMonth={prewarmStartMonth}
-          numMonths={numMonths}
-          monthBounds={monthBounds}
-          type={type}
-        >
-          <BudgetSummaries />
-        </MonthsProvider>
-      </View>
-
-      <MonthsProvider
+    // Sela: schedules and their projection are shared by the month summaries,
+    // the group rows and the category rows
+    <SchedulesProvider query={schedulesQuery}>
+      <ScheduledProjectionProvider
         startMonth={startMonth}
         numMonths={numMonths}
-        monthBounds={monthBounds}
-        type={type}
       >
-        <BudgetTotals
-          toggleHiddenCategories={toggleHiddenCategories}
-          expandAllCategories={expandAllCategories}
-          collapseAllCategories={collapseAllCategories}
-        />
         <View
-          ref={scrollContainerRef}
-          data-testid="budget-table-scroll-container"
+          data-testid="budget-table"
           style={{
-            overflowY: 'scroll',
-            overflowAnchor: 'none',
             flex: 1,
-            paddingLeft: 5,
-            paddingRight: 5,
+            ...(styles.lightScrollbar && {
+              '& ::-webkit-scrollbar': {
+                backgroundColor: 'transparent',
+              },
+              '& ::-webkit-scrollbar-thumb:vertical': {
+                backgroundColor: theme.pageTextSubdued,
+                // changed from tableHeaderBackground. pageTextSubdued is always visible on pageBackground
+              },
+            }),
           }}
         >
           <View
             style={{
+              flexDirection: 'row',
+              overflow: 'hidden',
               flexShrink: 0,
+              // This is necessary to align with the table because the
+              // table has this padding to allow the shadow to show
+              paddingInlineStart: 5,
+              paddingInlineEnd: 5 + getScrollbarWidth(),
             }}
-            onKeyDown={onKeyDown}
           >
-            <SchedulesProvider query={schedulesQuery}>
-              <BudgetCategories
-                categoryGroups={categoryGroups}
-                editingCell={editing}
-                onEditMonth={onEditMonth}
-                onEditName={onEditName}
-                onSaveCategory={onSaveCategory}
-                onSaveGroup={onSaveGroup}
-                onDeleteCategory={onDeleteCategory}
-                onDeleteGroup={onDeleteGroup}
-                onReorderCategory={_onReorderCategory}
-                onReorderGroup={_onReorderGroup}
-                onBudgetAction={onBudgetAction}
-                onShowActivity={_onShowActivity}
-                onApplyBudgetTemplatesInGroup={onApplyBudgetTemplatesInGroup}
-                onSortCategories={onSortCategories}
-              />
-            </SchedulesProvider>
+            <View style={{ width: 200 + 100 * categoryExpandedState }} />
+            <MonthsProvider
+              startMonth={prewarmStartMonth}
+              numMonths={numMonths}
+              monthBounds={monthBounds}
+              type={type}
+            >
+              <BudgetSummaries />
+            </MonthsProvider>
           </View>
+
+          <MonthsProvider
+            startMonth={startMonth}
+            numMonths={numMonths}
+            monthBounds={monthBounds}
+            type={type}
+          >
+            <BudgetTotals
+              toggleHiddenCategories={toggleHiddenCategories}
+              expandAllCategories={expandAllCategories}
+              collapseAllCategories={collapseAllCategories}
+            />
+            <View
+              ref={scrollContainerRef}
+              data-testid="budget-table-scroll-container"
+              style={{
+                overflowY: 'scroll',
+                overflowAnchor: 'none',
+                flex: 1,
+                paddingLeft: 5,
+                paddingRight: 5,
+              }}
+            >
+              <View
+                style={{
+                  flexShrink: 0,
+                }}
+                onKeyDown={onKeyDown}
+              >
+                <BudgetCategories
+                  categoryGroups={categoryGroups}
+                  editingCell={editing}
+                  onEditMonth={onEditMonth}
+                  onEditName={onEditName}
+                  onSaveCategory={onSaveCategory}
+                  onSaveGroup={onSaveGroup}
+                  onDeleteCategory={onDeleteCategory}
+                  onDeleteGroup={onDeleteGroup}
+                  onReorderCategory={_onReorderCategory}
+                  onReorderGroup={_onReorderGroup}
+                  onBudgetAction={onBudgetAction}
+                  onShowActivity={_onShowActivity}
+                  onApplyBudgetTemplatesInGroup={onApplyBudgetTemplatesInGroup}
+                  onSortCategories={onSortCategories}
+                />
+              </View>
+            </View>
+          </MonthsProvider>
         </View>
-      </MonthsProvider>
-    </View>
+      </ScheduledProjectionProvider>
+    </SchedulesProvider>
   );
 }
 

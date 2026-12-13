@@ -20,22 +20,36 @@ export async function uniqueBudgetName(
   return newName;
 }
 
-export async function validateBudgetName(
-  name: string,
-): Promise<{ valid: boolean; message?: string }> {
+export type BudgetNameProblem = 'blank' | 'tooLong' | 'exists';
+
+export async function validateBudgetName(name: string): Promise<{
+  valid: boolean;
+  message?: string;
+  /** Machine-readable reason, so the app can show a translated message. */
+  reason?: BudgetNameProblem;
+  uniqueName?: string;
+}> {
   const trimmedName = name.trim();
   const uniqueName = await uniqueBudgetName(trimmedName);
   let message: string | null = null;
+  let reason: BudgetNameProblem | null = null;
 
-  if (trimmedName === '') message = 'Budget name cannot be blank';
+  if (trimmedName === '') {
+    message = 'Budget name cannot be blank';
+    reason = 'blank';
+  }
   if (trimmedName.length > 100) {
     message = 'Budget name is too long (max length 100)';
+    reason = 'tooLong';
   }
   if (uniqueName !== trimmedName) {
     message = `"${name}" already exists, try "${uniqueName}" instead`;
+    reason = 'exists';
   }
 
-  return message ? { valid: false, message } : { valid: true };
+  return message && reason
+    ? { valid: false, message, reason, uniqueName }
+    : { valid: true };
 }
 
 export async function idFromBudgetName(name: string): Promise<string> {

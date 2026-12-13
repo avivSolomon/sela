@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { Button } from '@actual-app/components/button';
@@ -6,33 +6,51 @@ import { Select } from '@actual-app/components/select';
 import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
-import * as monthUtils from '@actual-app/core/shared/months';
-import { mixMonths } from '@actual-app/core/shared/mortgage';
+import { sanitizeMix } from '@actual-app/core/shared/mortgage';
 import type { MixSummary, MortgageMix } from '@actual-app/core/shared/mortgage';
 
 import { useNavigate } from '#hooks/useNavigate';
+import { useOffBudgetAccounts } from '#hooks/useOffBudgetAccounts';
 import { useOnBudgetAccounts } from '#hooks/useOnBudgetAccounts';
 import { useSyncedPref } from '#hooks/useSyncedPref';
 
-import { linkMortgageToBudget, unlinkMortgageFromBudget } from './budgetLink';
+import {
+  findOtherCategorySchedules,
+  getLinkedScheduleState,
+  linkMortgageToBudget,
+  unlinkMortgageFromBudget,
+} from './budgetLink';
+import type { CategorySchedule, LinkedScheduleState } from './budgetLink';
 import { formatShekel } from './format';
 import { LabeledField } from './LabeledField';
+import { mortgageProgress } from './mortgageProgress';
 import { NumberField } from './NumberField';
 
 type BudgetLinkSectionProps = {
   mix: MortgageMix;
   summary: MixSummary;
+  mixName: string;
+  hasIssues: boolean;
+  isSampleMix: boolean;
+  onLoadMix: (mix: MortgageMix) => void;
 };
 
-type SavedLink = {
+export type SavedLink = {
   scheduleId: string;
   accountId: string;
+  loanAccountId?: string | null;
   dayOfMonth: number;
   postsTransaction: boolean;
   linkedAt: string;
+  /** What was linked, so other browsers and later visits can compare. */
+  amount?: number;
+  months?: number;
+  nextDate?: string;
+  mixName?: string;
+  mix?: string;
 };
 
-function parseLink(raw: string | undefined): SavedLink | null {
+export function parseLink(raw: string | undefined): SavedLink | null {
   if (!raw) return null;
   try {
     const value = JSON.parse(raw) as Partial<SavedLink>;
@@ -42,82 +60,150 @@ function parseLink(raw: string | undefined): SavedLink | null {
   }
 }
 
+/** 2027-01-10 -> 10.01.2027 (reads correctly inside Hebrew text) */
+const israeliDate = (date: string) => date.split('-').reverse().join('.');
+
+function parseMix(raw: string | undefined): MortgageMix | null {
+  if (!raw) return null;
+  try {
+    return sanitizeMix(JSON.parse(raw));
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Turns the mortgage payment into a monthly standing order (schedule) in a
- * "mortgage" category, so the budget shows it in every future month.
+ * Turns the mortgage payment into a monthly recurring transaction (usually a
+ * standing order in the bank) in a "mortgage" category, so the budget shows
+ * it in every future month - and, with a loan account, lowers the loan
+ * balance by the principal of every payment.
  */
-export function BudgetLinkSection({ mix, summary }: BudgetLinkSectionProps) {
+export function BudgetLinkSection({
+  mix,
+  summary,
+  mixName,
+  hasIssues,
+  isSampleMix,
+  onLoadMix,
+}: BudgetLinkSectionProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: accounts = [] } = useOnBudgetAccounts();
+  const { data: offBudget = [] } = useOffBudgetAccounts();
   const openAccounts = accounts.filter(account => !account.closed);
+  const loanAccounts = offBudget.filter(account => !account.closed);
   const [linkRaw, setLinkRaw] = useSyncedPref('mortgage-budget-link');
   const link = parseLink(linkRaw);
 
+  const names = {
+    category: t('Mortgage'),
+    group: t('Housing'),
+    payee: t('Mortgage payment'),
+    schedule: t('Mortgage - monthly payment'),
+  };
+
   const [accountId, setAccountId] = useState(link?.accountId ?? '');
+  const guessedLoan =
+    loanAccounts.find(a => /משכנתא|mortgage/i.test(a.name))?.id ?? '';
+  const [loanAccountId, setLoanAccountId] = useState<string | null>(
+    link ? (link.loanAccountId ?? '') : null,
+  );
   const [dayOfMonth, setDayOfMonth] = useState(link?.dayOfMonth ?? 10);
   const [postsTransaction, setPostsTransaction] = useState(
     link?.postsTransaction ?? true,
   );
+  const [others, setOthers] = useState<CategorySchedule[]>([]);
+  const [completeOthers, setCompleteOthers] = useState(true);
+  const [scheduleState, setScheduleState] =
+    useState<LinkedScheduleState | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(
     null,
   );
 
+  // Is the linked recurring transaction still there? Are there others?
+  const scheduleId = link?.scheduleId;
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const [state, otherSchedules] = await Promise.all([
+        scheduleId ? getLinkedScheduleState(scheduleId) : null,
+        findOtherCategorySchedules(names.category, scheduleId),
+      ]);
+      if (!cancelled) {
+        setScheduleState(state);
+        setOthers(otherSchedules);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [scheduleId, names.category, linkRaw]);
+
+  const linkedAccountClosed =
+    !!link && !openAccounts.some(a => a.id === link.accountId);
   const selectedAccount = openAccounts.some(a => a.id === accountId)
     ? accountId
     : (openAccounts[0]?.id ?? '');
+  const selectedLoan = (loanAccountId ?? guessedLoan) || '';
   const day = Math.min(28, Math.max(1, Math.round(dayOfMonth)));
-  const firstMonth =
-    mix.startMonth && /^\d{4}-\d{2}$/.test(mix.startMonth)
-      ? mix.startMonth
-      : monthUtils.addMonths(monthUtils.currentMonth(), 1);
-  const startDate = `${firstMonth}-${String(day).padStart(2, '0')}`;
-  // 2027-01-10 -> 10.01.2027 (reads correctly inside Hebrew text)
-  const displayDate = startDate.split('-').reverse().join('.');
-  const months = mixMonths(summary);
-  const amount = summary.firstMonthlyPayment;
+  const progress = mortgageProgress(summary, mix.startMonth, day);
+  const linkedMix = parseMix(link?.mix);
+  const mixChanged =
+    !!linkedMix &&
+    JSON.stringify(linkedMix) !== JSON.stringify(sanitizeMix(mix) ?? mix);
+  const isLinked = !!link && scheduleState?.kind === 'active';
 
   const onLink = async () => {
+    if (!progress.nextDate) return;
     setBusy(true);
     setMessage(null);
     try {
       const result = await linkMortgageToBudget({
         accountId: selectedAccount,
-        startDate,
-        months,
-        monthlyAmount: amount,
+        loanAccountId: selectedLoan || null,
+        startDate: progress.nextDate,
+        months: progress.remainingCount,
+        monthlyAmount: progress.nextPayment,
+        interestAmount: progress.nextInterest,
         postsTransaction,
         scheduleId: link?.scheduleId,
-        names: {
-          category: t('Mortgage'),
-          group: t('Housing'),
-          payee: t('Mortgage payment'),
-          schedule: t('Mortgage - monthly payment'),
-        },
+        completeScheduleIds: completeOthers ? others.map(o => o.id) : [],
+        names,
       });
       setLinkRaw(
         JSON.stringify({
           scheduleId: result.scheduleId,
           accountId: selectedAccount,
+          loanAccountId: selectedLoan || null,
           dayOfMonth: day,
           postsTransaction,
           linkedAt: new Date().toISOString(),
+          amount: progress.nextPayment,
+          months: progress.remainingCount,
+          nextDate: progress.nextDate,
+          mixName,
+          mix: JSON.stringify(mix),
         } satisfies SavedLink),
       );
       setMessage({
         ok: true,
         text: t(
-          'Done: a standing order of {{amount}} a month for {{months}} months, from {{date}}, in the "Mortgage" category. The budget now shows it in every future month.',
-          { amount: formatShekel(amount), months, date: displayDate },
+          'Done: {{amount}} a month from {{date}}, {{months}} payments left, in the "Mortgage" category. The budget now shows it in every future month.',
+          {
+            amount: formatShekel(progress.nextPayment),
+            date: israeliDate(progress.nextDate),
+            months: progress.remainingCount,
+          },
         ),
       });
     } catch (err) {
+      console.error('Connecting the mortgage to the budget failed', err);
       setMessage({
         ok: false,
-        text: t('Connecting to the budget failed: {{message}}', {
-          message: err instanceof Error ? err.message : String(err),
-        }),
+        text: t(
+          'Connecting to the budget failed. Check that the account is open and try again.',
+        ),
       });
     } finally {
       setBusy(false);
@@ -128,19 +214,18 @@ export function BudgetLinkSection({ mix, summary }: BudgetLinkSectionProps) {
     if (!link) return;
     setBusy(true);
     try {
-      await unlinkMortgageFromBudget(link.scheduleId);
+      if (scheduleState?.kind !== 'missing') {
+        await unlinkMortgageFromBudget(link.scheduleId);
+      }
       setLinkRaw('');
+      setScheduleState(null);
       setMessage({
         ok: true,
-        text: t('The mortgage standing order was removed from the budget.'),
+        text: t('The mortgage payment was removed from the budget.'),
       });
     } catch (err) {
-      setMessage({
-        ok: false,
-        text: t('Removing failed: {{message}}', {
-          message: err instanceof Error ? err.message : String(err),
-        }),
-      });
+      console.error('Removing the mortgage payment failed', err);
+      setMessage({ ok: false, text: t('Removing failed. Try again.') });
     } finally {
       setBusy(false);
     }
@@ -156,13 +241,81 @@ export function BudgetLinkSection({ mix, summary }: BudgetLinkSectionProps) {
     );
   }
 
+  const warning = (text: string) => (
+    <Text key={text} style={{ color: theme.warningText }}>
+      {text}
+    </Text>
+  );
+
   return (
     <View style={{ gap: 12 }}>
       <Text style={{ color: theme.pageTextSubdued }}>
         {t(
-          'Creates a monthly standing order for the mortgage payment, so it shows up in the budget in every future month.',
+          'Creates a monthly recurring transaction for the mortgage payment (in the bank this is usually a standing order), so it shows up in the budget in every future month.',
         )}
       </Text>
+
+      {/* status of an existing link */}
+      {link && (
+        <View
+          style={{
+            gap: 6,
+            padding: 10,
+            borderRadius: 6,
+            border: '1px solid ' + theme.tableBorder,
+            backgroundColor: theme.tableBackground,
+          }}
+        >
+          {scheduleState?.kind === 'active' && (
+            <Text>
+              {t(
+                'Connected: {{amount}} a month, next payment {{date}}, mix "{{name}}".',
+                {
+                  amount: formatShekel(link.amount ?? 0),
+                  date: scheduleState.nextDate
+                    ? israeliDate(scheduleState.nextDate)
+                    : '—',
+                  name: link.mixName || t('Current mix (not saved)'),
+                },
+              )}
+            </Text>
+          )}
+          {scheduleState?.kind === 'missing' &&
+            warning(
+              t(
+                'The recurring transaction of the mortgage was deleted from the budget. Connect again to restore it.',
+              ),
+            )}
+          {scheduleState?.kind === 'finished' &&
+            warning(
+              t(
+                'The recurring transaction of the mortgage is marked as finished. Connect again to resume it.',
+              ),
+            )}
+          {linkedAccountClosed &&
+            warning(
+              t(
+                'The account the payment was taken from is closed. Choose another account and update.',
+              ),
+            )}
+          {mixChanged && (
+            <View style={{ gap: 6, alignItems: 'flex-start' }}>
+              {warning(
+                t(
+                  'The mix on this page is different from the one connected to the budget. Update the budget, or load the connected mix.',
+                ),
+              )}
+              {linkedMix && (
+                <Button onPress={() => onLoadMix(linkedMix)}>
+                  <Trans>Load the connected mix</Trans>
+                </Button>
+              )}
+            </View>
+          )}
+        </View>
+      )}
+
+      {/* where the money comes from and goes */}
       <View
         style={{
           flexDirection: 'row',
@@ -176,6 +329,16 @@ export function BudgetLinkSection({ mix, summary }: BudgetLinkSectionProps) {
             value={selectedAccount}
             onChange={setAccountId}
             options={openAccounts.map(a => [a.id, a.name] as const)}
+          />
+        </LabeledField>
+        <LabeledField label={t('Loan account (optional)')}>
+          <Select
+            value={selectedLoan}
+            onChange={setLoanAccountId}
+            options={[
+              ['', t('None - record the whole payment as an expense')] as const,
+              ...loanAccounts.map(a => [a.id, a.name] as const),
+            ]}
           />
         </LabeledField>
         <LabeledField label={t('Day of the month')}>
@@ -205,20 +368,78 @@ export function BudgetLinkSection({ mix, summary }: BudgetLinkSectionProps) {
           </Trans>
         </label>
       </View>
-      <Text style={{ fontSize: 13, color: theme.pageTextSubdued }}>
-        {t(
-          'A "Mortgage" category (in a "Housing" group if needed), a "Mortgage payment" payee and a standing order of {{amount}} a month from {{date}}, {{months}} payments.',
-          { amount: formatShekel(amount), date: displayDate, months },
+
+      {/* what will happen */}
+      {progress.nextDate ? (
+        <Text style={{ fontSize: 13, color: theme.pageTextSubdued }}>
+          {selectedLoan
+            ? t(
+                'Each month: {{amount}} from {{date}}, {{months}} payments. The interest ({{interest}} this month) is an expense in the "Mortgage" category, and the principal ({{principal}}) is a transfer that lowers the loan account balance.',
+                {
+                  amount: formatShekel(progress.nextPayment),
+                  date: israeliDate(progress.nextDate),
+                  months: progress.remainingCount,
+                  interest: formatShekel(progress.nextInterest),
+                  principal: formatShekel(progress.nextPrincipal),
+                },
+              )
+            : t(
+                'Each month: {{amount}} from {{date}}, {{months}} payments, as an expense in the "Mortgage" category (in a "Housing" group if needed).',
+                {
+                  amount: formatShekel(progress.nextPayment),
+                  date: israeliDate(progress.nextDate),
+                  months: progress.remainingCount,
+                },
+              )}
+          {progress.paidCount > 0 &&
+            ' ' +
+              t(
+                '{{count}} payments were already made since {{date}}; they are not added again.',
+                {
+                  count: progress.paidCount,
+                  date: israeliDate(progress.firstDate),
+                },
+              )}
+        </Text>
+      ) : (
+        warning(t('According to the mix, this mortgage is already repaid.'))
+      )}
+
+      {others.length > 0 && (
+        <label style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+          <input
+            type="checkbox"
+            checked={completeOthers}
+            onChange={event => setCompleteOthers(event.target.checked)}
+          />
+          <Text style={{ color: theme.warningText }}>
+            {t(
+              'The "Mortgage" category already has recurring transactions ({{names}}). Mark them as finished, so the mortgage is not counted twice.',
+              { names: others.map(o => o.name || '—').join(', ') },
+            )}
+          </Text>
+        </label>
+      )}
+
+      {hasIssues &&
+        warning(t('Fix the errors in the mortgage details before connecting.'))}
+      {!hasIssues &&
+        isSampleMix &&
+        !link &&
+        warning(
+          t(
+            'These are the sample values. Enter your own mortgage details (or import them from the bank) before connecting.',
+          ),
         )}
-      </Text>
+
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         <Button
           variant="primary"
-          isDisabled={busy || months === 0}
+          isDisabled={busy || hasIssues || !progress.nextDate}
           onPress={onLink}
         >
           {link
-            ? t('Update the standing order in the budget')
+            ? t('Update the mortgage payment in the budget')
             : t('Connect the mortgage to the budget')}
         </Button>
         {link && (
@@ -229,13 +450,18 @@ export function BudgetLinkSection({ mix, summary }: BudgetLinkSectionProps) {
             <Button onPress={() => navigate('/budget')}>
               <Trans>Go to the budget</Trans>
             </Button>
+            {selectedLoan && (
+              <Button onPress={() => navigate(`/accounts/${selectedLoan}`)}>
+                <Trans>Open the loan account</Trans>
+              </Button>
+            )}
           </>
         )}
       </View>
-      {link && !message && (
+      {isLinked && !message && !mixChanged && (
         <Text style={{ fontSize: 13, color: theme.pageTextSubdued }}>
           {t(
-            'Connected to the budget. If you changed the mortgage, press "Update the standing order in the budget".',
+            'If the prime or the CPI changed, press "Update" from time to time so the amount stays accurate.',
           )}
         </Text>
       )}

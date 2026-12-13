@@ -4,7 +4,11 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
-import { summarizeMix, validateMix } from '@actual-app/core/shared/mortgage';
+import {
+  createDefaultMix,
+  summarizeMix,
+  validateMix,
+} from '@actual-app/core/shared/mortgage';
 
 import { Page } from '#components/Page';
 
@@ -16,6 +20,7 @@ import { CompareSection } from './CompareSection';
 import { DashboardSection } from './DashboardSection';
 import { ExportButtons } from './ExportButtons';
 import { MixToolbar } from './MixToolbar';
+import { ProgressSection } from './ProgressSection';
 import { ScheduleSection } from './ScheduleSection';
 import { SolverSection } from './SolverSection';
 import { Step } from './Step';
@@ -43,6 +48,15 @@ export function MortgagePage() {
   const summary = summarizeMix(mix);
   const issues = validateMix(mix);
   const mixIssues = issues.filter(issue => issue.trackId === null);
+  // the untouched sample mix (to warn before connecting it to the budget)
+  const sampleMix = createDefaultMix({
+    prime: t('Prime'),
+    cpi: t('CPI-linked fixed'),
+    fixed: t('Fixed, unlinked'),
+  });
+  const isSampleMix =
+    JSON.stringify(sampleMix.tracks) === JSON.stringify(mix.tracks) &&
+    sampleMix.prime === mix.prime;
 
   return (
     <Page header={t('Mortgage calculator')}>
@@ -113,6 +127,12 @@ export function MortgagePage() {
             </Text>
             <DashboardSection mix={mix} summary={summary} onChange={setMix} />
           </View>
+          <View style={{ gap: 10 }}>
+            <Text style={sectionTitle}>
+              <Trans>Where the mortgage stands today</Trans>
+            </Text>
+            <ProgressSection mix={mix} summary={summary} />
+          </View>
 
           <View style={{ gap: 10 }}>
             <Text style={sectionTitle}>
@@ -140,7 +160,14 @@ export function MortgagePage() {
         </Step>
 
         <Step number={5} title={t('Connect to the budget')}>
-          <BudgetLinkSection mix={mix} summary={summary} />
+          <BudgetLinkSection
+            mix={mix}
+            summary={summary}
+            mixName={mixes.name}
+            hasIssues={issues.length > 0}
+            isSampleMix={isSampleMix}
+            onLoadMix={setMix}
+          />
         </Step>
       </View>
     </Page>
