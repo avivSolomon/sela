@@ -2847,7 +2847,7 @@
   "Enter a monthly payment and a number of years.": "הזינו החזר חודשי ומספר שנים.",
   "Fetch current prime and CPI": "משיכת פריים ומדד עדכניים",
   "Fetching official rates…": "מושך נתונים רשמיים…",
-  "Fill in from the current mix": "מילוי מהתמהיל הנוכחי",
+  "Fill in from the current mix": "מילוי מנתוני התמהיל",
   "Find the unknown": "מציאת נעלם",
   "Found {{count}} tracks in \"{{fileName}}\". Check them before they replace the current tracks:_one": "נמצא מסלול אחד בקובץ \"{{fileName}}\". בדקו אותו לפני שהוא יחליף את המסלולים הנוכחיים:",
   "Found {{count}} tracks in \"{{fileName}}\". Check them before they replace the current tracks:_other": "נמצאו {{count}} מסלולים בקובץ \"{{fileName}}\". בדקו אותם לפני שהם יחליפו את המסלולים הנוכחיים:",

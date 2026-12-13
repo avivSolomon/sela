@@ -117,7 +117,7 @@ export function MonthlyReviewPage() {
 
   const openInBudget = (month: string) => {
     setBudgetStartMonth(month);
-    navigate('/budget');
+    void navigate('/budget');
   };
 
   const card = (title: string, value: string, hint?: string) => (
