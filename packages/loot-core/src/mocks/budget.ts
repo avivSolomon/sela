@@ -18,6 +18,7 @@ import type {
   TransactionEntity,
 } from '#types/models';
 
+import { localizeTestBudgetToHebrew } from './budget-he';
 import { random } from './random';
 
 import type { CategoryGroupDefinition } from '.';
@@ -743,7 +744,10 @@ async function createBudget(accounts, payees, groups) {
   await sheet.waitOnSpreadsheet();
 }
 
-export async function createTestBudget(handlers: Handlers) {
+export async function createTestBudget(
+  handlers: Handlers,
+  { language }: { language?: string } = {},
+) {
   setSyncingMode('import');
 
   db.execQuery('PRAGMA journal_mode = OFF');
@@ -1053,4 +1057,13 @@ export async function createTestBudget(handlers: Handlers) {
 
   // Create a budget
   await createBudget(accounts, payees, allGroups);
+
+  // Sela: show the demo in Hebrew when the app runs in Hebrew
+  if (language?.split('-')[0] === 'he') {
+    setSyncingMode('import');
+    localizeTestBudgetToHebrew();
+    setSyncingMode('disabled');
+    await sheet.reloadSpreadsheet(db);
+    await sheet.waitOnSpreadsheet();
+  }
 }

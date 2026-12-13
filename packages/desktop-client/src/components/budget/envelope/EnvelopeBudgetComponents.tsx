@@ -14,14 +14,17 @@ import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
 import * as monthUtils from '@actual-app/core/shared/months';
-import { css } from '@emotion/css';
+import { css, cx } from '@emotion/css';
 
 import type {
   CategoryGroupMonthProps,
   CategoryMonthProps,
 } from '#components/budget';
 import { BalanceWithCarryover } from '#components/budget/BalanceWithCarryover';
-import { makeAmountGrey } from '#components/budget/util';
+import {
+  makeAmountGrey,
+  makeBalanceAmountStyle,
+} from '#components/budget/util';
 import { NotesButton } from '#components/NotesButton';
 import { CellValue, CellValueText } from '#components/spreadsheet/CellValue';
 import { Field, Row, SheetCell } from '#components/table';
@@ -29,6 +32,7 @@ import type { SheetCellProps } from '#components/table';
 import { useCategoryScheduleGoalTemplateIndicator } from '#hooks/useCategoryScheduleGoalTemplateIndicator';
 import { useFormat } from '#hooks/useFormat';
 import { useNavigate } from '#hooks/useNavigate';
+import { useScheduledCategoryAmount } from '#hooks/useScheduledCategoryAmount';
 import { useSheetName } from '#hooks/useSheetName';
 import { useSheetValue } from '#hooks/useSheetValue';
 import { useUndo } from '#hooks/useUndo';
@@ -261,6 +265,14 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
 
   const showScheduleIndicator = schedule && scheduleStatus;
 
+  // Sela: standing orders that will still hit this category this month
+  const expectedAmount = useScheduledCategoryAmount(category.id, month);
+  const expectedTitle = expectedAmount
+    ? t('Includes {{amount}} expected from scheduled payments', {
+        amount: format(expectedAmount, 'financial'),
+      })
+    : undefined;
+
   return (
     <View
       style={{
@@ -479,16 +491,31 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
             binding={envelopeBudget.catSumAmount(category.id)}
             type="financial"
           >
-            {props => (
-              <CellValueText
-                {...props}
-                className={css({
-                  cursor: 'pointer',
-                  ':hover': { textDecoration: 'underline' },
-                  ...makeAmountGrey(props.value),
-                })}
-              />
-            )}
+            {props =>
+              expectedAmount ? (
+                <span title={expectedTitle}>
+                  <CellValueText
+                    {...props}
+                    value={(props.value ?? 0) + expectedAmount}
+                    className={css({
+                      cursor: 'pointer',
+                      fontStyle: 'italic',
+                      color: theme.upcomingText,
+                      ':hover': { textDecoration: 'underline' },
+                    })}
+                  />
+                </span>
+              ) : (
+                <CellValueText
+                  {...props}
+                  className={css({
+                    cursor: 'pointer',
+                    ':hover': { textDecoration: 'underline' },
+                    ...makeAmountGrey(props.value),
+                  })}
+                />
+              )
+            }
           </EnvelopeCellValue>
         </View>
       </Field>
@@ -527,7 +554,29 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
             budgeted={envelopeBudget.catBudgeted(category.id)}
             longGoal={envelopeBudget.catLongGoal(category.id)}
             tooltipDisabled={balanceMenuOpen}
-          />
+          >
+            {expectedAmount
+              ? ({ type, name, value, className }) => {
+                  const projected = (value ?? 0) + expectedAmount;
+                  return (
+                    <span title={expectedTitle}>
+                      <CellValueText
+                        type={type}
+                        name={name}
+                        value={projected}
+                        className={cx(
+                          className,
+                          css({
+                            fontStyle: 'italic',
+                            ...makeBalanceAmountStyle(projected),
+                          }),
+                        )}
+                      />
+                    </span>
+                  );
+                }
+              : undefined}
+          </BalanceWithCarryover>
         </Button>
 
         <Popover

@@ -10,21 +10,29 @@ import { Page } from '#components/Page';
 
 import { AssumptionsPanel } from './AssumptionsPanel';
 import { BalanceChart } from './BalanceChart';
+import { BankImportButton } from './BankImportButton';
+import { BudgetLinkSection } from './BudgetLinkSection';
 import { CompareSection } from './CompareSection';
 import { DashboardSection } from './DashboardSection';
 import { ExportButtons } from './ExportButtons';
 import { MixToolbar } from './MixToolbar';
 import { ScheduleSection } from './ScheduleSection';
+import { SolverSection } from './SolverSection';
+import { Step } from './Step';
 import { SummaryCards } from './SummaryCards';
 import { TracksTable } from './TracksTable';
 import { useMortgageMixes } from './useMortgageMixes';
 
+const sectionTitle = { fontSize: 16, fontWeight: 600 } as const;
+
 /**
  * Sela - Israeli mortgage calculator.
  *
- * Build a mix of tracks (prime, CPI-linked, fixed), see the payment and the
- * total cost (nominal and in today's money), try prime changes and a CPI
- * table, and save the mixes you want to compare. Calculations live in
+ * The page follows the order a user works in: (1) fill in the mortgage
+ * details - assumptions and tracks, typed, imported from a bank file or with
+ * the official prime / CPI - then (2) the results derived from them, and the
+ * tools that build on the result: (3) compare mixes, (4) find an unknown and
+ * (5) connect the payment to the budget. Calculations live in
  * `@actual-app/core/shared/mortgage`.
  */
 export function MortgagePage() {
@@ -60,67 +68,80 @@ export function MortgagePage() {
           onReset={mixes.reset}
         />
 
-        <SummaryCards summary={summary} />
+        {/* 1. What the user fills in */}
+        <Step number={1} title={t('Mortgage details')}>
+          <View style={{ gap: 10 }}>
+            <Text style={sectionTitle}>
+              <Trans>Assumptions</Trans>
+            </Text>
+            <AssumptionsPanel
+              mix={mix}
+              onChange={setMix}
+              primeInvalid={mixIssues.some(issue => issue.field === 'prime')}
+              cpiInvalid={mixIssues.some(issue => issue.field === 'cpi')}
+            />
+          </View>
 
-        <View style={{ gap: 10 }}>
-          <Text style={{ fontSize: 18, fontWeight: 600 }}>
-            <Trans>Affordability and payoff</Trans>
-          </Text>
-          <DashboardSection mix={mix} summary={summary} onChange={setMix} />
-        </View>
+          <View style={{ gap: 10 }}>
+            <Text style={sectionTitle}>
+              <Trans>Tracks</Trans>
+            </Text>
+            <BankImportButton mix={mix} onChange={setMix} />
+            {mixIssues
+              .filter(issue => issue.field === 'tracks')
+              .map(issue => (
+                <Text key={issue.code} style={{ color: theme.errorText }}>
+                  <Trans>Add at least one track to see a result.</Trans>
+                </Text>
+              ))}
+            <TracksTable
+              mix={mix}
+              summary={summary}
+              issues={issues}
+              onChange={setMix}
+            />
+          </View>
+        </Step>
 
-        <View style={{ gap: 10 }}>
-          <Text style={{ fontSize: 18, fontWeight: 600 }}>
-            <Trans>Balance and monthly payment over the years</Trans>
-          </Text>
-          <BalanceChart summary={summary} />
-        </View>
+        {/* 2. What is derived from it */}
+        <Step number={2} title={t('Results')}>
+          <SummaryCards summary={summary} />
 
-        <View style={{ gap: 10 }}>
-          <Text style={{ fontSize: 18, fontWeight: 600 }}>
-            <Trans>Assumptions</Trans>
-          </Text>
-          <AssumptionsPanel
-            mix={mix}
-            onChange={setMix}
-            primeInvalid={mixIssues.some(issue => issue.field === 'prime')}
-            cpiInvalid={mixIssues.some(issue => issue.field === 'cpi')}
-          />
-        </View>
+          <View style={{ gap: 10 }}>
+            <Text style={sectionTitle}>
+              <Trans>Affordability and payoff</Trans>
+            </Text>
+            <DashboardSection mix={mix} summary={summary} onChange={setMix} />
+          </View>
 
-        <View style={{ gap: 10 }}>
-          <Text style={{ fontSize: 18, fontWeight: 600 }}>
-            <Trans>Tracks</Trans>
-          </Text>
-          {mixIssues
-            .filter(issue => issue.field === 'tracks')
-            .map(issue => (
-              <Text key={issue.code} style={{ color: theme.errorText }}>
-                <Trans>Add at least one track to see a result.</Trans>
-              </Text>
-            ))}
-          <TracksTable
-            mix={mix}
-            summary={summary}
-            issues={issues}
-            onChange={setMix}
-          />
-        </View>
+          <View style={{ gap: 10 }}>
+            <Text style={sectionTitle}>
+              <Trans>Balance and monthly payment over the years</Trans>
+            </Text>
+            <BalanceChart summary={summary} />
+          </View>
 
-        <View style={{ gap: 10 }}>
-          <Text style={{ fontSize: 18, fontWeight: 600 }}>
-            <Trans>Compare mixes</Trans>
-          </Text>
+          <View style={{ gap: 10 }}>
+            <Text style={sectionTitle}>
+              <Trans>Amortization schedule</Trans>
+            </Text>
+            <ExportButtons mix={mix} summary={summary} mixName={mixes.name} />
+            <ScheduleSection mix={mix} summary={summary} />
+          </View>
+        </Step>
+
+        {/* 3-5. Tools that build on the result */}
+        <Step number={3} title={t('Compare mixes')}>
           <CompareSection mix={mix} saved={mixes.saved} />
-        </View>
+        </Step>
 
-        <View style={{ gap: 10 }}>
-          <Text style={{ fontSize: 18, fontWeight: 600 }}>
-            <Trans>Amortization schedule</Trans>
-          </Text>
-          <ExportButtons mix={mix} summary={summary} mixName={mixes.name} />
-          <ScheduleSection mix={mix} summary={summary} />
-        </View>
+        <Step number={4} title={t('Find the unknown')}>
+          <SolverSection mix={mix} summary={summary} />
+        </Step>
+
+        <Step number={5} title={t('Connect to the budget')}>
+          <BudgetLinkSection mix={mix} summary={summary} />
+        </Step>
       </View>
     </Page>
   );

@@ -74,7 +74,8 @@ test.describe('Mortgage calculator', () => {
     await openMortgagePage(page);
     await page.getByRole('button', { name: /מתקדם/ }).click();
 
-    await page.locator('input[type=file]').setInputFiles({
+    // the page has two file inputs (bank file, CPI table); pick the CPI one
+    await page.getByLabel('ייבוא טבלת מדד מקובץ').setInputFiles({
       name: 'cpi.csv',
       mimeType: 'text/csv',
       buffer: Buffer.from(
