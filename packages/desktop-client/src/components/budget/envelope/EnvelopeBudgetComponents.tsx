@@ -14,14 +14,17 @@ import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
 import * as monthUtils from '@actual-app/core/shared/months';
-import { css } from '@emotion/css';
+import { css, cx } from '@emotion/css';
 
 import type {
   CategoryGroupMonthProps,
   CategoryMonthProps,
 } from '#components/budget';
 import { BalanceWithCarryover } from '#components/budget/BalanceWithCarryover';
-import { makeAmountGrey } from '#components/budget/util';
+import {
+  makeAmountGrey,
+  makeBalanceAmountStyle,
+} from '#components/budget/util';
 import { NotesButton } from '#components/NotesButton';
 import { CellValue, CellValueText } from '#components/spreadsheet/CellValue';
 import { Field, Row, SheetCell } from '#components/table';
@@ -29,6 +32,10 @@ import type { SheetCellProps } from '#components/table';
 import { useCategoryScheduleGoalTemplateIndicator } from '#hooks/useCategoryScheduleGoalTemplateIndicator';
 import { useFormat } from '#hooks/useFormat';
 import { useNavigate } from '#hooks/useNavigate';
+import {
+  useScheduledGroupProjection,
+  useScheduledProjection,
+} from '#hooks/useScheduledProjection';
 import { useSheetName } from '#hooks/useSheetName';
 import { useSheetValue } from '#hooks/useSheetValue';
 import { useUndo } from '#hooks/useUndo';
@@ -145,7 +152,77 @@ export const ExpenseGroupMonth = memo(function ExpenseGroupMonth({
   month,
   group,
 }: CategoryGroupMonthProps) {
+  const { t } = useTranslation();
+  const format = useFormat();
   const { id } = group;
+  // Sela: recurring transactions still to come in this group
+  const projection = useScheduledGroupProjection(id, month);
+  const projectionTitle = projection
+    ? t('Includes {{amount}} expected from recurring transactions', {
+        amount: format(projection.expected, 'financial'),
+      })
+    : undefined;
+
+  if (projection) {
+    const cell = {
+      fontWeight: 600,
+      fontStyle: 'italic',
+      ...styles.tnum,
+    } as const;
+    return (
+      <View
+        style={{
+          flex: 1,
+          flexDirection: 'row',
+          backgroundColor: monthUtils.isCurrentMonth(month)
+            ? theme.budgetHeaderCurrentMonth
+            : theme.budgetHeaderOtherMonth,
+        }}
+      >
+        <EnvelopeSheetCell
+          name="budgeted"
+          width="flex"
+          textAlign="right"
+          style={{ fontWeight: 600, ...styles.tnum }}
+          valueProps={{
+            binding: envelopeBudget.groupBudgeted(id),
+            type: 'financial',
+          }}
+        />
+        <Field name="spent" width="flex" style={{ textAlign: 'right' }}>
+          <EnvelopeCellValue
+            binding={envelopeBudget.groupSumAmount(id)}
+            type="financial"
+          >
+            {props => (
+              <span title={projectionTitle}>
+                <CellValueText
+                  {...props}
+                  value={(props.value ?? 0) + projection.expected}
+                  className={css({ ...cell, color: theme.upcomingText })}
+                />
+              </span>
+            )}
+          </EnvelopeCellValue>
+        </Field>
+        <Field
+          name="balance"
+          width="flex"
+          style={{
+            textAlign: 'right',
+            paddingRight: styles.monthRightPadding,
+          }}
+        >
+          <Text
+            title={projectionTitle}
+            style={{ ...cell, ...makeBalanceAmountStyle(projection.projected) }}
+          >
+            {format(projection.projected, 'financial')}
+          </Text>
+        </Field>
+      </View>
+    );
+  }
 
   return (
     <View
@@ -260,6 +337,16 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
     });
 
   const showScheduleIndicator = schedule && scheduleStatus;
+
+  // Sela: recurring transactions that will still hit this category, and the
+  // balance they lead to (carried over the coming months like the budget does)
+  const projection = useScheduledProjection(category.id, month);
+  const expectedAmount = projection?.expected ?? 0;
+  const expectedTitle = projection
+    ? t('Includes {{amount}} expected from recurring transactions', {
+        amount: format(expectedAmount, 'financial'),
+      })
+    : undefined;
 
   return (
     <View
@@ -479,16 +566,31 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
             binding={envelopeBudget.catSumAmount(category.id)}
             type="financial"
           >
-            {props => (
-              <CellValueText
-                {...props}
-                className={css({
-                  cursor: 'pointer',
-                  ':hover': { textDecoration: 'underline' },
-                  ...makeAmountGrey(props.value),
-                })}
-              />
-            )}
+            {props =>
+              expectedAmount !== 0 ? (
+                <span title={expectedTitle}>
+                  <CellValueText
+                    {...props}
+                    value={(props.value ?? 0) + expectedAmount}
+                    className={css({
+                      cursor: 'pointer',
+                      fontStyle: 'italic',
+                      color: theme.upcomingText,
+                      ':hover': { textDecoration: 'underline' },
+                    })}
+                  />
+                </span>
+              ) : (
+                <CellValueText
+                  {...props}
+                  className={css({
+                    cursor: 'pointer',
+                    ':hover': { textDecoration: 'underline' },
+                    ...makeAmountGrey(props.value),
+                  })}
+                />
+              )
+            }
           </EnvelopeCellValue>
         </View>
       </Field>
@@ -527,7 +629,29 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
             budgeted={envelopeBudget.catBudgeted(category.id)}
             longGoal={envelopeBudget.catLongGoal(category.id)}
             tooltipDisabled={balanceMenuOpen}
-          />
+          >
+            {projection
+              ? ({ type, name, className }) => {
+                  const projected = projection.projected;
+                  return (
+                    <span title={expectedTitle}>
+                      <CellValueText
+                        type={type}
+                        name={name}
+                        value={projected}
+                        className={cx(
+                          className,
+                          css({
+                            fontStyle: 'italic',
+                            ...makeBalanceAmountStyle(projected),
+                          }),
+                        )}
+                      />
+                    </span>
+                  );
+                }
+              : undefined}
+          </BalanceWithCarryover>
         </Button>
 
         <Popover

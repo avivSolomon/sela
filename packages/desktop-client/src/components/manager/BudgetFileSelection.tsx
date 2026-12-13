@@ -536,6 +536,7 @@ export function BudgetFileSelection({
   showHeader = true,
   quickSwitchMode = false,
 }: BudgetFileSelectionProps) {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const allFiles = useSelector(state => state.budgetfiles.allFiles || []);
   const multiuserEnabled = useMultiuserEnabled();
@@ -581,7 +582,13 @@ export function BudgetFileSelection({
   const onCreate = ({ testMode = false } = {}) => {
     if (!creating) {
       setCreating(true);
-      void dispatch(createBudget({ testMode }));
+      // Sela: name a new file in the user's language (the server default is
+      // English); the demo picks its own name
+      void dispatch(
+        createBudget(
+          testMode ? { testMode } : { budgetName: t('My Finances') },
+        ),
+      );
     }
   };
 

@@ -26,6 +26,7 @@ import { CellValue } from '#components/spreadsheet/CellValue';
 import { SchedulesProvider } from '#hooks/useCachedSchedules';
 import { useFormat } from '#hooks/useFormat';
 import { useLocalPref } from '#hooks/useLocalPref';
+import { ScheduledProjectionProvider } from '#hooks/useScheduledProjection';
 import { useSheetValue } from '#hooks/useSheetValue';
 import { useSyncedPref } from '#hooks/useSyncedPref';
 import type { Binding } from '#spreadsheet';
@@ -385,17 +386,19 @@ export function BudgetTable({
           }}
         >
           <SchedulesProvider query={schedulesQuery}>
-            <BudgetGroups
-              type={budgetType}
-              categoryGroups={categoryGroups}
-              showBudgetedColumn={!showSpentColumn}
-              show3Columns={show3Columns}
-              showHiddenCategories={showHiddenCategories}
-              month={month}
-              onEditCategoryGroup={onEditCategoryGroup}
-              onEditCategory={onEditCategory}
-              onBudgetAction={onBudgetAction}
-            />
+            <ScheduledProjectionProvider startMonth={month} numMonths={1}>
+              <BudgetGroups
+                type={budgetType}
+                categoryGroups={categoryGroups}
+                showBudgetedColumn={!showSpentColumn}
+                show3Columns={show3Columns}
+                showHiddenCategories={showHiddenCategories}
+                month={month}
+                onEditCategoryGroup={onEditCategoryGroup}
+                onEditCategory={onEditCategory}
+                onBudgetAction={onBudgetAction}
+              />
+            </ScheduledProjectionProvider>
           </SchedulesProvider>
         </View>
       </PullToRefresh>

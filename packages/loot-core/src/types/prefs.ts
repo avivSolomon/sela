@@ -68,7 +68,9 @@ export type SyncedPrefs = Partial<
     | `show-hidden-tags`
     // JSON array of the named mortgage mixes. Stored with the budget, so it
     // is part of "Export data" backups.
-    | 'mortgage-saved-mixes',
+    | 'mortgage-saved-mixes'
+    // JSON: the schedule (standing order) created from the mortgage page
+    | 'mortgage-budget-link',
     string
   >
 >;

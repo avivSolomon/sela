@@ -16,6 +16,7 @@ import * as goCardlessApp from './app-gocardless/app-gocardless';
 import * as openidApp from './app-openid';
 import * as pluggai from './app-pluggyai/app-pluggyai';
 import * as secretApp from './app-secrets';
+import { handleOfficialRates } from './app-sela-rates';
 import * as simpleFinApp from './app-simplefin/app-simplefin';
 import * as syncApp from './app-sync';
 import { config } from './load-config';
@@ -71,6 +72,7 @@ if (config.get('corsProxy.enabled')) {
 
 app.use('/admin', adminApp.handlers);
 app.use('/openid', openidApp.handlers);
+app.get('/sela-rates/:source', handleOfficialRates);
 
 app.get('/mode', (req, res) => {
   res.send(config.get('mode'));

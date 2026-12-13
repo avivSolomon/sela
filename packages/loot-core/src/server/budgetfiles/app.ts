@@ -402,15 +402,20 @@ async function createBudget({
   avoidUpload,
   testMode,
   testBudgetId,
+  demoLanguage,
 }: {
   budgetName?: Budget['name'];
   avoidUpload?: boolean;
   testMode?: boolean;
   testBudgetId?: Budget['name'];
+  /** UI language, so the demo budget's names match it (Sela). */
+  demoLanguage?: string;
 } = {}) {
   let id;
   if (testMode) {
-    budgetName = budgetName || 'Test Budget';
+    budgetName =
+      budgetName ||
+      (demoLanguage?.split('-')[0] === 'he' ? 'תקציב לדוגמה' : 'Test Budget');
     id = testBudgetId || TEST_BUDGET_ID;
 
     if (await fs.exists(fs.getBudgetDir(id))) {
@@ -422,10 +427,9 @@ async function createBudget({
       await fs.removeDirRecursively(fs.getBudgetDir(id));
     }
   } else {
-    // Generate budget name if not given
-    if (!budgetName) {
-      budgetName = await uniqueBudgetName();
-    }
+    // Generate budget name if not given; keep a given name unique too
+    // (Sela passes the translated default, e.g. "הכספים שלי")
+    budgetName = await uniqueBudgetName(budgetName || undefined);
 
     id = await idFromBudgetName(budgetName);
   }
@@ -459,7 +463,7 @@ async function createBudget({
   }
 
   if (testMode) {
-    await createTestBudget(mainApp.handlers);
+    await createTestBudget(mainApp.handlers, { language: demoLanguage });
   }
 
   return {};

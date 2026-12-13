@@ -87,6 +87,8 @@ public class SelaServer {
     string method = c.Request.HttpMethod;
     if (method != "GET" && method != "HEAD") { res.StatusCode = 405; res.Close(); return; }
 
+    if (c.Request.Url.AbsolutePath.StartsWith("/sela-rates/", StringComparison.Ordinal)) { ProxyRates(c); return; }
+
     string rel = Uri.UnescapeDataString(c.Request.Url.AbsolutePath).Replace('/', '\\').TrimStart('\\');
     string full;
     try { full = Path.GetFullPath(Path.Combine(root, rel)); } catch (Exception) { res.StatusCode = 400; res.Close(); return; }
@@ -119,6 +121,44 @@ public class SelaServer {
       int n;
       while ((n = fs.Read(buf, 0, buf.Length)) > 0) { res.OutputStream.Write(buf, 0, n); }
     }
+    res.OutputStream.Close();
+  }
+
+  // Mortgage page "fetch official rates": the Bank of Israel blocks browser
+  // requests, so forward the two official sources from here (same as the
+  // Node proxy in packages/sync-server/src/app-sela-rates.js).
+  private static readonly Dictionary<string, string[]> RateSources = new Dictionary<string, string[]> {
+    {"boi", new [] {"https://edge.boi.org.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BR/1.0/MNT_RIB_BOI_D?format=csv&lastNObservations=1", "text/csv; charset=utf-8"}},
+    {"cbs", new [] {"https://api.cbs.gov.il/index/data/price?id=120010&format=json&download=false&last=13", "application/json; charset=utf-8"}}
+  };
+
+  private void ProxyRates(HttpListenerContext c) {
+    HttpListenerResponse res = c.Response;
+    string key = c.Request.Url.AbsolutePath.Substring("/sela-rates/".Length).Trim('/');
+    string[] source;
+    if (!RateSources.TryGetValue(key, out source)) { res.StatusCode = 404; res.Close(); return; }
+    byte[] body;
+    try {
+      ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+      HttpWebRequest req = (HttpWebRequest)WebRequest.Create(source[0]);
+      req.UserAgent = "sela-budget";
+      req.Timeout = 15000;
+      using (HttpWebResponse up = (HttpWebResponse)req.GetResponse())
+      using (Stream s = up.GetResponseStream())
+      using (MemoryStream ms = new MemoryStream()) {
+        s.CopyTo(ms);
+        body = ms.ToArray();
+      }
+      res.StatusCode = 200;
+      res.ContentType = source[1];
+    } catch (Exception e) {
+      body = System.Text.Encoding.UTF8.GetBytes(e.Message);
+      res.StatusCode = 502;
+      res.ContentType = "text/plain; charset=utf-8";
+    }
+    res.Headers["Cache-Control"] = "no-store";
+    res.ContentLength64 = body.Length;
+    res.OutputStream.Write(body, 0, body.Length);
     res.OutputStream.Close();
   }
 }

@@ -62,9 +62,21 @@ export function ThemeSettings() {
   );
   const installedCustomDarkTheme = parseInstalledTheme(installedDarkThemeJson);
 
+  // The built-in theme names come from a static list; show them translated.
+  const themeLabels: Record<string, string> = {
+    light: t('Light'),
+    dark: t('Dark'),
+    midnight: t('Midnight'),
+    auto: t('System default'),
+  };
+  const translated = <K extends string>(options: Array<[K, string]>) =>
+    options.map(([key, name]) => [key, themeLabels[key] ?? name] as const);
+  const builtInOptions = translated(themeOptions);
+  const builtInDarkOptions = translated(darkThemeOptions);
+
   const buildOptions = useCallback(() => {
     const options: Array<readonly [string, string] | typeof Menu.line> = [
-      ...themeOptions,
+      ...builtInOptions,
     ];
 
     if (theme !== 'auto' && installedCustomLightTheme) {
@@ -77,7 +89,7 @@ export function ThemeSettings() {
     options.push([INSTALL_NEW_VALUE, t('Custom theme')] as const);
 
     return options;
-  }, [installedCustomLightTheme, theme, t]);
+  }, [builtInOptions, installedCustomLightTheme, theme, t]);
 
   const buildLightOptions = useCallback(() => {
     const options: Array<readonly [string, string] | typeof Menu.line> = [
@@ -96,7 +108,7 @@ export function ThemeSettings() {
 
   const buildDarkOptions = useCallback(() => {
     const options: Array<readonly [string, string] | typeof Menu.line> = [
-      ...darkThemeOptions,
+      ...builtInDarkOptions,
     ];
     if (installedCustomDarkTheme) {
       options.push([
@@ -107,7 +119,7 @@ export function ThemeSettings() {
     options.push(Menu.line);
     options.push([INSTALL_CUSTOM_DARK, t('Custom theme')] as const);
     return options;
-  }, [installedCustomDarkTheme, t]);
+  }, [builtInDarkOptions, installedCustomDarkTheme, t]);
 
   const getCurrentValue = useCallback(() => {
     if (installedCustomLightTheme && theme !== 'auto') {

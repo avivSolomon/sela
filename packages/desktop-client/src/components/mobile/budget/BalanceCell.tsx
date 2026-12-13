@@ -12,8 +12,10 @@ import { css, cx } from '@emotion/css';
 import { AutoTextSize } from 'auto-text-size';
 
 import { BalanceWithCarryover } from '#components/budget/BalanceWithCarryover';
+import { makeBalanceAmountStyle } from '#components/budget/util';
 import { PrivacyFilter } from '#components/PrivacyFilter';
 import { useFormat } from '#hooks/useFormat';
+import { useScheduledProjection } from '#hooks/useScheduledProjection';
 import { useSyncedPref } from '#hooks/useSyncedPref';
 import type { Binding } from '#spreadsheet';
 import { envelopeBudget, trackingBudget } from '#spreadsheet/bindings';
@@ -26,6 +28,8 @@ type BalanceCellProps = {
     'leftover' | 'sum-amount'
   >;
   category: CategoryEntity;
+  /** Sela: to include recurring transactions still to come */
+  month?: string;
   show3Columns?: boolean;
   onPress?: () => void;
   'aria-label'?: string;
@@ -34,10 +38,12 @@ type BalanceCellProps = {
 export function BalanceCell({
   binding,
   category,
+  month,
   show3Columns,
   onPress,
   'aria-label': ariaLabel,
 }: BalanceCellProps) {
+  const projection = useScheduledProjection(category.id, month ?? '');
   const { t } = useTranslation();
   const [budgetType = 'envelope'] = useSyncedPref('budgetType');
   const columnWidth = getColumnWidth({
@@ -79,38 +85,45 @@ export function BalanceCell({
       longGoal={longGoal}
       CarryoverIndicator={MobileCarryoverIndicator}
     >
-      {({ type, value, className: defaultClassName }) => (
-        <Button
-          variant="bare"
-          style={{
-            ...PILL_STYLE,
-            maxWidth: columnWidth,
-          }}
-          onPress={onPress}
-          aria-label={ariaLabel}
-        >
-          <PrivacyFilter>
-            <AutoTextSize
-              key={value}
-              as={Text}
-              minFontSizePx={6}
-              maxFontSizePx={12}
-              mode="oneline"
-              className={cx(
-                defaultClassName,
-                css({
-                  ...styles.tnum,
-                  maxWidth: columnWidth,
-                  textAlign: 'right',
-                  fontSize: 12,
-                }),
-              )}
-            >
-              {format(value, type)}
-            </AutoTextSize>
-          </PrivacyFilter>
-        </Button>
-      )}
+      {({ type, value: actual, className: defaultClassName }) => {
+        const value = projection ? projection.projected : actual;
+        return (
+          <Button
+            variant="bare"
+            style={{
+              ...PILL_STYLE,
+              maxWidth: columnWidth,
+            }}
+            onPress={onPress}
+            aria-label={ariaLabel}
+          >
+            <PrivacyFilter>
+              <AutoTextSize
+                key={value}
+                as={Text}
+                minFontSizePx={6}
+                maxFontSizePx={12}
+                mode="oneline"
+                className={cx(
+                  defaultClassName,
+                  css({
+                    ...styles.tnum,
+                    ...(projection && {
+                      fontStyle: 'italic',
+                      ...makeBalanceAmountStyle(value),
+                    }),
+                    maxWidth: columnWidth,
+                    textAlign: 'right',
+                    fontSize: 12,
+                  }),
+                )}
+              >
+                {format(value, type)}
+              </AutoTextSize>
+            </PrivacyFilter>
+          </Button>
+        );
+      }}
     </BalanceWithCarryover>
   );
 }

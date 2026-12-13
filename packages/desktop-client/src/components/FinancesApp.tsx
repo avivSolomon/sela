@@ -34,6 +34,7 @@ import { Notifications } from './Notifications';
 import { MobilePageHeaderProvider, MobilePageHeaderSlot } from './Page';
 import { Reports } from './reports';
 import { NarrowAlternate, WideComponent } from './responsive';
+import { MonthlyReviewPage } from './review/MonthlyReviewPage';
 import { useMultiuserEnabled } from './ServerContext';
 import { Settings } from './settings';
 import { FloatableSidebar } from './sidebar';
@@ -305,6 +306,7 @@ export function FinancesApp() {
                     />
                     <Route path="/tags" element={<ManageTagsPage />} />
                     <Route path="/mortgage" element={<MortgagePage />} />
+                    <Route path="/review" element={<MonthlyReviewPage />} />
                     <Route path="/settings" element={<Settings />} />
 
                     <Route

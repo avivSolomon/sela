@@ -1,12 +1,13 @@
 import { send } from '@actual-app/core/platform/client/connection';
 import type { RemoteFile } from '@actual-app/core/server/cloud-storage';
 import { getUnsafeZipMeta } from '@actual-app/core/shared/errors';
+import * as Platform from '@actual-app/core/shared/platform';
 import type { Budget } from '@actual-app/core/types/budget';
 import type { File } from '@actual-app/core/types/file';
 import type { Handlers } from '@actual-app/core/types/handlers';
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
-import { t } from 'i18next';
+import i18n, { t } from 'i18next';
 
 import { resetApp, setAppState } from '#app/appSlice';
 import { closeModal, pushModal } from '#modals/modalsSlice';
@@ -159,7 +160,14 @@ export const createBudget = createAppAsyncThunk(
     if (demoMode) {
       await send('create-demo-budget');
     } else {
-      await send('create-budget', { testMode, budgetName });
+      await send('create-budget', {
+        testMode,
+        budgetName,
+        // Sela: Hebrew demo names when the app is in Hebrew (e2e tests run
+        // in English and keep the original names)
+        demoLanguage:
+          testMode && !Platform.isPlaywright ? i18n.language : undefined,
+      });
     }
 
     dispatch(closeModal());

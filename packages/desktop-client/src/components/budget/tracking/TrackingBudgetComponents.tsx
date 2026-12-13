@@ -15,7 +15,7 @@ import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
 import * as monthUtils from '@actual-app/core/shared/months';
-import { css } from '@emotion/css';
+import { css, cx } from '@emotion/css';
 import { t } from 'i18next';
 
 import type {
@@ -23,7 +23,10 @@ import type {
   CategoryMonthProps,
 } from '#components/budget';
 import { BalanceWithCarryover } from '#components/budget/BalanceWithCarryover';
-import { makeAmountGrey } from '#components/budget/util';
+import {
+  makeAmountGrey,
+  makeBalanceAmountStyle,
+} from '#components/budget/util';
 import { NotesButton } from '#components/NotesButton';
 import { CellValue, CellValueText } from '#components/spreadsheet/CellValue';
 import { Field, SheetCell } from '#components/table';
@@ -31,6 +34,7 @@ import type { SheetCellProps } from '#components/table';
 import { useCategoryScheduleGoalTemplateIndicator } from '#hooks/useCategoryScheduleGoalTemplateIndicator';
 import { useFormat } from '#hooks/useFormat';
 import { useNavigate } from '#hooks/useNavigate';
+import { useScheduledProjection } from '#hooks/useScheduledProjection';
 import { useSheetValue } from '#hooks/useSheetValue';
 import { useUndo } from '#hooks/useUndo';
 import type { Binding, SheetFields } from '#spreadsheet';
@@ -224,6 +228,15 @@ export const CategoryMonth = memo(function CategoryMonth({
       category,
       month,
     });
+
+  // Sela: recurring transactions still to come, and the balance they lead to
+  const projection = useScheduledProjection(category.id, month);
+  const expectedAmount = projection?.expected ?? 0;
+  const expectedTitle = projection
+    ? t('Includes {{amount}} expected from recurring transactions', {
+        amount: format(expectedAmount, 'financial'),
+      })
+    : undefined;
 
   const showScheduleIndicator = schedule && scheduleStatus;
 
@@ -444,18 +457,33 @@ export const CategoryMonth = memo(function CategoryMonth({
             binding={trackingBudget.catSumAmount(category.id)}
             type="financial"
           >
-            {props => (
-              <CellValueText
-                {...props}
-                className={css({
-                  cursor: 'pointer',
-                  ':hover': {
-                    textDecoration: 'underline',
-                  },
-                  ...makeAmountGrey(props.value),
-                })}
-              />
-            )}
+            {props =>
+              expectedAmount !== 0 ? (
+                <span title={expectedTitle}>
+                  <CellValueText
+                    {...props}
+                    value={(props.value ?? 0) + expectedAmount}
+                    className={css({
+                      cursor: 'pointer',
+                      fontStyle: 'italic',
+                      color: theme.upcomingText,
+                      ':hover': { textDecoration: 'underline' },
+                    })}
+                  />
+                </span>
+              ) : (
+                <CellValueText
+                  {...props}
+                  className={css({
+                    cursor: 'pointer',
+                    ':hover': {
+                      textDecoration: 'underline',
+                    },
+                    ...makeAmountGrey(props.value),
+                  })}
+                />
+              )
+            }
           </TrackingCellValue>
         </View>
       </Field>
@@ -484,7 +512,26 @@ export const CategoryMonth = memo(function CategoryMonth({
               goal={trackingBudget.catGoal(category.id)}
               budgeted={trackingBudget.catBudgeted(category.id)}
               longGoal={trackingBudget.catLongGoal(category.id)}
-            />
+            >
+              {projection
+                ? ({ type, name, className }) => (
+                    <span title={expectedTitle}>
+                      <CellValueText
+                        type={type}
+                        name={name}
+                        value={projection.projected}
+                        className={cx(
+                          className,
+                          css({
+                            fontStyle: 'italic',
+                            ...makeBalanceAmountStyle(projection.projected),
+                          }),
+                        )}
+                      />
+                    </span>
+                  )
+                : undefined}
+            </BalanceWithCarryover>
           </Button>
 
           <Popover

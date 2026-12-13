@@ -53,9 +53,31 @@ export function DuplicateFileModal({
     })();
   }, [file.name, fileEndingTranslation]);
 
+  // Sela: the server's reason, shown in the user's language
+  const nameProblemText = (
+    result: Awaited<ReturnType<typeof validateBudgetName>>,
+    name: string,
+  ) => {
+    switch (result.reason) {
+      case 'blank':
+        return t('Budget name cannot be blank');
+      case 'tooLong':
+        return t('Budget name is too long (max length 100)');
+      case 'exists':
+        return t('"{{name}}" already exists, try "{{uniqueName}}" instead', {
+          name,
+          uniqueName: result.uniqueName,
+        });
+      default:
+        return result.message;
+    }
+  };
+
   const validateAndSetName = async (name: string) => {
     const trimmedName = name.trim();
-    const { valid, message } = await validateBudgetName(trimmedName);
+    const result = await validateBudgetName(trimmedName);
+    const { valid } = result;
+    const message = nameProblemText(result, trimmedName);
     if (valid) {
       setNewName(trimmedName);
       setNameError(null);
@@ -66,7 +88,9 @@ export function DuplicateFileModal({
   };
 
   const handleDuplicate = async (sync: 'localOnly' | 'cloudSync') => {
-    const { valid, message } = await validateBudgetName(newName);
+    const result = await validateBudgetName(newName);
+    const { valid } = result;
+    const message = nameProblemText(result, newName);
     if (valid) {
       setLoadingState(sync === 'cloudSync' ? 'cloud' : 'local');
 
@@ -237,6 +261,8 @@ export function DuplicateFileModal({
 async function validateBudgetName(name: string): Promise<{
   valid: boolean;
   message?: string;
+  reason?: 'blank' | 'tooLong' | 'exists';
+  uniqueName?: string;
 }> {
   return send('validate-budget-name', { name });
 }

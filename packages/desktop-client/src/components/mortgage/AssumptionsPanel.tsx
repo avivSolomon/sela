@@ -11,6 +11,7 @@ import { CpiImportButton } from './CpiImportButton';
 import { parseNumberList } from './format';
 import { LabeledField } from './LabeledField';
 import { NumberField } from './NumberField';
+import { OfficialRatesButton } from './OfficialRatesButton';
 
 type AssumptionsPanelProps = {
   mix: MortgageMix;
@@ -66,6 +67,19 @@ export function AssumptionsPanel({
             }
           />
         </LabeledField>
+        <OfficialRatesButton
+          onApply={({ prime, cpiPerYear }) =>
+            onChange({
+              ...mix,
+              prime: prime ?? mix.prime,
+              cpi: {
+                ...mix.cpi,
+                defaultAnnualPercent:
+                  cpiPerYear ?? mix.cpi.defaultAnnualPercent,
+              },
+            })
+          }
+        />
       </View>
 
       <View style={{ alignItems: 'flex-start' }}>

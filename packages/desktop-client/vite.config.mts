@@ -3,7 +3,7 @@ import type { ChildProcess } from 'node:child_process';
 import { createReadStream } from 'node:fs';
 import { cp, mkdir, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import * as path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 import {
   defaultDbPath,
@@ -215,6 +215,25 @@ const lootCoreBackend = (): Plugin => ({
   },
 });
 
+// Sela: serve the official Israeli rates (Bank of Israel + CBS) from the dev
+// server too, so the mortgage page's "fetch rates" button works under
+// `yarn start`. The sync server exposes the same endpoint in production.
+const selaRates = (): Plugin => ({
+  name: 'sela-rates',
+  configureServer(server) {
+    server.middlewares.use('/sela-rates', async (req, res) => {
+      const modulePath = path.resolve(
+        __dirname,
+        '../sync-server/src/app-sela-rates.js',
+      );
+      const { handleOfficialRates } = await import(
+        pathToFileURL(modulePath).href
+      );
+      await handleOfficialRates(req, res);
+    });
+  },
+});
+
 const pluginsServiceAssets = (): Plugin => ({
   name: 'plugins-service-assets',
   configureServer(server) {
@@ -385,6 +404,7 @@ export default defineConfig(async ({ mode, command }) => {
                 /^\/kcab\/.*$/,
                 /^\/plugin-data\/.*$/,
                 /^\/enablebanking\/.*$/,
+                /^\/sela-rates.*$/,
               ],
             },
           }),
@@ -392,6 +412,7 @@ export default defineConfig(async ({ mode, command }) => {
       addWatchers(),
       mode === 'desktop' || isVitest ? undefined : lootCoreBackend(),
       mode === 'desktop' ? undefined : pluginsServiceAssets(),
+      mode === 'desktop' || isVitest ? undefined : selaRates(),
       react(),
       babel({
         include: [reactCompilerInclude],
