@@ -6,6 +6,9 @@
 //      columns (track, linkage, balance, rate, period, payment).
 //   2. Line pass (PDF / free text fallback): every line that mentions a
 //      linkage keyword is mined for numbers.
+//   3. Principle approval (אישור עקרוני, PDF): the uniform Bank of Israel
+//      layout puts every track in a column under "מסלול N", one table per
+//      basket (סל). It is read by the position of each column on the page.
 // The result is always shown to the user for confirmation before it is used.
 
 import type {
@@ -20,11 +23,22 @@ export type ParsedTrack = Omit<MortgageTrack, 'id' | 'rateChanges'> & {
 /** Why nothing could be read (shown to the user, translated). */
 export type ParseProblem = 'noTracks' | 'oldXls' | 'unsupported';
 
+/** One basket (סל) of a principle approval: its tracks, as offered. */
+export type Basket = { name: string; tracks: ParsedTrack[] };
+
 export type ParseResult = {
   tracks: ParsedTrack[];
   prime?: number;
   problem?: ParseProblem;
+  /** A principle approval: every basket; `tracks` holds the default one. */
+  baskets?: Basket[];
+  basketIndex?: number;
 };
+
+/** A piece of text on a PDF page: x of its left edge and its width. */
+export type PdfItem = { x: number; w: number; str: string };
+/** Items that share a line, right to left (Hebrew reading order). */
+export type PdfRow = { page: number; items: PdfItem[] };
 
 type Cell = string | number | null;
 
@@ -220,11 +234,13 @@ export function parseTable(rows: Cell[][], prime?: number): ParseResult {
   };
 }
 
-function findPrime(texts: string[]) {
+export function findPrime(texts: string[]) {
   for (const t of texts) {
-    const m = t.match(/(?:ריבית\s*)?פריים[^\d]{0,40}(\d+(?:\.\d+)?)\s*%/);
-    if (m) {
-      const v = parseFloat(m[1]);
+    const m = t.match(/(?:ריבית\s*)?פריים([^\d]{0,40})(\d+(?:\.\d+)?)\s*%/);
+    // "הפריים (ריבית בנק ישראל + 1.5%)" names the margin over the Bank of
+    // Israel rate, not the prime itself
+    if (m && !/\+|בתוספת|ישראל/.test(m[1])) {
+      const v = parseFloat(m[2]);
       if (v > 0 && v < 20) return v;
     }
   }
@@ -288,39 +304,252 @@ export function parseLines(lines: string[], prime?: number): ParseResult {
   };
 }
 
-async function readPdfLines(file: File): Promise<string[]> {
+const itemCenter = (item: PdfItem) => item.x + item.w / 2;
+
+/** Column centers of a "מסלול 1 · מסלול 2 · … · סה"כ" header row. */
+function trackColumns(row: PdfRow) {
+  const tracks: number[] = [];
+  let total: number | null = null;
+  row.items.forEach((item, i) => {
+    const s = item.str.trim();
+    const next = row.items[i + 1];
+    if (/^מסלול\s*\d+$/.test(s)) {
+      tracks.push(itemCenter(item));
+    } else if (s === 'מסלול' && next && /^\d+$/.test(next.str.trim())) {
+      tracks.push((next.x + item.x + item.w) / 2);
+    } else if (/^סה["״]?כ$/.test(s)) {
+      total = itemCenter(item);
+    }
+  });
+  if (!tracks.length) return null;
+  tracks.sort((a, b) => b - a);
+  const all = total == null ? tracks : [...tracks, total];
+  let spacing = Infinity;
+  for (let i = 1; i < all.length; i++) {
+    spacing = Math.min(spacing, Math.abs(all[i - 1] - all[i]));
+  }
+  return { tracks, total, spacing: Number.isFinite(spacing) ? spacing : 100 };
+}
+
+const BASKET_TITLE = /סל\s*(אחיד\s*\d+|מוצע)/g;
+const SPREAD_MARK =
+  /(\d+(?:\.\d+)?)\s*([+-])\s*[פצP]|[פצP]\s*([+-])\s*(\d+(?:\.\d+)?)/;
+
+function basketTitle(rows: PdfRow[], headerIndex: number, fallback: string) {
+  const page = rows[headerIndex].page;
+  for (let r = headerIndex - 1; r >= Math.max(0, headerIndex - 6); r--) {
+    if (rows[r].page !== page) break;
+    const titles = rowText(rows[r]).match(BASKET_TITLE);
+    // the summary page lists all baskets on one line: not a title
+    if (titles?.length === 1) return titles[0].replace(/\s+/g, ' ');
+  }
+  return fallback;
+}
+
+function rowText(row: PdfRow) {
+  return row.items.map(i => i.str).join(' ');
+}
+
+function cleanTrackName(text: string) {
+  return text.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+}
+
+/**
+ * Read the baskets of a principle approval (the uniform layout every Israeli
+ * bank uses): each basket is a table whose columns are the tracks.
+ */
+export function parseApproval(rows: PdfRow[]): Basket[] {
+  const baskets: Basket[] = [];
+  for (let h = 0; h < rows.length; h++) {
+    const columns = trackColumns(rows[h]);
+    if (!columns) continue;
+    const { tracks: cols, total, spacing } = columns;
+    const n = cols.length;
+    const names = Array<string>(n).fill('');
+    const amounts = Array<number | null>(n).fill(null);
+    const months = Array<number | null>(n).fill(null);
+    const rates = Array<number | null>(n).fill(null);
+    const nominal = Array<number | null>(n).fill(null);
+    const base = Array<number | null>(n).fill(null);
+    const spread = Array<number | null>(n).fill(null);
+    const payments = Array<number | null>(n).fill(null);
+    const pending = Array<'base' | 'spread' | 'minus' | null>(n).fill(null);
+    let seenAmount = false;
+    let seenPayment = false;
+
+    let r = h + 1;
+    for (; r < rows.length; r++) {
+      const row = rows[r];
+      if (row.page !== rows[h].page || trackColumns(row)) break;
+      const text = rowText(row);
+      if (
+        text.match(BASKET_TITLE)?.length === 1 &&
+        !/שם\s*ה?הלוואה/.test(text)
+      ) {
+        break;
+      }
+      const cells = Array<string>(n).fill('');
+      const label: string[] = [];
+      for (const item of row.items) {
+        const c = itemCenter(item);
+        // labels sit right of the first track; with one track and a far
+        // total column the spacing says little, so a column is at most
+        // ~120pt wide
+        if (c > cols[0] + Math.min(spacing, 120) * 0.55) {
+          label.push(item.str);
+          continue;
+        }
+        let best = 0;
+        cols.forEach((x, k) => {
+          if (Math.abs(x - c) < Math.abs(cols[best] - c)) best = k;
+        });
+        if (total != null && Math.abs(total - c) < Math.abs(cols[best] - c)) {
+          continue;
+        }
+        cells[best] = cells[best] ? `${cells[best]} ${item.str}` : item.str;
+      }
+      const labelText = label.join(' ');
+
+      if (/סכום\s*ה?הלוואה/.test(labelText)) {
+        cells.forEach((cell, k) => (amounts[k] = parseNumber(cell)));
+        seenAmount = true;
+        continue;
+      }
+      if (!seenAmount) {
+        cells.forEach((cell, k) => (names[k] = `${names[k]} ${cell}`));
+        continue;
+      }
+      if (/תקופ/.test(labelText) && !months.some(m => m != null)) {
+        cells.forEach((cell, k) => {
+          const value = parseNumber(cell);
+          months[k] =
+            value != null &&
+            Number.isInteger(value) &&
+            value > 0 &&
+            value <= 600
+              ? value
+              : null;
+        });
+        continue;
+      }
+      if (/החזר/.test(labelText)) {
+        if (!seenPayment) {
+          cells.forEach((cell, k) => (payments[k] = parseNumber(cell)));
+        }
+        seenPayment = true;
+        continue;
+      }
+      const isRateRow = /שיעור\s*ה?ריבית/.test(labelText);
+      cells.forEach((cell, k) => {
+        if (!cell) return;
+        const mark = cell.match(SPREAD_MARK);
+        if (mark) {
+          const sign = mark[2] ?? mark[3];
+          spread[k] = parseFloat(sign + (mark[1] ?? mark[4]));
+          return;
+        }
+        if (/נומינלית/.test(cell)) {
+          nominal[k] = parseNumber(cell);
+          return;
+        }
+        // "ריבית בסיס: 6%" / "תוספת/הפחתה: -0.8%", or in words:
+        // "הריבית הבסיסית (פריים) בניכוי 0.450%"
+        if (/ריבית\s*בסיס/.test(cell)) pending[k] = 'base';
+        else if (/בניכוי|פחות/.test(cell)) pending[k] = 'minus';
+        else if (/תוספת|הפחתה|מרווח/.test(cell)) pending[k] = 'spread';
+        const value = parseNumber(cell);
+        if (value == null) return;
+        if (pending[k] === 'base') base[k] = value;
+        else if (pending[k] === 'spread') spread[k] = value;
+        else if (pending[k] === 'minus') spread[k] = -Math.abs(value);
+        else if (isRateRow && rates[k] == null) rates[k] = value;
+        pending[k] = null;
+      });
+    }
+
+    const tracks: ParsedTrack[] = [];
+    cols.forEach((_, k) => {
+      const amount = amounts[k];
+      if (amount == null || amount < 1000) return;
+      const name = cleanTrackName(names[k]);
+      const linkage = detectLinkage(name) ?? 'fixed';
+      const rate = nominal[k] ?? rates[k];
+      let annualRate = rate ?? 0;
+      if (linkage === 'prime') {
+        annualRate =
+          spread[k] ??
+          (rate != null && base[k] != null
+            ? Math.round((rate - base[k]) * 100) / 100
+            : 0);
+      }
+      const term = months[k];
+      tracks.push({
+        name: name || `מסלול ${k + 1}`,
+        linkage,
+        principal: Math.round(amount),
+        annualRate,
+        years:
+          term != null && term > 0 ? Math.round((term / 12) * 10) / 10 : 20,
+        payment: payments[k] ?? undefined,
+      });
+    });
+    if (tracks.length) {
+      baskets.push({
+        name: basketTitle(rows, h, `סל ${baskets.length + 1}`),
+        tracks,
+      });
+    }
+    h = r - 1;
+  }
+  return baskets;
+}
+
+/** The basket to offer first: the bank's proposal, else the first one. */
+export function defaultBasket(baskets: Basket[]) {
+  const proposed = baskets.findIndex(b => /מוצע/.test(b.name));
+  return proposed >= 0 ? proposed : 0;
+}
+
+async function readPdfRows(file: File): Promise<PdfRow[]> {
   const pdfjs = await import('pdfjs-dist');
   const workerUrl = (await import('pdfjs-dist/build/pdf.worker.min.mjs?url'))
     .default;
   pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
   const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() })
     .promise;
-  const lines: string[] = [];
+  const rows: PdfRow[] = [];
   for (let p = 1; p <= doc.numPages; p++) {
     const page = await doc.getPage(p);
     const content = await page.getTextContent();
-    const byY = new Map<number, { x: number; str: string }[]>();
+    const byY = new Map<number, PdfItem[]>();
     for (const item of content.items) {
       if (!('str' in item) || !item.str.trim()) continue;
       const y = Math.round(item.transform[5]);
       const key = [...byY.keys()].find(k => Math.abs(k - y) <= 2) ?? y;
       const list = byY.get(key) ?? [];
-      list.push({ x: item.transform[4], str: item.str });
+      list.push({ x: item.transform[4], w: item.width, str: item.str });
       byY.set(key, list);
     }
     [...byY.entries()]
       .sort((a, b) => b[0] - a[0])
       .forEach(([, items]) => {
         // Hebrew reads right-to-left
-        lines.push(
-          items
-            .sort((a, b) => b.x - a.x)
-            .map(i => i.str)
-            .join(' '),
-        );
+        rows.push({ page: p, items: items.sort((a, b) => b.x - a.x) });
       });
   }
-  return lines;
+  return rows;
+}
+
+/** A PDF: a principle approval when it has baskets, else free text. */
+export function parsePdfRows(rows: PdfRow[], prime?: number): ParseResult {
+  const baskets = parseApproval(rows);
+  if (baskets.length) {
+    const basketIndex = defaultBasket(baskets);
+    // an approval's prime is the one on the day it was issued: keep the
+    // current prime; prime tracks carry their margin
+    return { tracks: baskets[basketIndex].tracks, baskets, basketIndex };
+  }
+  return parseLines(rows.map(rowText), prime);
 }
 
 function parseCsvText(text: string): Cell[][] {
@@ -364,7 +593,7 @@ export async function parseBankFile(
 ): Promise<ParseResult> {
   const name = file.name.toLowerCase();
   if (name.endsWith('.pdf')) {
-    return parseLines(await readPdfLines(file), prime);
+    return parsePdfRows(await readPdfRows(file), prime);
   }
   if (name.endsWith('.xlsx') || name.endsWith('.xlsm')) {
     const { default: readXlsxFile } = await import('read-excel-file/browser');

@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { Button } from '@actual-app/components/button';
+import { Select } from '@actual-app/components/select';
 import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
@@ -79,6 +80,17 @@ export function BankImportButton({ mix, onChange }: BankImportButtonProps) {
     }
   };
 
+  // a principle approval offers several baskets: show the one picked
+  const chooseBasket = (value: string) => {
+    if (!preview?.baskets) return;
+    const index = Number(value);
+    setPreview({
+      ...preview,
+      basketIndex: index,
+      tracks: preview.baskets[index].tracks,
+    });
+  };
+
   const apply = () => {
     if (!preview) return;
     onChange({
@@ -132,6 +144,31 @@ export function BankImportButton({ mix, onChange }: BankImportButtonProps) {
               { count: preview.tracks.length, fileName: preview.fileName },
             )}
           </Text>
+          {preview.baskets && preview.baskets.length > 1 && (
+            <View style={{ gap: 4, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 13 }}>
+                {t(
+                  'This is a principle approval with {{count}} baskets. The basket the bank proposes is shown; choose another to compare:',
+                  { count: preview.baskets.length },
+                )}
+              </Text>
+              <Select
+                aria-label={t('Basket')}
+                value={String(preview.basketIndex ?? 0)}
+                onChange={chooseBasket}
+                options={preview.baskets.map(
+                  (basket, index) =>
+                    [
+                      String(index),
+                      t('{{name}} ({{count}} tracks)', {
+                        name: basket.name,
+                        count: basket.tracks.length,
+                      }),
+                    ] as const,
+                )}
+              />
+            </View>
+          )}
           <View style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
