@@ -11,9 +11,11 @@ import { SpaceBetween } from '@actual-app/components/space-between';
 import { useToggle } from 'usehooks-ts';
 
 import { useFeatureFlag } from '#hooks/useFeatureFlag';
+import { useNavigate } from '#hooks/useNavigate';
 import { pushModal } from '#modals/modalsSlice';
 import { useDispatch } from '#redux';
 
+import { guideSectionForPath } from './guide/guideContent';
 import { useTour } from './tour/TourProvider';
 
 const getPageDocs = (page: string) => {
@@ -41,6 +43,7 @@ function openDocsForCurrentPage() {
 }
 
 type HelpMenuItem =
+  | 'guide'
   | 'docs'
   | 'discord'
   | 'keyboard-shortcuts'
@@ -84,9 +87,14 @@ export const HelpMenu = () => {
   const dispatch = useDispatch();
   const page = useLocation().pathname;
   const { startTour } = useTour();
+  const navigate = useNavigate();
 
   const handleItemSelect = (item: HelpMenuItem) => {
     switch (item) {
+      case 'guide':
+        // Sela: the in-app guide, at the subject of this page
+        void navigate(`/guide#${guideSectionForPath(page)}`);
+        break;
       case 'docs':
         openDocsForCurrentPage();
         break;
@@ -126,9 +134,10 @@ export const HelpMenu = () => {
             handleItemSelect(item);
           }}
           items={[
+            { name: 'guide', text: t('Sela guide: how to run the budget') },
             {
               name: 'docs',
-              text: t('Documentation'),
+              text: t('Documentation (English)'),
             },
             {
               name: 'discord',

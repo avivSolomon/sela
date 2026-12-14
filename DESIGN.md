@@ -72,6 +72,15 @@ components:
 
 ## 1. Overview
 
+**Sela identity (light theme).** Sela keeps the Actual system and its token
+layer, and maps the light theme to its own palette in `palette.css`: warm
+**stone** neutrals (`--palette-stone*`, page background stone100, borders
+stone100-150, text #24221e) in place of navy, and a calm **steel blue** accent
+(`--palette-steel*`, primary steel500) in place of purple. The accent is kept
+apart from the green and red that mean money in and out. The dark and midnight
+themes are unchanged. Sela pages group their content in white cards (8px
+radius, 1px border) on the stone page.
+
 **Creative North Star: "The Home Office"**
 
 Actual feels like a tidy personal desk: familiar, unpretentious, everything within reach. It is a tool people open weekly for years to reconcile accounts and move envelope money around, so the interface optimizes for routine, not first impressions. Density is moderate-to-high (this is a table-driven app), feedback is instant, and decoration is close to zero. The financial numbers are the interface; everything else exists to keep them legible and trustworthy.

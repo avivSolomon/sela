@@ -15,7 +15,7 @@ import {
   SvgTuning,
   SvgWallet,
 } from '@actual-app/components/icons/v1';
-import { SvgCalendar3 } from '@actual-app/components/icons/v2';
+import { SvgCalendar3, SvgHelp } from '@actual-app/components/icons/v2';
 import { View } from '@actual-app/components/view';
 
 import { useIsTestEnv } from '#hooks/useIsTestEnv';
@@ -50,11 +50,14 @@ export function PrimaryButtons() {
 
   return (
     <View data-testid="sidebar-primary-buttons" style={{ flexShrink: 0 }}>
+      {/* Sela: in the order of the work — now, what happened, what repeats,
+          the mortgage, deeper reports, and the guide */}
       <Item title={t('Budget')} Icon={SvgWallet} to="/budget" />
-      <Item title={t('Reports')} Icon={SvgReports} to="/reports" />
-      <Item title={t('Schedules')} Icon={SvgCalendar3} to="/schedules" />
       <Item title={t('Monthly review')} Icon={SvgTime} to="/review" />
+      <Item title={t('Schedules')} Icon={SvgCalendar3} to="/schedules" />
       <Item title={t('Mortgage')} Icon={SvgHome} to="/mortgage" />
+      <Item title={t('Reports')} Icon={SvgReports} to="/reports" />
+      <Item title={t('Guide')} Icon={SvgHelp} to="/guide" />
       <Item
         title={t('More')}
         Icon={isOpen ? SvgCheveronDown : SvgCheveronRight}

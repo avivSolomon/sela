@@ -17,7 +17,7 @@ import {
   SvgTuning,
   SvgWallet,
 } from '@actual-app/components/icons/v1';
-import { SvgCalendar3 } from '@actual-app/components/icons/v2';
+import { SvgCalendar3, SvgHelp } from '@actual-app/components/icons/v2';
 import { styles } from '@actual-app/components/styles';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
@@ -137,6 +137,12 @@ export function MobileNavTabs() {
       path: '/review',
       style: navTabStyle,
       Icon: SvgTime,
+    },
+    {
+      name: t('Guide'),
+      path: '/guide',
+      style: navTabStyle,
+      Icon: SvgHelp,
     },
     {
       name: t('Payees'),
