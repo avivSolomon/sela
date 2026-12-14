@@ -16,7 +16,7 @@ import { View } from '@actual-app/components/view';
 import type { ScheduleStatusType } from '@actual-app/core/shared/schedules';
 import { titleFirst } from '@actual-app/core/shared/util';
 
-import { getStatusLabel } from '#util/schedule';
+import { getStatusDescription, getStatusLabel } from '#util/schedule';
 
 // Consists of Schedule Statuses + Transaction statuses
 export type StatusTypes =
@@ -96,6 +96,7 @@ export function StatusBadge({ status }: { status: ScheduleStatusType }) {
   const { color, backgroundColor, Icon } = getStatusProps(status);
   return (
     <View
+      title={getStatusDescription(status)}
       style={{
         color,
         backgroundColor,

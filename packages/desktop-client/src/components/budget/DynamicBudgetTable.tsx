@@ -34,6 +34,11 @@ function getNumPossibleMonths(width: number, categoryWidth: number) {
   return 6;
 }
 
+const SIDE_SUMMARY_WIDTH = 300;
+const SIDE_GAP = 16;
+// breathing room left on both sides of the page together
+const PAGE_MARGIN = 64;
+
 type DynamicBudgetTableProps = {
   width: number;
   height: number;
@@ -61,7 +66,25 @@ const DynamicBudgetTable = ({
     200 + 100 * categoryExpandedState,
   );
   const numMonths = Math.min(numPossible, maxMonths);
-  const maxWidth = 200 + 100 * categoryExpandedState + 500 * numMonths;
+  const baseTableWidth = 200 + 100 * categoryExpandedState + 500 * numMonths;
+  // Sela: with one month on a wide screen, the month summary goes in a
+  // column beside the table instead of a row above it, so the table starts
+  // at the top and shows more rows, and the side space is used; the month
+  // column may widen a little (up to 640px) instead of leaving empty margins
+  const sideSummaryWidth =
+    numMonths === 1 &&
+    width >= baseTableWidth + SIDE_SUMMARY_WIDTH + SIDE_GAP + PAGE_MARGIN
+      ? SIDE_SUMMARY_WIDTH
+      : undefined;
+  const tableWidth = sideSummaryWidth
+    ? baseTableWidth +
+      Math.min(
+        140,
+        width - baseTableWidth - sideSummaryWidth - SIDE_GAP - PAGE_MARGIN,
+      )
+    : baseTableWidth;
+  const maxWidth =
+    tableWidth + (sideSummaryWidth ? sideSummaryWidth + SIDE_GAP : 0);
 
   useEffect(() => {
     setDisplayMax(numPossible);
@@ -154,6 +177,9 @@ const DynamicBudgetTable = ({
             numMonths={numMonths}
             monthBounds={monthBounds}
             onMonthSelect={_onMonthSelect}
+            sideSummarySpace={
+              sideSummaryWidth ? sideSummaryWidth + SIDE_GAP : 0
+            }
           />
           <BudgetTable
             type={type}
@@ -162,6 +188,7 @@ const DynamicBudgetTable = ({
             numMonths={numMonths}
             monthBounds={monthBounds}
             onBudgetAction={onBudgetAction}
+            sideSummaryWidth={sideSummaryWidth}
             {...props}
           />
         </ErrorBoundary>

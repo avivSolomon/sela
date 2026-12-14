@@ -9,6 +9,8 @@ import { View } from '@actual-app/components/view';
 import { sanitizeMix, summarizeMix } from '@actual-app/core/shared/mortgage';
 import type { MixSummary, MortgageMix } from '@actual-app/core/shared/mortgage';
 
+import { useCategories } from '#hooks/useCategories';
+import { useLocalPref } from '#hooks/useLocalPref';
 import { useNavigate } from '#hooks/useNavigate';
 import { useOffBudgetAccounts } from '#hooks/useOffBudgetAccounts';
 import { useOnBudgetAccounts } from '#hooks/useOnBudgetAccounts';
@@ -109,6 +111,9 @@ export function BudgetLinkSection({
 }: BudgetLinkSectionProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [, setBudgetStartMonth] = useLocalPref('budget.startMonth');
+  const { data: { grouped: categoryGroups } = { grouped: [] } } =
+    useCategories();
   const { data: accounts = [] } = useOnBudgetAccounts();
   const { data: offBudget = [] } = useOffBudgetAccounts();
   const openAccounts = accounts.filter(account => !account.closed);
@@ -122,6 +127,15 @@ export function BudgetLinkSection({
     payee: t('Mortgage payment'),
     schedule: t('Mortgage - monthly payment'),
   };
+
+  // the group the "Mortgage" category is in (an existing category keeps its
+  // own group, so it is not always "Housing")
+  const mortgageGroup =
+    categoryGroups.find(group =>
+      group.categories?.some(
+        c => c.name === names.category && !c.is_income && !c.hidden,
+      ),
+    )?.name ?? names.group;
 
   const [accountId, setAccountId] = useState(link?.accountId ?? '');
   const guessedLoan =
@@ -367,7 +381,16 @@ export function BudgetLinkSection({
                     : '—',
                   name: link.mixName || t('Current mix (not saved)'),
                 },
-              )}
+              )}{' '}
+              {scheduleState.nextDate &&
+                t(
+                  'In the budget it shows from {{month}}, in the "{{group}}" group, "{{category}}" category.',
+                  {
+                    month: `${scheduleState.nextDate.slice(5, 7)}.${scheduleState.nextDate.slice(0, 4)}`,
+                    group: mortgageGroup,
+                    category: names.category,
+                  },
+                )}
             </Text>
           )}
           {scheduleState?.kind === 'missing' &&
@@ -537,8 +560,18 @@ export function BudgetLinkSection({
             <Button isDisabled={busy} onPress={onUnlink}>
               <Trans>Disconnect from the budget</Trans>
             </Button>
-            <Button onPress={() => navigate('/budget')}>
-              <Trans>Go to the budget</Trans>
+            <Button
+              onPress={() => {
+                // open the budget at the month of the next payment
+                const next =
+                  scheduleState?.kind === 'active'
+                    ? scheduleState.nextDate
+                    : null;
+                if (next) setBudgetStartMonth(next.slice(0, 7));
+                void navigate('/budget');
+              }}
+            >
+              <Trans>Show the payment in the budget</Trans>
             </Button>
             {selectedLoan && (
               <Button onPress={() => navigate(`/accounts/${selectedLoan}`)}>

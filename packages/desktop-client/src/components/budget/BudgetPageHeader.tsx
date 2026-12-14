@@ -14,10 +14,18 @@ type BudgetPageHeaderProps = {
   onMonthSelect: (month: string) => void;
   numMonths: number;
   monthBounds: ComponentProps<typeof MonthPicker>['monthBounds'];
+  /** Sela: room taken by a summary column beside the table */
+  sideSummarySpace?: number;
 };
 
 export const BudgetPageHeader = memo<BudgetPageHeaderProps>(
-  ({ startMonth, onMonthSelect, numMonths, monthBounds }) => {
+  ({
+    startMonth,
+    onMonthSelect,
+    numMonths,
+    monthBounds,
+    sideSummarySpace = 0,
+  }) => {
     const [categoryExpandedStatePref] = useGlobalPref('categoryExpandedState');
     const categoryExpandedState = categoryExpandedStatePref ?? 0;
     const offsetMultipleMonths = numMonths === 1 ? 4 : 0;
@@ -32,7 +40,8 @@ export const BudgetPageHeader = memo<BudgetPageHeaderProps>(
       >
         <View
           style={{
-            marginInlineEnd: 5 + getScrollbarWidth() - offsetMultipleMonths,
+            marginInlineEnd:
+              5 + getScrollbarWidth() - offsetMultipleMonths + sideSummarySpace,
           }}
         >
           <MonthPicker
