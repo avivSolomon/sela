@@ -1,5 +1,5 @@
 # Set the default behavior, in case people don't have core.autocrlf set.
-* text=auto
+* text=auto eol=lf
 
 # Explicitly declare text files you want to always be normalized and converted
 # to native line endings on checkout.
@@ -28,3 +28,10 @@ packages/mobile-client/android/gradlew.bat text eol=crlf
 # Denote all files that are truly binary and should not be modified.
 *.png binary
 *.jpg binary
+
+# Sela: bank export fixtures keep their original CRLF bytes (import tests)
+packages/loot-core/src/mocks/files/*.QFX -text
+packages/loot-core/src/mocks/files/*.QiF -text
+packages/loot-core/src/mocks/files/*.ofx -text
+packages/loot-core/src/mocks/files/*.qfx -text
+packages/loot-core/src/mocks/files/*.qif -text

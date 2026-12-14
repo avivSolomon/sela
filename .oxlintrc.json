@@ -395,6 +395,21 @@
       }
     },
     {
+      // CommonJS tooling: the lint plugin and yarn's constraints file must use
+      // require(); newer oxlint versions report it there too.
+      "files": ["packages/eslint-plugin-actual/lib/**/*.js", "*.cjs"],
+      "rules": {
+        "typescript/no-var-requires": "off"
+      }
+    },
+    {
+      // svgr templates are loaded by the icon generator as default exports
+      "files": ["packages/component-library/src/icons/*.ts"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
       "files": [
         "packages/api/migrations/*",
         "packages/loot-core/migrations/*",
