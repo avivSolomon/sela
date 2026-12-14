@@ -183,7 +183,14 @@ function Invoke-TranslationCheck {
 const en = require('./packages/desktop-client/locale/en.json');
 const he = require('./packages/desktop-client/locale/he.json');
 const missing = Object.keys(en).filter(k => !(k in he) || he[k] === '');
-const unused = Object.keys(he).filter(k => !(k in en));
+// Hebrew has a separate plural form for 2; without it the English text shows
+for (const k of Object.keys(en)) {
+  const two = k.replace(/_other$/, '_two');
+  if (two !== k && !he[two]) missing.push(two);
+}
+const unused = Object.keys(he).filter(
+  k => !(k in en) && !(k.endsWith('_two') && k.replace(/_two$/, '_other') in en),
+);
 console.log(`en.json: ${Object.keys(en).length} keys, he.json: ${Object.keys(he).length} keys`);
 console.log(`not translated to Hebrew: ${missing.length}` + (missing.length ? '\n  ' + missing.slice(0, 20).join('\n  ') : ''));
 console.log(`in he.json but no longer used: ${unused.length}`);

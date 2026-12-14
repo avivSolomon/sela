@@ -392,7 +392,10 @@ export function parseApproval(rows: PdfRow[]): Basket[] {
       const label: string[] = [];
       for (const item of row.items) {
         const c = itemCenter(item);
-        if (c > cols[0] + spacing * 0.55) {
+        // labels sit right of the first track; with one track and a far
+        // total column the spacing says little, so a column is at most
+        // ~120pt wide
+        if (c > cols[0] + Math.min(spacing, 120) * 0.55) {
           label.push(item.str);
           continue;
         }

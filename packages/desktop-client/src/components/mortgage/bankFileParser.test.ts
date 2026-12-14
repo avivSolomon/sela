@@ -381,6 +381,45 @@ describe('bank file parser', () => {
     });
   });
 
+  it('tells long labels from values when the total column is far away', () => {
+    const [single] = parseApproval(
+      page([
+        [
+          [315, 25, 'מסלול 1'],
+          [66, 16, 'סה"כ'],
+        ],
+        [
+          [469, 39, 'שם ההלוואה'],
+          [300, 52, 'קבועה לא צמודה'],
+        ],
+        [
+          [439, 65, 'סכום ההלוואה )ש"ח('],
+          [315, 40, '900,000.00'],
+        ],
+        [
+          [421, 81, 'תקופת ההלוואה )חודשים('],
+          [340, 13, '300'],
+        ],
+        [
+          [435, 70, 'שיעור הריבית השנתית'],
+          [330, 27, '5.100%'],
+        ],
+        [
+          [381, 114, 'סכום ההחזר החודשי )לחודש הראשון'],
+          [325, 31, '5,314.00'],
+        ],
+      ]),
+    );
+    expect(single.tracks).toEqual([
+      expect.objectContaining({
+        principal: 900000,
+        annualRate: 5.1,
+        years: 25,
+        payment: 5314,
+      }),
+    ]);
+  });
+
   it('does not take the margin over the Bank of Israel rate for the prime', () => {
     expect(
       findPrime(['ריבית הפריים )ריבית בנק ישראל + 1.5%(  ללא']),
