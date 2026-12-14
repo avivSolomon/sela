@@ -200,15 +200,15 @@ function ServerSyncButton({ style, isMobile = false }: ServerSyncButtonProps) {
     color: mobileColor,
     justifyContent: 'center',
     margin: 10,
-    paddingLeft: 5,
-    paddingRight: 3,
+    paddingInlineStart: 5,
+    paddingInlineEnd: 3,
   };
 
   const mobileTextStyle = {
     ...styles.text,
     fontWeight: 500,
-    marginLeft: 2,
-    marginRight: 5,
+    marginInlineStart: 2,
+    marginInlineEnd: 5,
   };
 
   const onSync = () => dispatch(sync());
@@ -322,7 +322,7 @@ export function Titlebar({ style }: TitlebarProps) {
           pointerEvents: 'auto',
         },
         ...(!Platform.isBrowser && Platform.OS === 'mac' && floatingSidebar
-          ? { paddingLeft: 80 }
+          ? { paddingInlineStart: 80 }
           : {}),
         ...style,
       }}
@@ -331,7 +331,7 @@ export function Titlebar({ style }: TitlebarProps) {
         <Button
           aria-label={t('Sidebar menu')}
           variant="bare"
-          style={{ marginRight: 8 }}
+          style={{ marginInlineEnd: 8 }}
           onHoverStart={e => {
             if (e.pointerType === 'mouse') {
               sidebar.setHidden(false);
@@ -359,7 +359,7 @@ export function Titlebar({ style }: TitlebarProps) {
                 <SvgArrowLeft
                   width={10}
                   height={10}
-                  style={{ marginRight: 5 }}
+                  style={{ marginInlineEnd: 5 }}
                 />{' '}
                 <Trans>Back</Trans>
               </Button>

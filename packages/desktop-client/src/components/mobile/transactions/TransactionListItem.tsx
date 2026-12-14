@@ -62,7 +62,7 @@ const getTextStyle = ({
 const getScheduleIconStyle = ({ isPreview }: { isPreview: boolean }) => ({
   width: 12,
   height: 12,
-  marginRight: 5,
+  marginInlineEnd: 5,
   color: isPreview ? theme.pageTextLight : theme.menuItemText,
 });
 
@@ -192,7 +192,7 @@ export function TransactionListItem({
             flex: 1,
             borderRadius: 0,
             borderWidth: 0,
-            ...(isReconciling && { paddingRight: 0 }),
+            ...(isReconciling && { paddingInlineEnd: 0 }),
             ...(isPreview
               ? {
                   backgroundColor: theme.tableRowHeaderBackground,
@@ -249,7 +249,7 @@ export function TransactionListItem({
                           width: 11,
                           height: 11,
                           color: theme.noticeTextLight,
-                          marginRight: 5,
+                          marginInlineEnd: 5,
                         }}
                       />
                     ) : (
@@ -260,7 +260,7 @@ export function TransactionListItem({
                           color: isCleared
                             ? theme.noticeTextLight
                             : theme.pageTextSubdued,
-                          marginRight: 5,
+                          marginInlineEnd: 5,
                         }}
                       />
                     ))}
@@ -269,7 +269,7 @@ export function TransactionListItem({
                       style={{
                         width: 12,
                         height: 12,
-                        marginRight: 5,
+                        marginInlineEnd: 5,
                       }}
                     />
                   )}
@@ -285,7 +285,7 @@ export function TransactionListItem({
                         specialCategory || !prettyCategory
                           ? 'italic'
                           : undefined,
-                      textAlign: 'left',
+                      textAlign: 'start',
                     }}
                   >
                     {prettyCategory || t('Uncategorized')}
@@ -299,7 +299,7 @@ export function TransactionListItem({
                     marginTop: 4,
                     fontWeight: '400',
                     color: theme.tableText,
-                    textAlign: 'left',
+                    textAlign: 'start',
                     opacity: 0.85,
                   }}
                 >
@@ -445,7 +445,7 @@ function PayeeIcons({ transaction, transferAccount }: PayeeIconsProps) {
       {transferAccount && (
         <TransferDirectionIcon
           isDeposit={transaction.amount > 0}
-          style={{ width: 12, height: 12, marginRight: 5 }}
+          style={{ width: 12, height: 12, marginInlineEnd: 5 }}
         />
       )}
     </>

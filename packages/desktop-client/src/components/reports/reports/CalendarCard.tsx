@@ -189,7 +189,7 @@ export function CalendarCard({
               onClose={() => setNameMenuOpen(false)}
             />
           </View>
-          <View style={{ textAlign: 'right' }}>
+          <View style={{ textAlign: 'end' }}>
             <Block
               style={{
                 ...styles.mediumText,
@@ -210,8 +210,8 @@ export function CalendarCard({
                         <>
                           <View
                             style={{
-                              textAlign: 'right',
-                              marginRight: 4,
+                              textAlign: 'end',
+                              marginInlineEnd: 4,
                             }}
                           >
                             <Trans>Income:</Trans>
@@ -233,8 +233,8 @@ export function CalendarCard({
                         <>
                           <View
                             style={{
-                              textAlign: 'right',
-                              marginRight: 4,
+                              textAlign: 'end',
+                              marginInlineEnd: 4,
                             }}
                           >
                             <Trans>Expenses:</Trans>
@@ -282,7 +282,7 @@ export function CalendarCard({
               flexDirection: cardOrientation,
               gap: 16,
               marginTop: 10,
-              textAlign: 'left',
+              textAlign: 'start',
               marginBottom: isNarrowWidth ? 4 : 0,
               width:
                 cardOrientation === 'row'
@@ -425,8 +425,8 @@ function CalendarCardInner({
       <View
         style={{
           flexDirection: 'row',
-          marginLeft: 5,
-          marginRight: 5,
+          marginInlineStart: 5,
+          marginInlineEnd: 5,
         }}
       >
         <View
@@ -476,7 +476,7 @@ function CalendarCardInner({
               color: theme.reportsNumberPositive,
               flexDirection: 'row',
               fontSize: '10px',
-              marginRight: 10,
+              marginInlineEnd: 10,
             }}
             aria-label={t('Income')}
           >

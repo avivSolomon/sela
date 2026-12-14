@@ -46,7 +46,7 @@ export function NumberField({
       value={text}
       style={{
         width,
-        textAlign: 'right',
+        textAlign: 'end',
         ...(invalid ? { borderColor: 'var(--color-errorBorder)' } : {}),
       }}
       onChangeValue={next => {

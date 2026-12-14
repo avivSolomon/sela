@@ -111,7 +111,7 @@ export function StatusBadge({ status }: { status: ScheduleStatusType }) {
         style={{
           width: 13,
           height: 13,
-          marginRight: 7,
+          marginInlineEnd: 7,
         }}
       />
       <Text style={{ lineHeight: '1em' }}>

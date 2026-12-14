@@ -45,7 +45,7 @@ export const ReportCardName = ({
             ...styles.mediumText,
             marginTop: -6,
             marginBottom: -1,
-            marginLeft: -6,
+            marginInlineStart: -6,
             width: Math.max(20, shownName.length) + 'ch',
           }}
         />

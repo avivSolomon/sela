@@ -45,11 +45,11 @@ const Alert = ({
     >
       <View
         style={{
-          paddingLeft: 2,
+          paddingInlineStart: 2,
           paddingTop: '.11em',
           alignSelf: 'stretch',
           flexShrink: 0,
-          marginRight: 5,
+          marginInlineEnd: 5,
           ...iconStyle,
         }}
       >

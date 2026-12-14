@@ -184,7 +184,7 @@ export function MergeUnusedPayeesModal({
                   checked={shouldCreateRule}
                   onChange={e => setShouldCreateRule(e.target.checked)}
                 />
-                <Text style={{ marginLeft: 3 }}>
+                <Text style={{ marginInlineStart: 3 }}>
                   <Trans>Automatically rename these payees in the future</Trans>
                 </Text>
               </label>
@@ -194,7 +194,7 @@ export function MergeUnusedPayeesModal({
               <Button
                 variant="primary"
                 autoFocus
-                style={{ marginRight: 10 }}
+                style={{ marginInlineEnd: 10 }}
                 onPress={() => {
                   void onMerge(targetPayee);
                   state.close();
@@ -204,7 +204,7 @@ export function MergeUnusedPayeesModal({
               </Button>
               {!isEditingRule && shouldCreateRule && (
                 <Button
-                  style={{ marginRight: 10 }}
+                  style={{ marginInlineEnd: 10 }}
                   onPress={() => {
                     void onMergeAndCreateRule(targetPayee);
                     state.close();
@@ -213,7 +213,10 @@ export function MergeUnusedPayeesModal({
                   <Trans>Merge and edit rule</Trans>
                 </Button>
               )}
-              <Button style={{ marginRight: 10 }} onPress={() => state.close()}>
+              <Button
+                style={{ marginInlineEnd: 10 }}
+                onPress={() => state.close()}
+              >
                 <Trans>Do nothing</Trans>
               </Button>
             </ModalButtons>

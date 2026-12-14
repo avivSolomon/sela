@@ -242,7 +242,7 @@ export function MonteCarloContributions({
 
       <View style={{ flexDirection: 'row' }}>
         <Button onPress={addContribution}>
-          <SvgAdd width={10} height={10} style={{ marginRight: 5 }} />
+          <SvgAdd width={10} height={10} style={{ marginInlineEnd: 5 }} />
           <Trans>Add contribution</Trans>
         </Button>
       </View>

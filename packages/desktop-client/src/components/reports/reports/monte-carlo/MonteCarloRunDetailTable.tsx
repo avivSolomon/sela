@@ -26,14 +26,14 @@ import { useFormat } from '#hooks/useFormat';
 const AMOUNT_CELL_STYLE = {
   flex: 1,
   minWidth: 110,
-  textAlign: 'right',
+  textAlign: 'end',
 } as const;
 
 // Pot mini-table cells must not shrink, so on narrow screens the panel
 // pushes the shared scroll container wider instead of clipping columns
 const POT_CELL_STYLE = {
   flexShrink: 0,
-  textAlign: 'right',
+  textAlign: 'end',
 } as const;
 
 type MonteCarloRunDetailTableProps = {
@@ -149,7 +149,7 @@ export function MonteCarloRunDetailTable({
               allExpanded ? new Set() : new Set(rows.map(row => row.year)),
             )
           }
-          style={{ marginLeft: 'auto', color: theme.pageText }}
+          style={{ marginInlineStart: 'auto', color: theme.pageText }}
         >
           {allExpanded ? (
             <Trans>Collapse all years</Trans>
@@ -195,7 +195,7 @@ export function MonteCarloRunDetailTable({
               <Trans>Investment growth</Trans>
             </Text>
             <Text
-              style={{ ...GROUP_HEADING_STYLE, width: 90, textAlign: 'right' }}
+              style={{ ...GROUP_HEADING_STYLE, width: 90, textAlign: 'end' }}
             >
               <Trans>Return (%)</Trans>
             </Text>
@@ -294,7 +294,7 @@ export function MonteCarloRunDetailTable({
                   <Text
                     style={{
                       width: 90,
-                      textAlign: 'right',
+                      textAlign: 'end',
                       color:
                         row.growth >= 0
                           ? theme.reportsNumberPositive

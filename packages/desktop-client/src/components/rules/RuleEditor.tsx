@@ -408,7 +408,7 @@ function ScheduleDescription({ id }) {
       <SpaceBetween
         gap={5}
         style={{
-          marginRight: 15,
+          marginInlineEnd: 15,
         }}
       >
         <SpaceBetween gap={5} style={{ flexWrap: 'nowrap' }}>
@@ -753,7 +753,7 @@ function ActionEditor({
 
 function StageInfo() {
   return (
-    <View style={{ position: 'relative', marginLeft: 5 }}>
+    <View style={{ position: 'relative', marginInlineStart: 5 }}>
       <Tooltip
         content={
           <Trans>
@@ -1339,7 +1339,7 @@ export function RuleEditor({
           padding: '0 20px',
         }}
       >
-        <Text style={{ marginRight: 15 }}>
+        <Text style={{ marginInlineEnd: 15 }}>
           <Trans>Stage of rule:</Trans>
         </Text>
 

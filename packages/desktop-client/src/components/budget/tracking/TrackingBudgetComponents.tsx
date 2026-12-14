@@ -69,7 +69,7 @@ const TrackingSheetCell = <FieldName extends SheetFields<'tracking-budget'>>(
 const headerLabelStyle: CSSProperties = {
   flex: 1,
   padding: '0 5px',
-  textAlign: 'right',
+  textAlign: 'end',
 };
 
 const cellStyle: CSSProperties = {
@@ -83,7 +83,7 @@ export const BudgetTotalsMonth = memo(function BudgetTotalsMonth() {
       style={{
         flex: 1,
         flexDirection: 'row',
-        marginRight: styles.monthRightPadding,
+        marginInlineEnd: styles.monthRightPadding,
         paddingTop: 10,
         paddingBottom: 10,
       }}
@@ -127,7 +127,7 @@ export function IncomeHeaderMonth() {
     <View
       style={{
         flexDirection: 'row',
-        marginRight: styles.monthRightPadding,
+        marginInlineEnd: styles.monthRightPadding,
         paddingBottom: 5,
       }}
     >
@@ -185,7 +185,7 @@ export const GroupMonth = memo(function GroupMonth({
             type: 'financial',
           }}
         />
-        <Field name="spent" width="flex" style={{ textAlign: 'right' }}>
+        <Field name="spent" width="flex" style={{ textAlign: 'end' }}>
           <TrackingCellValue
             binding={trackingBudget.groupSumAmount(id)}
             type="financial"
@@ -205,8 +205,8 @@ export const GroupMonth = memo(function GroupMonth({
           name="balance"
           width="flex"
           style={{
-            textAlign: 'right',
-            paddingRight: styles.monthRightPadding,
+            textAlign: 'end',
+            paddingInlineEnd: styles.monthRightPadding,
           }}
         >
           <Text
@@ -257,7 +257,7 @@ export const GroupMonth = memo(function GroupMonth({
           textAlign="right"
           style={{
             fontWeight: 600,
-            paddingRight: styles.monthRightPadding,
+            paddingInlineEnd: styles.monthRightPadding,
             ...styles.tnum,
           }}
           valueProps={{
@@ -349,7 +349,7 @@ export const CategoryMonth = memo(function CategoryMonth({
           <>
             <View
               style={{
-                paddingLeft: 3,
+                paddingInlineStart: 3,
                 alignItems: 'center',
                 justifyContent: 'center',
                 borderTopWidth: 1,
@@ -367,7 +367,7 @@ export const CategoryMonth = memo(function CategoryMonth({
               style={{
                 flexDirection: 'row',
                 flexShrink: 0,
-                paddingLeft: 3,
+                paddingInlineStart: 3,
                 alignItems: 'center',
                 justifyContent: 'center',
                 borderTopWidth: 1,
@@ -486,7 +486,7 @@ export const CategoryMonth = memo(function CategoryMonth({
           }}
         />
       </View>
-      <Field name="spent" width="flex" style={{ textAlign: 'right' }}>
+      <Field name="spent" width="flex" style={{ textAlign: 'end' }}>
         <View
           data-testid="category-month-spent"
           onClick={() => onShowActivity(category.id, month)}
@@ -564,7 +564,10 @@ export const CategoryMonth = memo(function CategoryMonth({
         <Field
           name="balance"
           width="flex"
-          style={{ paddingRight: styles.monthRightPadding, textAlign: 'right' }}
+          style={{
+            paddingInlineEnd: styles.monthRightPadding,
+            textAlign: 'end',
+          }}
         >
           <Button
             variant="bare"

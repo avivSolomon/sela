@@ -354,7 +354,7 @@ export function AccountHeader({
               <SvgDownloadThickBottom
                 width={13}
                 height={13}
-                style={{ marginRight: 4 }}
+                style={{ marginInlineEnd: 4 }}
               />{' '}
               <Trans>Import</Trans>
             </Button>
@@ -362,7 +362,7 @@ export function AccountHeader({
 
           {!showEmptyMessage && (
             <Button variant="bare" onPress={onAddTransaction}>
-              <SvgAdd width={10} height={10} style={{ marginRight: 3 }} />
+              <SvgAdd width={10} height={10} style={{ marginInlineEnd: 3 }} />
               <Trans>Add New</Trans>
             </Button>
           )}
@@ -598,7 +598,7 @@ function AccountSyncSidebar({
           : isAccountFailedSync(account)
             ? theme.sidebarItemBackgroundFailed
             : theme.sidebarItemBackgroundPositive,
-        marginRight: '4px',
+        marginInlineEnd: '4px',
         width: 8,
         height: 8,
         borderRadius: 8,
@@ -645,7 +645,7 @@ function AccountNameField({
                 fontWeight: 500,
                 marginTop: -3,
                 marginBottom: -4,
-                marginLeft: -6,
+                marginInlineStart: -6,
                 paddingTop: 2,
                 paddingBottom: 2,
                 width: Math.max(20, accountName.length) + 'ch',
@@ -676,7 +676,7 @@ function AccountNameField({
             style={{
               fontSize: 25,
               fontWeight: 500,
-              marginRight: 5,
+              marginInlineEnd: 5,
               marginBottom: -1,
             }}
             data-testid="account-name"

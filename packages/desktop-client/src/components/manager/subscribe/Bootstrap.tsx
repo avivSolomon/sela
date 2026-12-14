@@ -107,7 +107,7 @@ export function Bootstrap() {
             style={{
               fontSize: 15,
               color: theme.pageTextLink,
-              marginRight: 15,
+              marginInlineEnd: 15,
             }}
             onPress={onDemo}
           >

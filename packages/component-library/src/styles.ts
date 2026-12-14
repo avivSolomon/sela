@@ -68,11 +68,11 @@ export const styles: CSSProperties = {
     },
   },
   pageContent: {
-    paddingLeft: 2,
-    paddingRight: 2,
+    paddingInlineStart: 2,
+    paddingInlineEnd: 2,
     [`@media (min-width: ${tokens.breakpoint_small})`]: {
-      paddingLeft: 20,
-      paddingRight: 20,
+      paddingInlineStart: 20,
+      paddingInlineEnd: 20,
     },
   },
   settingsPageContent: {

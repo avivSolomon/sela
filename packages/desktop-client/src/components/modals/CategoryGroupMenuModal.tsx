@@ -109,8 +109,8 @@ export function CategoryGroupMenuModal({
     color: theme.formLabelText,
     // Adjust based on desired number of buttons per row.
     flexBasis: '48%',
-    marginLeft: '1%',
-    marginRight: '1%',
+    marginInlineStart: '1%',
+    marginInlineEnd: '1%',
   };
 
   const actionButtonStyle: CSSProperties = {
@@ -198,14 +198,18 @@ export function CategoryGroupMenuModal({
               }}
             >
               <Button style={buttonStyle} onPress={_onAddCategory}>
-                <SvgAdd width={17} height={17} style={{ paddingRight: 5 }} />
+                <SvgAdd
+                  width={17}
+                  height={17}
+                  style={{ paddingInlineEnd: 5 }}
+                />
                 <Trans>Add category</Trans>
               </Button>
               <Button style={buttonStyle} onPress={_onEditNotes}>
                 <SvgNotesPaper
                   width={20}
                   height={20}
-                  style={{ paddingRight: 5 }}
+                  style={{ paddingInlineEnd: 5 }}
                 />
                 <Trans>Edit notes</Trans>
               </Button>
@@ -227,13 +231,13 @@ export function CategoryGroupMenuModal({
                     <SvgCheveronUp
                       width={30}
                       height={30}
-                      style={{ paddingRight: 5 }}
+                      style={{ paddingInlineEnd: 5 }}
                     />
                   ) : (
                     <SvgCheveronDown
                       width={30}
                       height={30}
-                      style={{ paddingRight: 5 }}
+                      style={{ paddingInlineEnd: 5 }}
                     />
                   )}
                   <Trans>Actions</Trans>

@@ -18,7 +18,7 @@ export const Label = forwardRef<HTMLSpanElement, LabelProps>(
         style={{
           ...styles.text,
           color: theme.tableRowHeaderText,
-          textAlign: 'right',
+          textAlign: 'end',
           fontSize: 14,
           marginBottom: 2,
           ...style,

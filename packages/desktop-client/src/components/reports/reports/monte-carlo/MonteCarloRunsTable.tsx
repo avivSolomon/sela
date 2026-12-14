@@ -128,8 +128,8 @@ export function MonteCarloRunsTable({
         style={{
           flexDirection: 'row',
           paddingBottom: 8,
-          paddingLeft: 8,
-          paddingRight: 8,
+          paddingInlineStart: 8,
+          paddingInlineEnd: 8,
           borderBottom: `1px solid ${theme.tableBorder}`,
           gap: 10,
         }}
@@ -140,14 +140,10 @@ export function MonteCarloRunsTable({
         <Text style={{ ...GROUP_HEADING_STYLE, flex: 1 }}>
           <Trans>Outcome</Trans>
         </Text>
-        <Text
-          style={{ ...GROUP_HEADING_STYLE, width: 160, textAlign: 'right' }}
-        >
+        <Text style={{ ...GROUP_HEADING_STYLE, width: 160, textAlign: 'end' }}>
           <Trans>Ending balance</Trans>
         </Text>
-        <Text
-          style={{ ...GROUP_HEADING_STYLE, width: 160, textAlign: 'right' }}
-        >
+        <Text style={{ ...GROUP_HEADING_STYLE, width: 160, textAlign: 'end' }}>
           <Trans>Total withdrawn</Trans>
         </Text>
       </View>
@@ -176,11 +172,11 @@ export function MonteCarloRunsTable({
                 alignItems: 'center',
                 flex: 1,
                 gap: 10,
-                paddingLeft: 8,
-                paddingRight: 8,
+                paddingInlineStart: 8,
+                paddingInlineEnd: 8,
               }}
             >
-              <Text style={{ width: 80, textAlign: 'left' }}>
+              <Text style={{ width: 80, textAlign: 'start' }}>
                 <FinancialText as="span">
                   {String(pageStart + rowNumber + 1)}
                 </FinancialText>
@@ -188,7 +184,7 @@ export function MonteCarloRunsTable({
               <Text
                 style={{
                   flex: 1,
-                  textAlign: 'left',
+                  textAlign: 'start',
                   color: hasSurvived
                     ? theme.reportsNumberPositive
                     : theme.reportsNumberNegative,
@@ -202,7 +198,7 @@ export function MonteCarloRunsTable({
                       age: startAge + depletionYear - 1,
                     })}
               </Text>
-              <Text style={{ width: 160, textAlign: 'right' }}>
+              <Text style={{ width: 160, textAlign: 'end' }}>
                 {hasSurvived ? (
                   <PrivacyFilter>
                     <FinancialText as="span">
@@ -216,7 +212,7 @@ export function MonteCarloRunsTable({
                   <FinancialText as="span">-</FinancialText>
                 )}
               </Text>
-              <Text style={{ width: 160, textAlign: 'right' }}>
+              <Text style={{ width: 160, textAlign: 'end' }}>
                 <PrivacyFilter>
                   <FinancialText as="span">
                     {format(
@@ -237,7 +233,7 @@ export function MonteCarloRunsTable({
           gap: 10,
           // Stays pinned right, and drops to its own line when the jump
           // links need the full width
-          marginLeft: 'auto',
+          marginInlineStart: 'auto',
           marginTop: 10,
         }}
       >

@@ -82,7 +82,7 @@ export function MonteCarloCard({
               onClose={() => setNameMenuOpen(false)}
             />
           </View>
-          <View style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+          <View style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
             <Block
               style={{
                 ...styles.mediumText,

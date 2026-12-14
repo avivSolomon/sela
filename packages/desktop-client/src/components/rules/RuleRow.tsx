@@ -194,7 +194,11 @@ export const RuleRow = memo(
           </SpaceBetween>
         </Field>
 
-        <Cell name="edit" plain style={{ padding: '0 15px', paddingLeft: 5 }}>
+        <Cell
+          name="edit"
+          plain
+          style={{ padding: '0 15px', paddingInlineStart: 5 }}
+        >
           <Button onPress={() => onEditRule(rule)}>
             <Trans>Edit</Trans>
           </Button>

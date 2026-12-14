@@ -236,8 +236,8 @@ export function MobileScheduleEditPage() {
       footer={
         <View
           style={{
-            paddingLeft: styles.mobileEditingPadding,
-            paddingRight: styles.mobileEditingPadding,
+            paddingInlineStart: styles.mobileEditingPadding,
+            paddingInlineEnd: styles.mobileEditingPadding,
             paddingTop: 10,
             paddingBottom: 'calc(10px + env(safe-area-inset-bottom))',
             backgroundColor: theme.tableHeaderBackground,

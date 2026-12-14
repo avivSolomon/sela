@@ -113,7 +113,7 @@ export function BalanceCell({
                       ...makeBalanceAmountStyle(value),
                     }),
                     maxWidth: columnWidth,
-                    textAlign: 'right',
+                    textAlign: 'end',
                     fontSize: 12,
                   }),
                 )}

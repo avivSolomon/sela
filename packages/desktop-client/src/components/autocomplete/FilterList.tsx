@@ -40,7 +40,7 @@ export function FilterList<T extends { id: string; name: string }>({
                     ? theme.menuAutoCompleteBackgroundHover
                     : 'transparent',
                 padding: 4,
-                paddingLeft: 20,
+                paddingInlineStart: 20,
                 borderRadius: embedded ? 4 : 0,
               }}
               data-testid={`${item.name}-filter-item`}

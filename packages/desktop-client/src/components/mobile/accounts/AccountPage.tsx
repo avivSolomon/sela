@@ -230,7 +230,7 @@ function AccountHeader({ account }: { readonly account: AccountEntity }) {
         <View
           style={{
             margin: 'auto',
-            marginRight: 5,
+            marginInlineEnd: 5,
             width: 8,
             height: 8,
             borderRadius: 8,

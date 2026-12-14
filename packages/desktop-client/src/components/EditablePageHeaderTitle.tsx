@@ -43,7 +43,7 @@ export function EditablePageHeaderTitle({
             fontWeight: 500,
             marginTop: -3,
             marginBottom: -3,
-            marginLeft: -6,
+            marginInlineStart: -6,
             paddingTop: 2,
             paddingBottom: 2,
             width: Math.max(20, title.length) + 'ch',

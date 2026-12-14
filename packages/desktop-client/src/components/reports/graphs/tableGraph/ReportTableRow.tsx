@@ -143,7 +143,7 @@ export const ReportTableRow = memo(
                       <FinancialText
                         style={{
                           ...hoverUnderline,
-                          textAlign: 'right',
+                          textAlign: 'end',
                           flexGrow: 1,
                         }}
                       >
@@ -204,7 +204,7 @@ export const ReportTableRow = memo(
                       <FinancialText
                         style={{
                           ...hoverUnderline,
-                          textAlign: 'right',
+                          textAlign: 'end',
                           flexGrow: 1,
                         }}
                       >
@@ -252,7 +252,7 @@ export const ReportTableRow = memo(
                       <FinancialText
                         style={{
                           ...hoverUnderline,
-                          textAlign: 'right',
+                          textAlign: 'end',
                           flexGrow: 1,
                         }}
                       >
@@ -299,7 +299,7 @@ export const ReportTableRow = memo(
               <FinancialText
                 style={{
                   ...hoverUnderline,
-                  textAlign: 'right',
+                  textAlign: 'end',
                   flexGrow: 1,
                 }}
               >
@@ -343,7 +343,7 @@ export const ReportTableRow = memo(
               ...(colorized && { color: getAmountColor(average) }),
             }}
             unexposedContent={({ value }) => (
-              <FinancialText style={{ textAlign: 'right', flexGrow: 1 }}>
+              <FinancialText style={{ textAlign: 'end', flexGrow: 1 }}>
                 {value}
               </FinancialText>
             )}

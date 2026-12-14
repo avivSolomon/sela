@@ -70,8 +70,8 @@ export function RulesListItem({
                   : rule.stage === 'post'
                     ? theme.warningBackground
                     : theme.pillBackgroundSelected,
-              paddingLeft: 6,
-              paddingRight: 6,
+              paddingInlineStart: 6,
+              paddingInlineEnd: 6,
               paddingTop: 2,
               paddingBottom: 2,
               borderRadius: 3,
@@ -114,14 +114,14 @@ export function RulesListItem({
                 fontSize: 13,
                 fontWeight: 600,
                 color: theme.pageTextLight,
-                marginRight: 4,
+                marginInlineEnd: 4,
               }}
             >
               {t('IF')}
             </span>
 
             {rule.conditions.map((condition, index) => (
-              <View key={index} style={{ marginRight: 4, marginBottom: 2 }}>
+              <View key={index} style={{ marginInlineEnd: 4, marginBottom: 2 }}>
                 <ConditionExpression
                   field={condition.field}
                   op={condition.op}

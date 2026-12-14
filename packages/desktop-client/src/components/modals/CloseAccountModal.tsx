@@ -303,7 +303,7 @@ export function CloseAccountModal({
               >
                 <Button
                   style={{
-                    marginRight: 10,
+                    marginInlineEnd: 10,
                     height: isNarrowWidth ? styles.mobileMinHeight : undefined,
                   }}
                   onPress={() => state.close()}

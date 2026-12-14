@@ -98,7 +98,7 @@ export function ReportTopbar({
         onSelect={() => {
           onChangeGraph('TableGraph');
         }}
-        style={{ marginRight: 15 }}
+        style={{ marginInlineEnd: 15 }}
         disabled={isItemDisabled('TableGraph')}
       >
         <SvgQueue width={15} height={15} />
@@ -118,7 +118,7 @@ export function ReportTopbar({
             customReportItems.mode === 'total' ? 'BarGraph' : 'StackedBarGraph',
           );
         }}
-        style={{ marginRight: 15 }}
+        style={{ marginInlineEnd: 15 }}
         disabled={isItemDisabled(
           customReportItems.mode === 'total' ? 'BarGraph' : 'StackedBarGraph',
         )}
@@ -131,7 +131,7 @@ export function ReportTopbar({
         onSelect={() => {
           onChangeGraph('LineGraph');
         }}
-        style={{ marginRight: 15 }}
+        style={{ marginInlineEnd: 15 }}
         disabled={isItemDisabled('LineGraph')}
       >
         <SvgChart width={15} height={15} />
@@ -142,7 +142,7 @@ export function ReportTopbar({
         onSelect={() => {
           onChangeGraph('AreaGraph');
         }}
-        style={{ marginRight: 15 }}
+        style={{ marginInlineEnd: 15 }}
         disabled={isItemDisabled('AreaGraph')}
       >
         <SvgChartArea width={15} height={15} />
@@ -153,7 +153,7 @@ export function ReportTopbar({
         onSelect={() => {
           onChangeGraph('DonutGraph');
         }}
-        style={{ marginRight: 15 }}
+        style={{ marginInlineEnd: 15 }}
         disabled={isItemDisabled('DonutGraph')}
       >
         <SvgChartPie width={15} height={15} />
@@ -163,7 +163,7 @@ export function ReportTopbar({
           width: 1,
           height: 30,
           backgroundColor: theme.pillBorderDark,
-          marginRight: 15,
+          marginInlineEnd: 15,
           flexShrink: 0,
         }}
       />
@@ -172,7 +172,7 @@ export function ReportTopbar({
         onSelect={() => {
           onChangeViews('viewLegend');
         }}
-        style={{ marginRight: 15 }}
+        style={{ marginInlineEnd: 15 }}
         title={t('Show Legend')}
         disabled={isItemDisabled('ShowLegend')}
       >
@@ -183,7 +183,7 @@ export function ReportTopbar({
         onSelect={() => {
           onChangeViews('viewSummary');
         }}
-        style={{ marginRight: 15 }}
+        style={{ marginInlineEnd: 15 }}
         title={t('Show Summary')}
       >
         <SvgCalculator width={15} height={15} />
@@ -193,7 +193,7 @@ export function ReportTopbar({
         onSelect={() => {
           onChangeViews('viewLabels');
         }}
-        style={{ marginRight: 15 }}
+        style={{ marginInlineEnd: 15 }}
         title={t('Show Labels')}
         disabled={isItemDisabled('ShowLabels')}
       >
@@ -204,12 +204,12 @@ export function ReportTopbar({
           width: 1,
           height: 30,
           backgroundColor: theme.pillBorderDark,
-          marginRight: 15,
+          marginInlineEnd: 15,
           flexShrink: 0,
         }}
       />
       <SnapshotButton
-        style={{ marginRight: 15 }}
+        style={{ marginInlineEnd: 15 }}
         title={t('Download Snapshot')}
         onSelect={downloadSnapshot}
       >
@@ -220,7 +220,7 @@ export function ReportTopbar({
           width: 1,
           height: 30,
           backgroundColor: theme.pillBorderDark,
-          marginRight: 15,
+          marginInlineEnd: 15,
           flexShrink: 0,
         }}
       />

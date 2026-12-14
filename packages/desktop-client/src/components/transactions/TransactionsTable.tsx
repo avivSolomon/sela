@@ -268,62 +268,62 @@ const TransactionHeader = memo(
         value: columnLabels.date,
         width: 110,
         alignItems: 'flex',
-        marginLeft: -5,
+        marginInlineStart: -5,
         sortDirection: 'desc',
       },
       account: {
         value: columnLabels.account,
         width: 'flex',
         alignItems: 'flex',
-        marginLeft: -5,
+        marginInlineStart: -5,
         sortDirection: 'asc',
       },
       payee: {
         value: columnLabels.payee,
         width: 'flex',
         alignItems: 'flex',
-        marginLeft: -5,
+        marginInlineStart: -5,
         sortDirection: 'asc',
       },
       notes: {
         value: columnLabels.notes,
         width: 'flex',
         alignItems: 'flex',
-        marginLeft: -5,
+        marginInlineStart: -5,
         sortDirection: 'asc',
       },
       group: {
         value: t('Group'),
         width: 'flex',
         alignItems: 'flex',
-        marginLeft: -5,
+        marginInlineStart: -5,
       },
       category: {
         value: columnLabels.category,
         width: 'flex',
         alignItems: 'flex',
-        marginLeft: -5,
+        marginInlineStart: -5,
         sortDirection: 'asc',
       },
       payment: {
         value: columnLabels.payment,
         width: amountColumnWidths.amount,
         alignItems: 'flex-end',
-        marginRight: -5,
+        marginInlineEnd: -5,
         sortDirection: 'asc',
       },
       deposit: {
         value: columnLabels.deposit,
         width: amountColumnWidths.amount,
         alignItems: 'flex-end',
-        marginRight: -5,
+        marginInlineEnd: -5,
         sortDirection: 'desc',
       },
       balance: {
         value: t('Balance'),
         width: amountColumnWidths.balance,
         alignItems: 'flex-end',
-        marginRight: -5,
+        marginInlineEnd: -5,
       },
       cleared: {
         value: '✓',
@@ -341,7 +341,7 @@ const TransactionHeader = memo(
           zIndex: 200,
           color: theme.tableHeaderText,
           backgroundColor: theme.tableHeaderBackground,
-          paddingRight: `${5 + (scrollWidth ?? 0)}px`,
+          paddingInlineEnd: `${5 + (scrollWidth ?? 0)}px`,
           borderTopWidth: 1,
           borderBottomWidth: 1,
           borderColor: theme.tableBorder,
@@ -560,15 +560,18 @@ type HeaderCellProps = {
   icon?: 'asc' | 'desc' | 'clickable';
   tooltip?: ReactNode;
   onClick?: () => void;
-} & Pick<CSSProperties, 'width' | 'alignItems' | 'marginLeft' | 'marginRight'>;
+} & Pick<
+  CSSProperties,
+  'width' | 'alignItems' | 'marginInlineStart' | 'marginInlineEnd'
+>;
 
 function HeaderCell({
   value,
   id,
   width,
   alignItems,
-  marginLeft,
-  marginRight,
+  marginInlineStart,
+  marginInlineEnd,
   icon,
   tooltip,
   onClick,
@@ -579,8 +582,8 @@ function HeaderCell({
     textOverflow: 'ellipsis',
     color: theme.tableHeaderText,
     fontWeight: 300,
-    marginLeft,
-    marginRight,
+    marginInlineStart,
+    marginInlineEnd,
   };
 
   return (
@@ -598,10 +601,18 @@ function HeaderCell({
           <Button variant="bare" onPress={onClick} style={style}>
             <UnexposedCellContent value={cellValue} />
             {icon === 'asc' && (
-              <SvgArrowDown width={10} height={10} style={{ marginLeft: 5 }} />
+              <SvgArrowDown
+                width={10}
+                height={10}
+                style={{ marginInlineStart: 5 }}
+              />
             )}
             {icon === 'desc' && (
-              <SvgArrowUp width={10} height={10} style={{ marginLeft: 5 }} />
+              <SvgArrowUp
+                width={10}
+                height={10}
+                style={{ marginInlineStart: 5 }}
+              />
             )}
           </Button>
         ) : (
@@ -726,7 +737,7 @@ function PayeeCell({
               color: 'inherit',
               width: 14,
               height: 14,
-              marginRight: 5,
+              marginInlineEnd: 5,
               flexShrink: 0,
             }}
           />
@@ -885,8 +896,8 @@ function PayeeCell({
 }
 
 const payeeIconButtonStyle = {
-  marginLeft: -5,
-  marginRight: 2,
+  marginInlineStart: -5,
+  marginInlineEnd: 2,
   width: 23,
   height: 23,
   color: 'inherit',
@@ -1550,7 +1561,7 @@ const Transaction = memo(function Transaction({
         onDelete={() => onDelete && onDelete(transaction.id)}
         exposed={editing}
         style={{
-          ...(isChild && { borderLeftWidth: 1 }),
+          ...(isChild && { borderInlineStartWidth: 1 }),
           lineHeight: 0,
         }}
       />
@@ -1576,7 +1587,7 @@ const Transaction = memo(function Transaction({
       }}
       onEdit={() => onEdit(id, 'select')}
       selected={selected}
-      style={{ ...(isChild && { borderLeftWidth: 1 }) }}
+      style={{ ...(isChild && { borderInlineStartWidth: 1 }) }}
       value={
         matched
           ? // TODO: this will require changes in table.tsx
@@ -2174,7 +2185,7 @@ const Transaction = memo(function Transaction({
                 fontWeight: 500,
                 color: theme.tableText,
                 width: '50%',
-                paddingLeft: 16,
+                paddingInlineStart: 16,
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
@@ -2187,7 +2198,7 @@ const Transaction = memo(function Transaction({
                 color: isParent ? theme.tableTextSubdued : theme.tableText,
                 fontStyle: isParent ? 'italic' : undefined,
                 width: '30%',
-                paddingLeft: 16,
+                paddingInlineStart: 16,
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
@@ -2205,8 +2216,8 @@ const Transaction = memo(function Transaction({
               style={{
                 color: theme.tableText,
                 width: '10%',
-                paddingLeft: 16,
-                textAlign: 'right',
+                paddingInlineStart: 16,
+                textAlign: 'end',
               }}
             >
               {integerToCurrency(amount)}
@@ -2530,11 +2541,11 @@ function NewTransaction({
           alignItems: 'center',
           justifyContent: 'flex-end',
           marginTop: 6,
-          marginRight: 20,
+          marginInlineEnd: 20,
         }}
       >
         <Button
-          style={{ marginRight: 10, padding: '4px 10px' }}
+          style={{ marginInlineEnd: 10, padding: '4px 10px' }}
           onPress={() => onClose()}
           data-testid="cancel-button"
           ref={cancelButtonRef}
@@ -2543,7 +2554,7 @@ function NewTransaction({
         </Button>
         {isFuture && (
           <Button
-            style={{ marginRight: 10, padding: '4px 10px' }}
+            style={{ marginInlineEnd: 10, padding: '4px 10px' }}
             onPress={onSchedule}
             data-testid="schedule-button"
             ref={scheduleButtonRef}

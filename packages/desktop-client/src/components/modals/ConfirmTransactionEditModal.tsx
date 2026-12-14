@@ -110,7 +110,7 @@ export function ConfirmTransactionEditModal({
               <Button
                 aria-label={t('Cancel')}
                 style={{
-                  marginRight: 10,
+                  marginInlineEnd: 10,
                   ...narrowButtonStyle,
                 }}
                 onPress={() => {
@@ -125,7 +125,7 @@ export function ConfirmTransactionEditModal({
                   aria-label={t('Confirm')}
                   variant="primary"
                   style={{
-                    marginRight: 10,
+                    marginInlineEnd: 10,
                     ...narrowButtonStyle,
                   }}
                   onPress={() => {

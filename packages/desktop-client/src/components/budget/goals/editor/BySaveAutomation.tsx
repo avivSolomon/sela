@@ -120,7 +120,13 @@ export const BySaveAutomation = ({
               )
             }
           >
-            <span style={{ marginLeft: 6, fontSize: 12, whiteSpace: 'nowrap' }}>
+            <span
+              style={{
+                marginInlineStart: 6,
+                fontSize: 12,
+                whiteSpace: 'nowrap',
+              }}
+            >
               <Trans>Repeats</Trans>
             </span>
           </LabeledCheckbox>
@@ -181,7 +187,7 @@ export const BySaveAutomation = ({
           >
             <span
               style={{
-                marginLeft: 6,
+                marginInlineStart: 6,
                 fontSize: 12,
                 whiteSpace: 'nowrap',
                 display: 'inline-flex',

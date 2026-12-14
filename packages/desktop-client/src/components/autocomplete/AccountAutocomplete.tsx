@@ -283,10 +283,10 @@ function AccountItem({
             ? theme.menuAutoCompleteItemTextHover
             : theme.menuAutoCompleteItemText,
           padding: 4,
-          paddingLeft: 20,
+          paddingInlineStart: 20,
           borderRadius: embedded ? 4 : 0,
           border: 'none',
-          textAlign: 'left',
+          textAlign: 'start',
           font: 'inherit',
           ...narrowStyle,
         }),

@@ -211,7 +211,7 @@ export const TagRow = memo(
             }}
             onSelect={onShowActivity}
           >
-            <Text style={{ paddingRight: 5 }}>
+            <Text style={{ paddingInlineEnd: 5 }}>
               <Trans>View Transactions</Trans>
             </Text>
             <SvgArrowThinRight style={{ width: 8, height: 8 }} />

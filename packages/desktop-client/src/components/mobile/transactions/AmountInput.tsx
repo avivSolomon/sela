@@ -81,8 +81,8 @@ export const AmountInput = memo(function AmountInput({
           ? {
               width: 'auto',
               padding: '5px',
-              paddingLeft: '20px',
-              paddingRight: '20px',
+              paddingInlineStart: '20px',
+              paddingInlineEnd: '20px',
               minWidth: '100%',
             }
           : undefined

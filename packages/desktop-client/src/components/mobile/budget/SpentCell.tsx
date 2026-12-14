@@ -86,7 +86,7 @@ export function SpentCell({
                       ? { fontStyle: 'italic', color: theme.upcomingText }
                       : makeAmountGrey(value)),
                     maxWidth: columnWidth,
-                    textAlign: 'right',
+                    textAlign: 'end',
                     fontSize: 12,
                   }}
                 >

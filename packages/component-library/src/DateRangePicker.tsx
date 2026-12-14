@@ -216,7 +216,7 @@ export function DateRangePicker({
               ...(hasSidebar &&
                 (isNarrowWidth
                   ? { borderBottom: `1px solid ${theme.tableBorder}` }
-                  : { borderRight: `1px solid ${theme.tableBorder}` })),
+                  : { borderInlineEnd: `1px solid ${theme.tableBorder}` })),
             }}
           >
             {isDay ? (
@@ -265,7 +265,7 @@ export function DateRangePicker({
                       gap: 4,
                       maxHeight: 200,
                       overflowY: 'auto',
-                      paddingRight: 4,
+                      paddingInlineEnd: 4,
                     }}
                   >
                     {presets?.map(preset => {

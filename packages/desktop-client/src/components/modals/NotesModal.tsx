@@ -77,7 +77,11 @@ export function NotesModal({ id, name, onSave }: NotesModalProps) {
                   state.close();
                 }}
               >
-                <SvgCheck width={17} height={17} style={{ paddingRight: 5 }} />
+                <SvgCheck
+                  width={17}
+                  height={17}
+                  style={{ paddingInlineEnd: 5 }}
+                />
                 <Trans>Save notes</Trans>
               </Button>
             </View>

@@ -191,7 +191,7 @@ export function CurrencySettings() {
               />
               <label
                 htmlFor="settings-spaceEnabled"
-                style={{ marginLeft: '0.5em' }}
+                style={{ marginInlineStart: '0.5em' }}
               >
                 <Trans>Add space between amount and symbol</Trans>
               </label>

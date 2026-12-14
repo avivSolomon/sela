@@ -161,7 +161,7 @@ export function AccountSyncCheck() {
         onPress={() => setOpen(true)}
       >
         <SvgExclamationOutline
-          style={{ width: 14, height: 14, marginRight: 5 }}
+          style={{ width: 14, height: 14, marginInlineEnd: 5 }}
         />{' '}
         <Trans>
           This account is experiencing connection problems. Let's fix it.
@@ -193,7 +193,7 @@ export function AccountSyncCheck() {
                 variant="primary"
                 autoFocus
                 onPress={() => reauth(account)}
-                style={{ marginLeft: 5 }}
+                style={{ marginInlineStart: 5 }}
               >
                 <Trans>Reauthorize</Trans>
               </Button>

@@ -179,7 +179,13 @@ export const LimitAutomation = ({
               )
             }
           >
-            <span style={{ marginLeft: 6, fontSize: 12, whiteSpace: 'nowrap' }}>
+            <span
+              style={{
+                marginInlineStart: 6,
+                fontSize: 12,
+                whiteSpace: 'nowrap',
+              }}
+            >
               <Trans>Retain existing funds over the cap</Trans>
             </span>
           </LabeledCheckbox>

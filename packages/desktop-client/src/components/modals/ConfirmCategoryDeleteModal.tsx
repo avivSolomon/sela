@@ -139,7 +139,9 @@ export function ConfirmCategoryDeleteModal({
                 <Trans>Transfer to:</Trans>
               </Text>
 
-              <View style={{ flex: 1, marginLeft: 10, marginRight: 30 }}>
+              <View
+                style={{ flex: 1, marginInlineStart: 10, marginInlineEnd: 30 }}
+              >
                 <CategoryAutocomplete
                   categoryGroups={
                     group

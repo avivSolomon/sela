@@ -96,8 +96,8 @@ export function TransferModal({
                   value={amount}
                   autoDecimals={String(hideFraction) !== 'true'}
                   style={{
-                    marginLeft: styles.mobileEditingPadding,
-                    marginRight: styles.mobileEditingPadding,
+                    marginInlineStart: styles.mobileEditingPadding,
+                    marginInlineEnd: styles.mobileEditingPadding,
                   }}
                   inputStyle={{
                     height: styles.mobileMinHeight,
@@ -126,8 +126,8 @@ export function TransferModal({
                 variant="primary"
                 style={{
                   height: styles.mobileMinHeight,
-                  marginLeft: styles.mobileEditingPadding,
-                  marginRight: styles.mobileEditingPadding,
+                  marginInlineStart: styles.mobileEditingPadding,
+                  marginInlineEnd: styles.mobileEditingPadding,
                 }}
                 onPress={() => {
                   _onSubmit(amount, toCategoryId);

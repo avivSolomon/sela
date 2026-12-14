@@ -32,7 +32,11 @@ export function ServerURL() {
           <Trans>Using this device only</Trans>
         )}
       </Text>
-      <Link variant="internal" to="/config-server" style={{ marginLeft: 15 }}>
+      <Link
+        variant="internal"
+        to="/config-server"
+        style={{ marginInlineStart: 15 }}
+      >
         {url ? <Trans>Change</Trans> : <Trans>Set up sync</Trans>}
       </Link>
     </View>

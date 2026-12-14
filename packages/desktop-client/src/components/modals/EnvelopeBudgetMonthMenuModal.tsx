@@ -121,7 +121,7 @@ export function EnvelopeBudgetMonthMenuModal({
                   <SvgNotesPaper
                     width={20}
                     height={20}
-                    style={{ paddingRight: 5 }}
+                    style={{ paddingInlineEnd: 5 }}
                   />
                   <Trans>Edit notes</Trans>
                 </Button>
@@ -144,13 +144,13 @@ export function EnvelopeBudgetMonthMenuModal({
                     <SvgCheveronUp
                       width={30}
                       height={30}
-                      style={{ paddingRight: 5 }}
+                      style={{ paddingInlineEnd: 5 }}
                     />
                   ) : (
                     <SvgCheveronDown
                       width={30}
                       height={30}
-                      style={{ paddingRight: 5 }}
+                      style={{ paddingInlineEnd: 5 }}
                     />
                   )}
                   <Trans>Actions</Trans>

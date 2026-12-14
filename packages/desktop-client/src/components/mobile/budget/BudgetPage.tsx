@@ -985,7 +985,7 @@ function MonthSelector({
   onNextMonth,
 }) {
   const locale = useLocale();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const prevEnabled = month > monthBounds.start;
   const nextEnabled = month < monthUtils.subMonths(monthBounds.end, 1);
 
@@ -993,6 +993,11 @@ function MonthSelector({
     padding: 10,
     margin: 2,
   };
+
+  // Sela: in Hebrew the buttons swap sides, so the arrows are mirrored to
+  // keep pointing outwards (previous to the right, next to the left)
+  const mirrorInRtl =
+    i18n.dir() === 'rtl' ? { transform: 'scaleX(-1)' } : undefined;
 
   return (
     <View
@@ -1010,7 +1015,7 @@ function MonthSelector({
         onPress={onPrevMonth}
         style={{ ...arrowButtonStyle, opacity: prevEnabled ? 1 : 0.6 }}
       >
-        <SvgArrowThinLeft width="15" height="15" />
+        <SvgArrowThinLeft width="15" height="15" style={mirrorInRtl} />
       </Button>
       <Button
         variant="bare"
@@ -1035,7 +1040,7 @@ function MonthSelector({
         onPress={onNextMonth}
         style={{ ...arrowButtonStyle, opacity: nextEnabled ? 1 : 0.6 }}
       >
-        <SvgArrowThinRight width="15" height="15" />
+        <SvgArrowThinRight width="15" height="15" style={mirrorInRtl} />
       </Button>
     </View>
   );

@@ -232,7 +232,7 @@ export const ManagePayees = ({
           <Button
             ref={triggerRef}
             variant="bare"
-            style={{ marginRight: 10 }}
+            style={{ marginInlineEnd: 10 }}
             isDisabled={buttonsDisabled}
             onPress={() => setMenuOpen(true)}
           >
@@ -241,7 +241,11 @@ export const ManagePayees = ({
               : t('{{count}} payees', {
                   count: selected.items.size,
                 })}
-            <SvgExpandArrow width={8} height={8} style={{ marginLeft: 5 }} />
+            <SvgExpandArrow
+              width={8}
+              height={8}
+              style={{ marginInlineStart: 5 }}
+            />
           </Button>
 
           <Popover
@@ -270,7 +274,7 @@ export const ManagePayees = ({
           {(orphanedOnly || (orphanedPayees && orphanedPayees.length > 0)) && (
             <Button
               variant="bare"
-              style={{ marginRight: 10 }}
+              style={{ marginInlineEnd: 10 }}
               onPress={() => setOrphanedOnly(prev => !prev)}
             >
               {orphanedOnly

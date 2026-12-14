@@ -296,7 +296,7 @@ export function BalanceHistoryGraph({
                     alignItems: 'flex-end',
                     justifyContent: 'space-between',
                     width: LABEL_WIDTH,
-                    textAlign: 'right',
+                    textAlign: 'end',
                     ...styles.verySmallText,
                   }}
                 >

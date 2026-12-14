@@ -136,7 +136,9 @@ export function CreateLocalAccountModal() {
                 </InitialFocus>
               </InlineField>
               {nameError && (
-                <FormError style={{ marginLeft: 75, color: theme.warningText }}>
+                <FormError
+                  style={{ marginInlineStart: 75, color: theme.warningText }}
+                >
                   {nameError}
                 </FormError>
               )}
@@ -173,7 +175,7 @@ export function CreateLocalAccountModal() {
                   </View>
                   <div
                     style={{
-                      textAlign: 'right',
+                      textAlign: 'end',
                       fontSize: '0.7em',
                       color: theme.pageTextLight,
                       marginTop: 3,
@@ -219,7 +221,7 @@ export function CreateLocalAccountModal() {
                 />
               </InlineField>
               {balanceError && (
-                <FormError style={{ marginLeft: 75 }}>
+                <FormError style={{ marginInlineStart: 75 }}>
                   <Trans>Balance must be a number</Trans>
                 </FormError>
               )}
@@ -231,7 +233,7 @@ export function CreateLocalAccountModal() {
                 <Button
                   type="submit"
                   variant="primary"
-                  style={{ marginLeft: 10 }}
+                  style={{ marginInlineStart: 10 }}
                 >
                   <Trans>Create</Trans>
                 </Button>

@@ -256,7 +256,7 @@ export const FocusableAmountInput = memo(function FocusableAmountInput({
             display: 'none',
           }),
         }}
-        textStyle={{ fontSize: 15, textAlign: 'right', ...textStyle }}
+        textStyle={{ fontSize: 15, textAlign: 'end', ...textStyle }}
       />
 
       <View>

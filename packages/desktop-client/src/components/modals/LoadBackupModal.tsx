@@ -36,7 +36,7 @@ function BackupTable({ backups, onSelect }: BackupTableProps) {
           <Cell
             width="flex"
             value={backup.date ? backup.date : t('Revert to Latest')}
-            valueStyle={{ paddingLeft: 20 }}
+            valueStyle={{ paddingInlineStart: 20 }}
           />
         </Row>
       ))}
@@ -149,7 +149,9 @@ export function LoadBackupModal({
               )}
             </View>
             {previousBackups.length === 0 ? (
-              <Block style={{ color: theme.tableTextLight, marginLeft: 20 }}>
+              <Block
+                style={{ color: theme.tableTextLight, marginInlineStart: 20 }}
+              >
                 <Trans>No backups available</Trans>
               </Block>
             ) : (

@@ -230,7 +230,7 @@ function BudgetFileState({ file, currentUserId }: BudgetFileStateProps) {
           }}
         />
 
-        <Text style={{ marginLeft: 5 }}>{status}</Text>
+        <Text style={{ marginInlineStart: 5 }}>{status}</Text>
       </View>
 
       <View style={{ paddingTop: 10, flexDirection: 'row', width: '100%' }}>
@@ -249,7 +249,7 @@ function BudgetFileState({ file, currentUserId }: BudgetFileStateProps) {
               style={{
                 ...styles.verySmallText,
                 color: theme.pageTextLight,
-                paddingLeft: 10,
+                paddingInlineStart: 10,
               }}
             >
               {ownerName}
@@ -351,7 +351,7 @@ function BudgetFileListItem({
               style={{
                 width: 13,
                 height: 13,
-                marginRight: 8,
+                marginInlineEnd: 8,
                 color: file.hasKey
                   ? theme.formLabelText
                   : theme.buttonNormalDisabledText,
@@ -684,7 +684,7 @@ export function BudgetFileSelection({
             variant="bare"
             style={{
               ...narrowButtonStyle,
-              marginLeft: 10,
+              marginInlineStart: 10,
               color: theme.pageTextLight,
             }}
             onPress={() => {
@@ -699,7 +699,7 @@ export function BudgetFileSelection({
             onPress={() => onCreate()}
             style={{
               ...narrowButtonStyle,
-              marginLeft: 10,
+              marginInlineStart: 10,
             }}
           >
             <Trans>Create new file</Trans>
@@ -711,7 +711,7 @@ export function BudgetFileSelection({
             onPress={() => onCreate({ testMode: true })}
             style={{
               ...narrowButtonStyle,
-              marginLeft: 10,
+              marginInlineStart: 10,
             }}
           >
             <Trans>Create a demo budget</Trans>
@@ -755,7 +755,7 @@ function UserAccessForFile({ fileId, currentUserId }: UserAccessForFileProps) {
         !(sortedUsersAccess.length === 1 && sortedUsersAccess[0].owner) && (
           <View
             style={{
-              marginLeft: '5px',
+              marginInlineStart: '5px',
               alignSelf: 'center',
             }}
           >
@@ -788,7 +788,7 @@ function UserAccessForFile({ fileId, currentUserId }: UserAccessForFileProps) {
                             height: 10,
                             opacity: 0.7,
                             marginTop: 3,
-                            marginRight: 5,
+                            marginInlineEnd: 5,
                           }}
                         />
                         <View

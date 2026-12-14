@@ -43,7 +43,7 @@ export function BudgetTotal<
     >
       <ProgressComponent current={current} target={target} />
 
-      <View style={{ marginLeft: 10, ...styles.tnum }}>
+      <View style={{ marginInlineStart: 10, ...styles.tnum }}>
         <View>
           <Text style={{ color: theme.pageTextLight }}>{title}</Text>
         </View>

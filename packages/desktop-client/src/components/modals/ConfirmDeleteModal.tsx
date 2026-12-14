@@ -46,7 +46,7 @@ export function ConfirmDeleteModal({
             >
               <Button
                 style={{
-                  marginRight: 10,
+                  marginInlineEnd: 10,
                   ...narrowButtonStyle,
                 }}
                 onPress={() => state.close()}

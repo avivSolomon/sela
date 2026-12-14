@@ -105,13 +105,13 @@ export const AccountRow = memo(
         )}
 
         {account.account_sync_source ? (
-          <Cell name="edit" plain style={{ paddingRight: '10px' }}>
+          <Cell name="edit" plain style={{ paddingInlineEnd: '10px' }}>
             <Button onPress={() => onAction(account, 'edit')}>
               <Trans>Edit</Trans>
             </Button>
           </Cell>
         ) : (
-          <Cell name="link" plain style={{ paddingRight: '10px' }}>
+          <Cell name="link" plain style={{ paddingInlineEnd: '10px' }}>
             <Button onPress={() => onAction(account, 'link')}>
               <Trans>Link account</Trans>
             </Button>

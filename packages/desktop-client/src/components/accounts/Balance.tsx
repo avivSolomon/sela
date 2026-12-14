@@ -203,7 +203,7 @@ export function Balances({
         flexWrap: 'wrap',
         alignItems: 'center',
         marginTop: -5,
-        marginLeft: -5,
+        marginInlineStart: -5,
         gap: 10,
       }}
     >
@@ -247,7 +247,7 @@ export function Balances({
           style={{
             width: 10,
             height: 10,
-            marginLeft: 10,
+            marginInlineStart: 10,
             color: theme.pillText,
             transform: showExtraBalances ? 'rotateZ(180deg)' : 'rotateZ(0)',
             opacity:

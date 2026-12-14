@@ -699,7 +699,11 @@ function MultiItem({ name, onRemove }: MultiItemProps) {
       >
         {name}
       </span>
-      <Button variant="bare" style={{ marginLeft: 1 }} onPress={onRemove}>
+      <Button
+        variant="bare"
+        style={{ marginInlineStart: 1 }}
+        onPress={onRemove}
+      >
         <SvgRemove style={{ width: 8, height: 8 }} />
       </Button>
     </View>

@@ -128,7 +128,7 @@ export function NetWorthCard({
             <DateRange start={start} end={end} />
           </View>
           {data && (
-            <View style={{ textAlign: 'right' }}>
+            <View style={{ textAlign: 'end' }}>
               <Block
                 style={{
                   ...styles.mediumText,

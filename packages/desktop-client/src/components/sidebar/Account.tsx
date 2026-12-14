@@ -41,8 +41,8 @@ export const accountNameStyle: CSSProperties = {
   marginBottom: 2,
   paddingTop: 4,
   paddingBottom: 4,
-  paddingRight: 15,
-  paddingLeft: 10,
+  paddingInlineEnd: 15,
+  paddingInlineStart: 10,
   textDecoration: 'none',
   color: theme.sidebarItemText,
   ':hover': { backgroundColor: theme.sidebarItemBackgroundHover },
@@ -172,7 +172,7 @@ export function Account<FieldName extends SheetFields<'account'>>({
               ...accountNameStyle,
               ...style,
               position: 'relative',
-              borderLeft: '4px solid transparent',
+              borderInlineStart: '4px solid transparent',
               ...(updated && {
                 fontWeight: 700,
                 color: theme.sidebarItemTextUpdated,
@@ -207,7 +207,7 @@ export function Account<FieldName extends SheetFields<'account'>>({
                 className={cx(
                   'dot',
                   css({
-                    marginRight: 3,
+                    marginInlineEnd: 3,
                     width: 5,
                     height: 5,
                     borderRadius: 5,
@@ -216,7 +216,7 @@ export function Account<FieldName extends SheetFields<'account'>>({
                       : failed
                         ? theme.sidebarItemBackgroundFailed
                         : theme.sidebarItemBackgroundPositive,
-                    marginLeft: 2,
+                    marginInlineStart: 2,
                     transition: 'transform .3s',
                     opacity: connected ? 1 : 0,
                   }),

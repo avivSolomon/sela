@@ -322,7 +322,7 @@ function MonthlyPatterns({
                 value: parsePatternValue(value),
               })
             }
-            style={{ flex: 1, marginRight: 10 }}
+            style={{ flex: 1, marginInlineEnd: 10 }}
           />
           <Select
             options={[
@@ -339,7 +339,7 @@ function MonthlyPatterns({
                 value,
               });
             }}
-            style={{ flex: 1, marginRight: 10 }}
+            style={{ flex: 1, marginInlineEnd: 10 }}
           />
           <Button
             variant="bare"
@@ -357,7 +357,7 @@ function MonthlyPatterns({
           <Button
             variant="bare"
             aria-label={t('Add recurrence')}
-            style={{ padding: 7, marginLeft: 5 }}
+            style={{ padding: 7, marginInlineStart: 5 }}
             onPress={() => dispatch({ type: 'add-recurrence' })}
           >
             <SvgAdd style={{ width: 10, height: 10 }} />
@@ -542,7 +542,7 @@ function RecurringScheduleTooltip({
               htmlFor="form_skipwe"
               style={{
                 userSelect: 'none',
-                marginRight: 5,
+                marginInlineEnd: 5,
               }}
             >
               Move schedule{' '}
@@ -559,7 +559,7 @@ function RecurringScheduleTooltip({
             />
             <label
               htmlFor="solve_dropdown"
-              style={{ userSelect: 'none', marginLeft: 5 }}
+              style={{ userSelect: 'none', marginInlineStart: 5 }}
             >
               {' '}
               {{ beforeOrAfter: '' } as TransObjectLiteral} weekend
@@ -577,7 +577,7 @@ function RecurringScheduleTooltip({
         <Button
           variant="primary"
           onPress={() => onSave(unparseConfig(config))}
-          style={{ marginLeft: 10 }}
+          style={{ marginInlineStart: 10 }}
         >
           <Trans>Apply</Trans>
         </Button>
@@ -626,7 +626,7 @@ export function RecurringSchedulePicker({
     <View>
       <Button
         ref={triggerRef}
-        style={{ textAlign: 'left', ...buttonStyle }}
+        style={{ textAlign: 'start', ...buttonStyle }}
         onPress={() => setIsOpen(true)}
       >
         {value ? recurringDescription : t('No recurring date')}

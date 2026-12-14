@@ -131,8 +131,8 @@ export function SidebarGroup({
           width={8}
           height={8}
           style={{
-            marginRight: 5,
-            marginLeft: 5,
+            marginInlineEnd: 5,
+            marginInlineStart: 5,
             flexShrink: 0,
             transition: 'transform .1s',
             transform: collapsed ? 'rotate(-90deg)' : '',
@@ -152,7 +152,7 @@ export function SidebarGroup({
       </div>
       {!dragPreview && (
         <>
-          <View style={{ marginLeft: 5, flexShrink: 0 }}>
+          <View style={{ marginInlineStart: 5, flexShrink: 0 }}>
             <Button
               variant="bare"
               className="hover-visible"
@@ -212,7 +212,7 @@ export function SidebarGroup({
           },
         }),
         ...(dragPreview && {
-          paddingLeft: 10,
+          paddingInlineStart: 10,
           zIndex: 10000,
           borderRadius: 6,
           overflow: 'hidden',
@@ -244,7 +244,7 @@ export function SidebarGroup({
         onBlur={() => onEdit(null)}
         style={{ fontWeight: 600 }}
         inputProps={{
-          style: { marginLeft: 20 },
+          style: { marginInlineStart: 20 },
           placeholder: temporary ? t('New group name') : '',
         }}
       />

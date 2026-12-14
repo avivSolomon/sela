@@ -72,8 +72,8 @@ export const BudgetSummary = memo(({ month }: BudgetSummaryProps) => {
             : theme.budgetOtherMonth,
         boxShadow: styles.cardShadow,
         borderRadius: 6,
-        marginLeft: 0,
-        marginRight: 0,
+        marginInlineStart: 0,
+        marginInlineEnd: 0,
         marginTop: 5,
         flex: 1,
         cursor: 'default',
@@ -154,7 +154,7 @@ export const BudgetSummary = memo(({ month }: BudgetSummaryProps) => {
                 defaultColor={theme.pageTextLight}
               />
             </View>
-            <View style={{ userSelect: 'none', marginLeft: 2 }}>
+            <View style={{ userSelect: 'none', marginInlineStart: 2 }}>
               <Button
                 ref={triggerRef}
                 variant="bare"

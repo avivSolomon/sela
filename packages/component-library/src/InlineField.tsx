@@ -35,8 +35,8 @@ export function InlineField({
       <div
         style={{
           width: labelWidth || 75,
-          textAlign: 'right',
-          paddingRight: 10,
+          textAlign: 'end',
+          paddingInlineEnd: 10,
         }}
       >
         {label}:

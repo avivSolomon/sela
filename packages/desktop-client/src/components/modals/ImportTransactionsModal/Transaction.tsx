@@ -231,7 +231,7 @@ export function Transaction({
       {inOutMode && (
         <Field
           width={90}
-          contentStyle={{ textAlign: 'left', ...styles.tnum }}
+          contentStyle={{ textAlign: 'start', ...styles.tnum }}
           title={
             transaction.inOut === undefined
               ? undefined
@@ -246,7 +246,7 @@ export function Transaction({
           <Field
             width={90}
             contentStyle={{
-              textAlign: 'right',
+              textAlign: 'end',
               ...styles.tnum,
               ...(inflow === null && outflow === null
                 ? { color: theme.errorText }
@@ -263,7 +263,7 @@ export function Transaction({
           <Field
             width={90}
             contentStyle={{
-              textAlign: 'right',
+              textAlign: 'end',
               ...styles.tnum,
               ...(inflow === null && outflow === null
                 ? { color: theme.errorText }
@@ -282,7 +282,7 @@ export function Transaction({
         <Field
           width={90}
           contentStyle={{
-            textAlign: 'right',
+            textAlign: 'end',
             ...styles.tnum,
             ...(amount === null ? { color: theme.errorText } : {}),
           }}

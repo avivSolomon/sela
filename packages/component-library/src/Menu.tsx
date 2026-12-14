@@ -223,7 +223,7 @@ export function Menu<const NameType = string>({
                   <Icon
                     width={item.iconSize || 10}
                     height={item.iconSize || 10}
-                    style={{ marginRight: 7, width: item.iconSize || 10 }}
+                    style={{ marginInlineEnd: 7, width: item.iconSize || 10 }}
                   />
                 )}
                 <Text title={item.tooltip}>{item.text}</Text>
@@ -244,7 +244,7 @@ export function Menu<const NameType = string>({
                 <Toggle
                   id={String(item.name)}
                   isOn={item.toggle}
-                  style={{ marginLeft: 5 }}
+                  style={{ marginInlineStart: 5 }}
                   onToggle={() =>
                     !item.disabled &&
                     !isLabel(item) &&

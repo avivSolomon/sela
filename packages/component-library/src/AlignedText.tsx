@@ -33,7 +33,7 @@ export function AlignedText({
     >
       <Block
         style={{
-          marginRight: 10,
+          marginInlineEnd: 10,
           ...(truncate === 'left' && truncateStyle),
           ...leftStyle,
         }}
@@ -43,7 +43,7 @@ export function AlignedText({
       <Block
         style={{
           flex: 1,
-          textAlign: 'right',
+          textAlign: 'end',
           ...(truncate === 'right' && truncateStyle),
           ...rightStyle,
         }}

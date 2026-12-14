@@ -116,7 +116,11 @@ export const UserAccessRow = memo(
         <Cell
           width={100}
           plain
-          style={{ padding: '0 15px', paddingLeft: 5, alignItems: 'center' }}
+          style={{
+            padding: '0 15px',
+            paddingInlineStart: 5,
+            alignItems: 'center',
+          }}
         >
           <Checkbox
             defaultChecked={marked}
@@ -146,7 +150,11 @@ export const UserAccessRow = memo(
           style={{ color: theme.tableText }}
         >
           <View
-            style={{ padding: '0 15px', paddingLeft: 5, alignItems: 'center' }}
+            style={{
+              padding: '0 15px',
+              paddingInlineStart: 5,
+              alignItems: 'center',
+            }}
           >
             <Checkbox
               checked={access.owner === 1}

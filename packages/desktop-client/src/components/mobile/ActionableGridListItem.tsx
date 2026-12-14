@@ -119,7 +119,7 @@ export function ActionableGridListItem<T extends object>({
             backgroundColor: theme.tableBackground,
             minWidth: '100%',
             padding: 16,
-            textAlign: 'left',
+            textAlign: 'start',
             borderRadius: 0,
             justifyContent: 'flex-start',
             alignItems: 'flex-start',

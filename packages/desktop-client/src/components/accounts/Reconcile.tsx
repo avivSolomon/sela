@@ -81,7 +81,7 @@ export function ReconcilingMessage({
                 width: 13,
                 height: 13,
                 color: 'inherit',
-                marginRight: 3,
+                marginInlineEnd: 3,
               }}
             />
             <Trans>All reconciled!</Trans>
@@ -102,7 +102,7 @@ export function ReconcilingMessage({
             </Text>
           </View>
         )}
-        <View style={{ marginLeft: 15 }}>
+        <View style={{ marginInlineStart: 15 }}>
           <Button variant="primary" onPress={onDone}>
             {targetDiff === 0
               ? t('Lock transactions')
@@ -110,7 +110,7 @@ export function ReconcilingMessage({
           </Button>
         </View>
         {targetDiff !== 0 && (
-          <View style={{ marginLeft: 15 }}>
+          <View style={{ marginInlineStart: 15 }}>
             <Button onPress={() => onCreateTransaction(targetDiff)}>
               <Trans>Create reconciliation transaction</Trans>
             </Button>
@@ -182,13 +182,13 @@ export function ReconcileMenu({
             <Input
               value={inputValue}
               onChangeValue={setInputValue}
-              style={{ margin: '7px 0', textAlign: 'right' }}
+              style={{ margin: '7px 0', textAlign: 'end' }}
             />
           </InitialFocus>
         )}
         {lastSyncedBalance != null && (
           <View>
-            <Text style={{ margin: '0 6px 8px 0', textAlign: 'right' }}>
+            <Text style={{ margin: '0 6px 8px 0', textAlign: 'end' }}>
               <Trans>Last Balance from Bank: </Trans>
               {format(lastSyncedBalance, 'financial')}
             </Text>

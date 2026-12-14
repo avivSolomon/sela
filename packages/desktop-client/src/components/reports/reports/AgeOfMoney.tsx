@@ -320,7 +320,7 @@ function AgeOfMoneyInner({ widget }: AgeOfMoneyInnerProps) {
       >
         <View
           style={{
-            textAlign: 'right',
+            textAlign: 'end',
             paddingTop: 20,
           }}
         >
@@ -430,7 +430,7 @@ function GranularitySelector({
         aria-label={t('Change granularity')}
       >
         <SvgCalendar style={{ width: 12, height: 12 }} />
-        <span style={{ marginLeft: 5 }}>{currentLabel}</span>
+        <span style={{ marginInlineStart: 5 }}>{currentLabel}</span>
       </Button>
 
       <Popover

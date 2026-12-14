@@ -85,8 +85,8 @@ export const BudgetTotals = memo(function BudgetTotals({
           width: 200 + 100 * categoryExpandedState,
           color: theme.tableHeaderText,
           justifyContent: 'center',
-          paddingLeft: 5,
-          paddingRight: 5,
+          paddingInlineStart: 5,
+          paddingInlineEnd: 5,
           display: 'flex',
           flexDirection: 'row',
           alignItems: 'center',
@@ -102,7 +102,7 @@ export const BudgetTotals = memo(function BudgetTotals({
           style={{
             color: 'currentColor',
             padding: 3,
-            marginRight: 10,
+            marginInlineEnd: 10,
           }}
         >
           {categoryExpandedState === 0 ? (

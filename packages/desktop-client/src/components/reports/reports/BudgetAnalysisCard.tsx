@@ -107,7 +107,7 @@ export function BudgetAnalysisCard({
             />
           </View>
           {data && (
-            <View style={{ textAlign: 'right' }}>
+            <View style={{ textAlign: 'end' }}>
               <Block
                 style={{
                   ...styles.mediumText,

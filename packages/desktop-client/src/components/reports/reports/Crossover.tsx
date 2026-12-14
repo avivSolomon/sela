@@ -469,7 +469,7 @@ function CrossoverInner({ widget }: CrossoverInnerProps) {
       <View
         style={{
           flexDirection: 'row',
-          paddingLeft: !isNarrowWidth ? 20 : undefined,
+          paddingInlineStart: !isNarrowWidth ? 20 : undefined,
           flex: 1,
         }}
       >
@@ -480,7 +480,7 @@ function CrossoverInner({ widget }: CrossoverInnerProps) {
               minWidth: 225,
               maxWidth: 250,
               paddingTop: 10,
-              paddingRight: 10,
+              paddingInlineEnd: 10,
               flexShrink: 0,
               overflowY: 'auto',
             }}
@@ -549,7 +549,7 @@ function CrossoverInner({ widget }: CrossoverInnerProps) {
                         <SvgViewHide
                           width={15}
                           height={15}
-                          style={{ marginRight: 5 }}
+                          style={{ marginInlineEnd: 5 }}
                         />
                         <Text>
                           <Trans>Hide hidden</Trans>
@@ -565,7 +565,7 @@ function CrossoverInner({ widget }: CrossoverInnerProps) {
                         <SvgViewShow
                           width={15}
                           height={15}
-                          style={{ marginRight: 5 }}
+                          style={{ marginInlineEnd: 5 }}
                         />
                         <Text
                           style={{
@@ -841,7 +841,7 @@ function CrossoverInner({ widget }: CrossoverInnerProps) {
                         setEstimatedReturn(0.06);
                       }
                     }}
-                    style={{ marginRight: 8 }}
+                    style={{ marginInlineEnd: 8 }}
                   />
                   <Text style={{ fontWeight: 600 }}>
                     <Trans>Use custom growth projections</Trans>
@@ -872,7 +872,7 @@ function CrossoverInner({ widget }: CrossoverInnerProps) {
                       height={12}
                       width={12}
                       cursor="pointer"
-                      style={{ marginLeft: 4 }}
+                      style={{ marginInlineStart: 4 }}
                     />
                   </Tooltip>
                 </label>
@@ -880,9 +880,9 @@ function CrossoverInner({ widget }: CrossoverInnerProps) {
                 {useCustomGrowth && (
                   <View
                     style={{
-                      marginLeft: 24,
-                      paddingLeft: 12,
-                      borderLeft: `3px solid ${theme.tableBorder}`,
+                      marginInlineStart: 24,
+                      paddingInlineStart: 12,
+                      borderInlineStart: `3px solid ${theme.tableBorder}`,
                     }}
                   >
                     <View style={{ marginBottom: 12 }}>
@@ -1016,7 +1016,7 @@ function CrossoverInner({ widget }: CrossoverInnerProps) {
                     style={{
                       fontSize: 12,
                       color: theme.pageTextSubdued,
-                      marginLeft: 24,
+                      marginInlineStart: 24,
                     }}
                   >
                     <Trans>
@@ -1045,7 +1045,7 @@ function CrossoverInner({ widget }: CrossoverInnerProps) {
               marginBottom: 10,
             }}
           >
-            <View style={{ textAlign: 'right' }}>
+            <View style={{ textAlign: 'end' }}>
               <View
                 style={{
                   ...styles.largeText,

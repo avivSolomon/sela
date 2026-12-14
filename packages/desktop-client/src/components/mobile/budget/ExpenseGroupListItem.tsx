@@ -147,8 +147,8 @@ export function ExpenseGroupHeader({
         borderColor: theme.tableBorder,
         flexDirection: 'row',
         alignItems: 'center',
-        paddingLeft: 5,
-        paddingRight: 5,
+        paddingInlineStart: 5,
+        paddingInlineEnd: 5,
         opacity: isHidden ? 0.5 : undefined,
         backgroundColor: monthUtils.isCurrentMonth(month)
           ? theme.budgetHeaderCurrentMonth
@@ -220,7 +220,7 @@ function ExpenseGroupName({
           '&[data-pressed]': {
             backgroundColor: 'transparent',
           },
-          marginLeft: -5,
+          marginInlineStart: -5,
         })}
         onPress={() => onToggleCollapse(group.id)}
       >
@@ -252,7 +252,7 @@ function ExpenseGroupName({
             style={{
               ...styles.lineClamp(2),
               width: sidebarColumnWidth,
-              textAlign: 'left',
+              textAlign: 'start',
               ...styles.smallText,
               fontWeight: '500',
             }}
@@ -297,8 +297,8 @@ function ExpenseGroupCells({
     width: columnWidth,
     fontSize: 12,
     fontWeight: '500',
-    paddingLeft: 5,
-    textAlign: 'right',
+    paddingInlineStart: 5,
+    textAlign: 'end',
   };
 
   const budgeted =
@@ -322,7 +322,7 @@ function ExpenseGroupCells({
         flexDirection: 'row',
         justifyContent: 'flex-end',
         alignItems: 'center',
-        paddingRight: 5,
+        paddingInlineEnd: 5,
       }}
     >
       <View

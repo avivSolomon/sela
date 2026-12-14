@@ -42,8 +42,8 @@ export function FieldLabel({ title, flush, style }: FieldLabelProps) {
 const valueStyle = {
   borderWidth: 1,
   borderColor: theme.formInputBorder,
-  marginLeft: 8,
-  marginRight: 8,
+  marginInlineStart: 8,
+  marginInlineEnd: 8,
   height: styles.mobileMinHeight,
 };
 
@@ -52,7 +52,7 @@ export const hideNativeDateIconClassName = css({
     display: 'none',
   },
   '&::-webkit-date-and-time-value': {
-    textAlign: 'left',
+    textAlign: 'start',
   },
 });
 
@@ -60,8 +60,8 @@ const iconFieldWrapperClassName = css({
   ...valueStyle,
   flexDirection: 'row',
   alignItems: 'center',
-  paddingLeft: 8,
-  paddingRight: 8,
+  paddingInlineStart: 8,
+  paddingInlineEnd: 8,
   gap: 8,
   '&:focus-within': {
     borderColor: theme.formInputBorderSelected,
@@ -115,7 +115,7 @@ export function InputField({
             backgroundColor: 'transparent',
             height: '100%',
             padding: 0,
-            textAlign: 'left',
+            textAlign: 'start',
             color: disabled ? theme.tableTextInactive : theme.tableText,
             ...style,
             borderRadius: 0,
@@ -218,7 +218,7 @@ export function TapField({
             <View
               style={{
                 color: theme.pageTextSubdued,
-                marginRight: 8,
+                marginInlineEnd: 8,
                 flexShrink: 0,
               }}
             >
@@ -229,7 +229,7 @@ export function TapField({
             style={{
               flex: 1,
               userSelect: 'none',
-              textAlign: 'left',
+              textAlign: 'start',
               color: showPlaceholder
                 ? theme.formInputTextPlaceholder
                 : undefined,

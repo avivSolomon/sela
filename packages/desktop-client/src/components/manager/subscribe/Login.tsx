@@ -245,7 +245,7 @@ function OpenIdLogin({ setError }) {
                 key="cancel"
                 variant="bare"
                 style={{
-                  marginRight: 10,
+                  marginInlineEnd: 10,
                   ...(isNarrowWidth && { padding: 10 }),
                 }}
                 onPress={() => {

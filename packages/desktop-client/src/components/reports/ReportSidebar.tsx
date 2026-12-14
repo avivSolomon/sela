@@ -247,7 +247,7 @@ export function ReportSidebar({
         minWidth: 225,
         maxWidth: 250,
         paddingTop: 10,
-        paddingRight: 10,
+        paddingInlineEnd: 10,
         flexShrink: 0,
         overflowY: 'auto',
       }}
@@ -272,7 +272,7 @@ export function ReportSidebar({
             padding: 5,
           }}
         >
-          <Text style={{ width: 50, textAlign: 'right' }}>
+          <Text style={{ width: 50, textAlign: 'end' }}>
             <Trans>Mode:</Trans>
           </Text>
           <ModeButton
@@ -296,7 +296,7 @@ export function ReportSidebar({
             alignItems: 'center',
           }}
         >
-          <Text style={{ width: 50, textAlign: 'right', marginRight: 5 }}>
+          <Text style={{ width: 50, textAlign: 'end', marginInlineEnd: 5 }}>
             <Trans>Split:</Trans>
           </Text>
           <Select
@@ -321,7 +321,7 @@ export function ReportSidebar({
             alignItems: 'center',
           }}
         >
-          <Text style={{ width: 50, textAlign: 'right', marginRight: 5 }}>
+          <Text style={{ width: 50, textAlign: 'end', marginInlineEnd: 5 }}>
             <Trans>Type:</Trans>
           </Text>
           <Select
@@ -341,7 +341,7 @@ export function ReportSidebar({
             alignItems: 'center',
           }}
         >
-          <Text style={{ width: 50, textAlign: 'right', marginRight: 5 }}>
+          <Text style={{ width: 50, textAlign: 'end', marginInlineEnd: 5 }}>
             <Trans>Interval:</Trans>
           </Text>
           <Select
@@ -379,7 +379,7 @@ export function ReportSidebar({
               alignItems: 'center',
             }}
           >
-            <Text style={{ width: 50, textAlign: 'right', marginRight: 5 }}>
+            <Text style={{ width: 50, textAlign: 'end', marginInlineEnd: 5 }}>
               <Trans>Sort:</Trans>
             </Text>
             <Select
@@ -401,7 +401,7 @@ export function ReportSidebar({
             alignItems: 'center',
           }}
         >
-          <Text style={{ width: 50, textAlign: 'right', marginRight: 5 }} />
+          <Text style={{ width: 50, textAlign: 'end', marginInlineEnd: 5 }} />
           <Button
             ref={triggerRef}
             onPress={() => {
@@ -578,7 +578,7 @@ export function ReportSidebar({
               alignItems: 'center',
             }}
           >
-            <Text style={{ width: 50, textAlign: 'right', marginRight: 5 }}>
+            <Text style={{ width: 50, textAlign: 'end', marginInlineEnd: 5 }}>
               <Trans>Range:</Trans>
             </Text>
             <Select
@@ -602,7 +602,7 @@ export function ReportSidebar({
                     marginTop: 5,
                   }}
                 >
-                  <Text style={{ marginLeft: 10 }}>+1</Text>
+                  <Text style={{ marginInlineStart: 10 }}>+1</Text>
                 </Tooltip>
               )}
           </View>
@@ -615,7 +615,7 @@ export function ReportSidebar({
                 alignItems: 'center',
               }}
             >
-              <Text style={{ width: 50, textAlign: 'right', marginRight: 5 }}>
+              <Text style={{ width: 50, textAlign: 'end', marginInlineEnd: 5 }}>
                 <Trans>From:</Trans>
               </Text>
               <Select
@@ -649,7 +649,7 @@ export function ReportSidebar({
                 alignItems: 'center',
               }}
             >
-              <Text style={{ width: 50, textAlign: 'right', marginRight: 5 }}>
+              <Text style={{ width: 50, textAlign: 'end', marginInlineEnd: 5 }}>
                 <Trans>To:</Trans>
               </Text>
               <Select

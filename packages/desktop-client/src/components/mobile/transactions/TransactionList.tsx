@@ -446,7 +446,7 @@ function SelectedTransactionsFloatingActionBar({
           <Button
             variant="bare"
             {...buttonProps}
-            style={{ ...buttonProps.style, marginRight: 4 }}
+            style={{ ...buttonProps.style, marginInlineEnd: 4 }}
             onPress={() => {
               if (selectedTransactions.size > 0) {
                 dispatchSelected({ type: 'select-none' });

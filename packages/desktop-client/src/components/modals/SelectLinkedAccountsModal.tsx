@@ -798,7 +798,7 @@ function TableRow({
         </Tooltip>
       </Field>
       {/* Balance */}
-      <Field width={120} style={{ textAlign: 'right' }}>
+      <Field width={120} style={{ textAlign: 'end' }}>
         <PrivacyFilter>
           {externalAccount.balance != null ? (
             <FinancialText>
@@ -844,7 +844,7 @@ function TableRow({
       ) : (
         <>
           {/* Starting Date */}
-          <Field width={120} truncate={false} style={{ textAlign: 'right' }}>
+          <Field width={120} truncate={false} style={{ textAlign: 'end' }}>
             {startingBalanceInfo ? (
               <Text
                 style={{
@@ -857,7 +857,7 @@ function TableRow({
             ) : null}
           </Field>
           {/* Starting Balance */}
-          <Field width={120} truncate={false} style={{ textAlign: 'right' }}>
+          <Field width={120} truncate={false} style={{ textAlign: 'end' }}>
             {startingBalanceInfo ? (
               <PrivacyFilter>
                 <FinancialText
@@ -953,7 +953,7 @@ function StartingOptionsFields({
           />
         </Field>
         {/* Starting Balance */}
-        <Field width={120} truncate={false} style={{ textAlign: 'right' }}>
+        <Field width={120} truncate={false} style={{ textAlign: 'end' }}>
           <AmountInput
             value={customStartingDate.amount ?? 0}
             zeroSign={zeroSign}

@@ -431,7 +431,7 @@ function BalanceForecastInner({ widget }: BalanceForecastInnerProps) {
         ) : endingPoint ? (
           <View
             style={{
-              textAlign: 'right',
+              textAlign: 'end',
               paddingTop: 20,
               marginBottom: 20,
             }}

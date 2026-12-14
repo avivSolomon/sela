@@ -44,13 +44,13 @@ function Version() {
         color: theme.pageTextSubdued,
         ':hover': { color: theme.pageText },
         margin: 15,
-        marginLeft: 17,
+        marginInlineStart: 17,
         [`@media (min-width: ${tokens.breakpoint_small})`]: {
           position: 'absolute',
           bottom: 0,
           right: 0,
-          marginLeft: 15,
-          marginRight: 17,
+          marginInlineStart: 15,
+          marginInlineEnd: 17,
           zIndex: 5001,
         },
       }}

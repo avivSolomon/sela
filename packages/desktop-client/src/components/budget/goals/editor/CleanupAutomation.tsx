@@ -239,7 +239,7 @@ function ScopeCard({
         checked={send}
         onChange={e => onChangeSend(e.target.checked)}
       >
-        <span style={{ marginLeft: 6, fontSize: 12 }}>{sendLabel}</span>
+        <span style={{ marginInlineStart: 6, fontSize: 12 }}>{sendLabel}</span>
       </LabeledCheckbox>
 
       <LabeledCheckbox
@@ -247,18 +247,18 @@ function ScopeCard({
         checked={take}
         onChange={e => onChangeTake(e.target.checked)}
       >
-        <span style={{ marginLeft: 6, fontSize: 12 }}>{takeLabel}</span>
+        <span style={{ marginInlineStart: 6, fontSize: 12 }}>{takeLabel}</span>
       </LabeledCheckbox>
 
       {take && (
-        <View style={{ marginLeft: 22, gap: 6 }}>
+        <View style={{ marginInlineStart: 22, gap: 6 }}>
           {showOverspendOnly && (
             <LabeledCheckbox
               id={`cleanup-overspend-${title}`}
               checked={overspendOnly}
               onChange={e => onChangeOverspendOnly(e.target.checked)}
             >
-              <span style={{ marginLeft: 6, fontSize: 12 }}>
+              <span style={{ marginInlineStart: 6, fontSize: 12 }}>
                 <Trans>Only enough to cover any overspending</Trans>
               </span>
             </LabeledCheckbox>

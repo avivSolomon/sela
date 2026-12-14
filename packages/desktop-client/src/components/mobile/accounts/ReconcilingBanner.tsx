@@ -90,7 +90,7 @@ export function ReconcilingBanner({
               width: 13,
               height: 13,
               color: 'inherit',
-              marginRight: 3,
+              marginInlineEnd: 3,
             }}
           />
           <Trans>All reconciled!</Trans>

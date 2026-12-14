@@ -855,7 +855,12 @@ function CustomReportInner({
                 <Text>
                   <Trans>Custom Report:</Trans>
                 </Text>{' '}
-                <Text style={{ marginLeft: 5, color: theme.pageTextPositive }}>
+                <Text
+                  style={{
+                    marginInlineStart: 5,
+                    color: theme.pageTextPositive,
+                  }}
+                >
                   {
                     {
                       name:
@@ -875,7 +880,7 @@ function CustomReportInner({
       <View
         style={{
           flexDirection: 'row',
-          paddingLeft: !isNarrowWidth ? 20 : undefined,
+          paddingInlineStart: !isNarrowWidth ? 20 : undefined,
           flex: 1,
         }}
       >
@@ -938,8 +943,8 @@ function CustomReportInner({
             <View
               style={{
                 marginBottom: 10,
-                marginLeft: 5,
-                marginRight: 5,
+                marginInlineStart: 5,
+                marginInlineEnd: 5,
                 gap: 10,
                 flexShrink: 0,
               }}
