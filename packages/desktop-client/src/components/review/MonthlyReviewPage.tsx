@@ -22,6 +22,7 @@ import {
 } from 'recharts';
 
 import { FinancialText } from '#components/FinancialText';
+import { GuideLink } from '#components/guide/GuideLink';
 import { Page } from '#components/Page';
 import { useCategories } from '#hooks/useCategories';
 import { useFormat } from '#hooks/useFormat';
@@ -163,6 +164,7 @@ export function MonthlyReviewPage() {
   return (
     <Page header={t('Monthly review')}>
       <View style={{ gap: 20, paddingBottom: 40, maxWidth: 1100 }}>
+        <GuideLink section="review" />
         <Text style={{ color: theme.pageTextSubdued }}>
           {t(
             'What happened in every month: how much came in, how much went out, where the budget was overspent, and how the accounts got to where they are today.',

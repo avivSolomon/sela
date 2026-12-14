@@ -100,4 +100,32 @@
   --palette-chartQual7: #55dbc1;
   --palette-chartQual8: #efda97;
   --palette-chartQual9: #df948a;
+
+  /* Sela: warm stone neutrals (backgrounds, borders, text) */
+  --palette-stone50: #f8f7f4;
+  --palette-stone100: #efede8;
+  --palette-stone150: #e4e1da;
+  --palette-stone200: #cfcac0;
+  --palette-stone300: #b0a99c;
+  --palette-stone400: #8c8577;
+  --palette-stone500: #6b6558;
+  --palette-stone600: #524d43;
+  --palette-stone700: #3e3a33;
+  --palette-stone800: #2b2924;
+  --palette-stone900: #1c1b18;
+
+  /* Sela: steel blue accent (primary action, selection); kept apart from
+     the green and red that mean money in and out */
+  --palette-steel50: #f2f6fa;
+  --palette-steel100: #e3ecf5;
+  --palette-steel125: #d3e1ef;
+  --palette-steel150: #c2d5e9;
+  --palette-steel200: #9bbbdb;
+  --palette-steel300: #6f9bc7;
+  --palette-steel400: #4a7eb3;
+  --palette-steel500: #2f6399;
+  --palette-steel600: #285580;
+  --palette-steel700: #224869;
+  --palette-steel800: #1c3a54;
+  --palette-steel900: #152b3f;
 }

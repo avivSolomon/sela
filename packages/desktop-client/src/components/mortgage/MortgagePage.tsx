@@ -10,6 +10,7 @@ import {
   validateMix,
 } from '@actual-app/core/shared/mortgage';
 
+import { GuideLink } from '#components/guide/GuideLink';
 import { Page } from '#components/Page';
 
 import { AssumptionsPanel } from './AssumptionsPanel';
@@ -63,6 +64,7 @@ export function MortgagePage() {
       <View
         style={{ gap: 24, paddingBottom: 40, maxWidth: 1100, flexShrink: 0 }}
       >
+        <GuideLink section="mortgage" />
         <Text style={{ color: theme.pageTextSubdued }}>
           {t(
             'Build your mortgage mix from tracks, see the monthly payment and the total cost, and save the mixes you want to compare.',

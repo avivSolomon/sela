@@ -26,6 +26,7 @@ import { ContextMenu } from './ContextMenu';
 import { EnableBankingCallback } from './EnableBankingCallback';
 import { FeatureErrorFallback } from './FeatureErrorFallback';
 import { GlobalKeys } from './GlobalKeys';
+import { GuidePage } from './guide/GuidePage';
 import { MobileBankSyncAccountEditPage } from './mobile/banksync/MobileBankSyncAccountEditPage';
 import { MobileNavTabs } from './mobile/MobileNavTabs';
 import { TransactionEdit } from './mobile/transactions/TransactionEdit';
@@ -307,6 +308,7 @@ export function FinancesApp() {
                     <Route path="/tags" element={<ManageTagsPage />} />
                     <Route path="/mortgage" element={<MortgagePage />} />
                     <Route path="/review" element={<MonthlyReviewPage />} />
+                    <Route path="/guide" element={<GuidePage />} />
                     <Route path="/settings" element={<Settings />} />
 
                     <Route

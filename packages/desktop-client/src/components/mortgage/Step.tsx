@@ -22,7 +22,8 @@ export function Step({ number, title, children }: StepProps) {
         padding: '16px 18px',
         borderRadius: 8,
         border: '1px solid ' + theme.tableBorder,
-        backgroundColor: theme.pageBackground,
+        // a card on the page, so each step reads as one group
+        backgroundColor: theme.tableBackground,
       }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
