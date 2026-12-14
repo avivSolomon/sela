@@ -75,7 +75,6 @@
     "#components/reports/spendingAverageRange": "./src/components/reports/spendingAverageRange.ts",
     "#components/reports/spreadsheets/cash-flow-spreadsheet": "./src/components/reports/spreadsheets/cash-flow-spreadsheet.tsx",
     "#components/reports/spreadsheets/*": "./src/components/reports/spreadsheets/*.ts",
-    "#components/reports/useDashboardWidgetCopyMenu": "./src/components/reports/useDashboardWidgetCopyMenu.ts",
     "#components/reports/useReport": "./src/components/reports/useReport.ts",
     "#components/reports/util": "./src/components/reports/util.ts",
     "#components/schedules": "./src/components/schedules/index.tsx",
@@ -108,7 +107,6 @@
     "#notes/*": "./src/notes/*.tsx",
     "#accounts/*": "./src/accounts/*.ts",
     "#app/*": "./src/app/*.ts",
-    "#budget/*": "./src/budget/*.ts",
     "#budgetfiles/*": "./src/budgetfiles/*.ts",
     "#modals/*": "./src/modals/*.ts",
     "#notifications/*": "./src/notifications/*.ts",
@@ -120,7 +118,6 @@
     "#spreadsheet/*": "./src/spreadsheet/*.ts",
     "#tags/*": "./src/tags/*.ts",
     "#transactions/*": "./src/transactions/*.ts",
-    "#undo/*": "./src/undo/*.ts",
     "#users/*": "./src/users/*.ts",
     "#util/*": "./src/util/*.ts"
   },

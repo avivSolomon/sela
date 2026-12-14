@@ -7,31 +7,30 @@
     "nsTypes": "off",
     "duplicates": "off"
   },
-  "ignoreBinaries": ["electron-rebuild"],
+  "ignoreIssues": {
+    "packages/loot-core/package.json": ["subpaths"]
+  },
   "workspaces": {
     ".": {
       "entry": ["bin/*.mts", "scripts/*.mjs"],
-      "ignore": ["lage.config.js", ".claude/**", ".agents/**"]
+      "ignore": ["lage.config.js", ".claude/**"]
     },
     "packages/api": {
-      "entry": ["index.browser.ts", "browser-worker.ts", "e2e/**/*.{ts,mjs}"],
+      "entry": ["browser-worker.ts", "e2e/**/*.{ts,mjs}"],
       "ignore": ["typings.ts"],
-      "ignoreDependencies": [
-        "@actual-app/crdt",
-        "better-sqlite3",
-        "uuid",
-        "@jlongster/sql.js"
-      ]
+      "ignoreDependencies": ["@actual-app/crdt", "uuid"]
     },
     "packages/ci-actions": {
       "entry": ["bin/*.ts"],
-      "ignoreBinaries": ["bin/tsx"],
       "ignoreDependencies": ["extensionless"]
     },
     "packages/component-library": {
-      "entry": ["src/icons/index-template.ts", "src/icons/template.ts"],
-      "ignore": ["src/icons/.svgrrc.js", "src/icons/add-attribute.ts"],
-      "ignoreDependencies": ["@svgr/babel-plugin-add-jsx-attribute"]
+      "entry": [
+        "src/icons/index-template.ts",
+        "src/icons/template.ts",
+        "src/icons/add-attribute.ts"
+      ],
+      "ignore": ["src/icons/.svgrrc.js"]
     },
     "packages/crdt": {
       "ignore": ["src/proto/**"],
@@ -44,28 +43,14 @@
         "src/globals.ts",
         "src/build-shims.js"
       ],
-      "ignore": ["playwright.config.d.ts"],
       "ignoreDependencies": ["plugins-service"]
     },
     "packages/loot-core": {
       "entry": ["src/**/index-types.ts", "src/mocks/**"],
-      "ignoreDependencies": [
-        "assert",
-        "browserify-zlib",
-        "buffer",
-        "crypto-browserify",
-        "path-browserify",
-        "stream-browserify",
-        "timers-browserify",
-        "util"
-      ]
-    },
-    "packages/plugins-service": {
-      "entry": ["src/plugin-service-worker.ts"]
+      "ignoreDependencies": ["assert", "buffer", "util"]
     },
     "packages/sync-server": {
       "entry": [
-        "app.ts",
         "src/app.ts",
         "bin/**/*.js",
         "src/scripts/**/*.{js,ts}",
