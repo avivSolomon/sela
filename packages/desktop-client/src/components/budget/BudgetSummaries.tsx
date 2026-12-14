@@ -6,6 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import { animated, useSpring } from 'react-spring';
 
 import { View, viewStyles } from '@actual-app/components/view';
@@ -21,6 +22,10 @@ import { useBudgetComponents } from '.';
 export function BudgetSummaries() {
   const { months } = useContext(MonthsContext);
   const [firstMonth] = months;
+  // Sela: in a right-to-left layout the row of months runs the other way,
+  // so the strip slides the other way too (otherwise every card is off view)
+  const { i18n } = useTranslation();
+  const direction = i18n.dir() === 'rtl' ? -1 : 1;
 
   const [widthState, setWidthState] = useState(0);
   const [styles, spring] = useSpring(
@@ -89,7 +94,7 @@ export function BudgetSummaries() {
           flexDirection: 'row',
           width: widthState,
           willChange: 'transform',
-          transform: styles.x.to(x => `translateX(${x}px)`),
+          transform: styles.x.to(x => `translateX(${x * direction}px)`),
         }}
       >
         {allMonths.map(month => {

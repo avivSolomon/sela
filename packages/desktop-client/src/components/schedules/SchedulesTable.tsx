@@ -404,26 +404,48 @@ export function SchedulesTable({
     <View style={{ ...styles.tableContainer, ...tableStyle }}>
       <TableHeader height={ROW_HEIGHT} inset={15}>
         <Field width="flex">
-          <Trans>Name</Trans>
+          <Text title={t('A name for the recurring transaction (optional).')}>
+            <Trans>Name</Trans>
+          </Text>
         </Field>
         <Field width="flex">
-          <Trans>Payee</Trans>
+          <Text title={t('Who the money goes to, or comes from.')}>
+            <Trans>Payee</Trans>
+          </Text>
         </Field>
         <Field width="flex">
-          <Trans>Account</Trans>
+          <Text
+            title={t('The account it goes through. "None" means any account.')}
+          >
+            <Trans>Account</Trans>
+          </Text>
         </Field>
         <Field width={110}>
-          <Trans>Next date</Trans>
+          <Text title={t('The next date it is due.')}>
+            <Trans>Next date</Trans>
+          </Text>
         </Field>
         <Field width={120}>
-          <Trans>Status</Trans>
+          <Text
+            title={t(
+              'Where the next date stands. Hover a status to see what it means.',
+            )}
+          >
+            <Trans>Status</Trans>
+          </Text>
         </Field>
         <Field width={100} style={{ textAlign: 'right' }}>
-          <Trans>Amount</Trans>
+          <Text title={t('The amount each time.')}>
+            <Trans>Amount</Trans>
+          </Text>
         </Field>
         {!minimal && (
           <Field width={80} style={{ textAlign: 'center' }}>
-            <Trans>Recurring</Trans>
+            <Text
+              title={t('✓ repeats on a schedule; empty means it happens once.')}
+            >
+              <Trans>Recurring</Trans>
+            </Text>
           </Field>
         )}
         {!minimal && <Field width={40} />}

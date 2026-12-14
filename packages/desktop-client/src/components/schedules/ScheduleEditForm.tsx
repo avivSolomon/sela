@@ -437,7 +437,7 @@ export function ScheduleEditForm({
                 htmlFor="form_posts_transaction"
                 style={{ userSelect: 'none' }}
               >
-                <Trans>Automatically add transaction</Trans>
+                <Trans>Record the transaction automatically</Trans>
               </label>
             </View>
             <Text
@@ -448,7 +448,9 @@ export function ScheduleEditForm({
               }}
             >
               <Trans>
-                Automatically create transactions in the specified account
+                On each date the transaction is recorded in the account by
+                itself, with no bank import. Without this, each date waits for a
+                matching transaction from the bank, or for you to add it.
               </Trans>
             </Text>
           </FormField>

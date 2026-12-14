@@ -27,6 +27,30 @@ export function getStatusLabel(status: string) {
   }
 }
 
+/** One sentence on what a status means, shown when hovering it. */
+export function getStatusDescription(status: string) {
+  switch (status) {
+    case 'completed':
+      return t(
+        'Ended: no more dates, and it is not shown in future budget months. To use it again, choose "Restart" in its menu.',
+      );
+    case 'paid':
+      return t('A transaction for the next date is already in the account.');
+    case 'due':
+      return t('Due today.');
+    case 'upcoming':
+      return t('Due soon, within the upcoming period.');
+    case 'missed':
+      return t(
+        'The date passed and no matching transaction was found. Add it with "Post transaction", or skip the date.',
+      );
+    case 'scheduled':
+      return t('Planned for a later date.');
+    default:
+      return '';
+  }
+}
+
 function makeNumberSuffix(num: number, locale: Locale) {
   // Slight abuse of date-fns to turn a number like "1" into the full
   // form "1st" but formatting a date with that number
