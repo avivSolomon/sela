@@ -2946,5 +2946,10 @@
   "Where the mortgage stands today": "המשכנתא נכון להיום",
   "Create a demo budget": "יצירת תקציב לדוגמה",
   "Updated automatically for this month: {{amount}}, of which interest {{interest}} and principal {{principal}}.": "עודכן אוטומטית לחודש הנוכחי: {{amount}}, מתוכם ריבית {{interest}} וקרן {{principal}}.",
-  "The amounts are brought up to date every month when you open this page. If the prime or the CPI changed, update the mix and press \"Update\".": "הסכומים מתעדכנים לחודש הנוכחי בכל פעם שפותחים את העמוד. אם הפריים או המדד השתנו, עדכנו את התמהיל ולחצו על \"עדכון\"."
+  "The amounts are brought up to date every month when you open this page. If the prime or the CPI changed, update the mix and press \"Update\".": "הסכומים מתעדכנים לחודש הנוכחי בכל פעם שפותחים את העמוד. אם הפריים או המדד השתנו, עדכנו את התמהיל ולחצו על \"עדכון\".",
+  "{{name}} ({{count}} tracks)_one": "{{name}} (מסלול אחד)",
+  "{{name}} ({{count}} tracks)_other": "{{name}} ({{count}} מסלולים)",
+  "Basket": "סל",
+  "This is a principle approval with {{count}} baskets. The basket the bank proposes is shown; choose another to compare:_one": "זהו אישור עקרוני עם סל אחד:",
+  "This is a principle approval with {{count}} baskets. The basket the bank proposes is shown; choose another to compare:_other": "זהו אישור עקרוני עם {{count}} סלים. מוצג הסל שהבנק מציע; אפשר לבחור סל אחר להשוואה:"
 }
