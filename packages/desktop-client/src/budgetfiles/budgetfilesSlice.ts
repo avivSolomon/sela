@@ -158,7 +158,9 @@ export const createBudget = createAppAsyncThunk(
     );
 
     if (demoMode) {
-      await send('create-demo-budget');
+      await send('create-demo-budget', {
+        demoLanguage: !Platform.isPlaywright ? i18n.language : undefined,
+      });
     } else {
       await send('create-budget', {
         testMode,

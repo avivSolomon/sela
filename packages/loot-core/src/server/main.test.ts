@@ -39,6 +39,10 @@ async function createTestBudget(name) {
   const budgetPath = fs.join(__dirname, '/../mocks/files/budgets/test-budget');
   fs._setDocumentDir(fs.join(budgetPath, '..'));
 
+  // a run that was interrupted can leave the folder behind
+  if (await fs.exists(budgetPath)) {
+    await fs.removeDirRecursively(budgetPath);
+  }
   await fs.mkdir(budgetPath);
   await fs.copyFile(
     fs.join(templatePath, 'metadata.json'),
@@ -52,6 +56,10 @@ async function createTestBudget(name) {
 
 describe('Budgets', () => {
   afterEach(async () => {
+    // Close the budget before deleting its folder: Windows cannot delete a
+    // database file that is still open (EBUSY). The outer afterEach that
+    // closes it runs only after this one.
+    await runHandler(handlers['close-budget']);
     fs._setDocumentDir(null);
     const budgetPath = fs.join(
       __dirname,

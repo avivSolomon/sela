@@ -28,10 +28,7 @@ import { theme } from '@actual-app/components/theme';
 import { tokens } from '@actual-app/components/tokens';
 import { Tooltip } from '@actual-app/components/tooltip';
 import { View } from '@actual-app/components/view';
-import {
-  isElectron,
-  isNonProductionEnvironment,
-} from '@actual-app/core/shared/environment';
+import { isElectron } from '@actual-app/core/shared/environment';
 import type {
   File,
   LocalFile,
@@ -708,18 +705,17 @@ export function BudgetFileSelection({
             <Trans>Create new file</Trans>
           </Button>
 
-          {isNonProductionEnvironment() && (
-            <Button
-              variant="primary"
-              onPress={() => onCreate({ testMode: true })}
-              style={{
-                ...narrowButtonStyle,
-                marginLeft: 10,
-              }}
-            >
-              <Trans>Create test file</Trans>
-            </Button>
-          )}
+          {/* Sela: a full sample budget, also in production (presentations). It is
+              a regular file, so it stays in the list after a reload. */}
+          <Button
+            onPress={() => onCreate({ testMode: true })}
+            style={{
+              ...narrowButtonStyle,
+              marginLeft: 10,
+            }}
+          >
+            <Trans>Create a demo budget</Trans>
+          </Button>
         </View>
       )}
     </View>

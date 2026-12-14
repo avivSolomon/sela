@@ -242,16 +242,23 @@ async function loadBudget({ id }: { id: Budget['id'] }) {
   return res;
 }
 
-async function createDemoBudget() {
+async function createDemoBudget({
+  demoLanguage,
+}: {
+  /** UI language, so the demo's names match it (Sela). */
+  demoLanguage?: string;
+} = {}) {
   // Make sure the read only flag isn't leftover (normally it's
   // reset when signing in, but you don't have to sign in for the
   // demo budget)
   await asyncStorage.setItem('readOnly', '');
 
   return createBudget({
-    budgetName: 'Demo Budget',
+    budgetName:
+      demoLanguage?.split('-')[0] === 'he' ? 'תקציב לדוגמה' : 'Demo Budget',
     testMode: true,
     testBudgetId: DEMO_BUDGET_ID,
+    demoLanguage,
   });
 }
 

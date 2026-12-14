@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { Button } from '@actual-app/components/button';
@@ -6,7 +6,7 @@ import { Select } from '@actual-app/components/select';
 import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
-import { sanitizeMix } from '@actual-app/core/shared/mortgage';
+import { sanitizeMix, summarizeMix } from '@actual-app/core/shared/mortgage';
 import type { MixSummary, MortgageMix } from '@actual-app/core/shared/mortgage';
 
 import { useNavigate } from '#hooks/useNavigate';
@@ -44,6 +44,7 @@ export type SavedLink = {
   linkedAt: string;
   /** What was linked, so other browsers and later visits can compare. */
   amount?: number;
+  interest?: number;
   months?: number;
   nextDate?: string;
   mixName?: string;
@@ -58,6 +59,26 @@ export function parseLink(raw: string | undefined): SavedLink | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * The connected mortgage's amounts for the payment that is due now, or null
+ * when the recurring transaction is still up to date (same next payment).
+ */
+export function planLinkRefresh(
+  link: SavedLink,
+  linkedMix: MortgageMix,
+  today?: string,
+) {
+  if (!link.nextDate) return null;
+  const current = mortgageProgress(
+    summarizeMix(linkedMix),
+    linkedMix.startMonth,
+    link.dayOfMonth,
+    today,
+  );
+  if (!current.nextDate || current.nextDate === link.nextDate) return null;
+  return current;
 }
 
 /** 2027-01-10 -> 10.01.2027 (reads correctly inside Hebrew text) */
@@ -151,8 +172,72 @@ export function BudgetLinkSection({
   const linkedMix = parseMix(link?.mix);
   const mixChanged =
     !!linkedMix &&
-    JSON.stringify(linkedMix) !== JSON.stringify(sanitizeMix(mix) ?? mix);
+    JSON.stringify(linkedMix) !==
+      JSON.stringify(
+        sanitizeMix({
+          ...mix,
+          startMonth: mix.startMonth || linkedMix.startMonth,
+        }) ?? mix,
+      );
   const isLinked = !!link && scheduleState?.kind === 'active';
+
+  // Once a month passes, bring the recurring transaction to the current
+  // month's amounts (the interest part shrinks every month). Computed from the
+  // mix that is connected, never from a draft on this page.
+  const [refreshNote, setRefreshNote] = useState<string | null>(null);
+  const refreshed = useRef(false);
+  useEffect(() => {
+    if (
+      refreshed.current ||
+      !link ||
+      !linkedMix ||
+      !link.nextDate ||
+      scheduleState?.kind !== 'active'
+    ) {
+      return;
+    }
+    const current = planLinkRefresh(link, linkedMix);
+    if (!current?.nextDate) return;
+    refreshed.current = true;
+    void (async () => {
+      try {
+        await linkMortgageToBudget({
+          accountId: link.accountId,
+          loanAccountId: link.loanAccountId ?? null,
+          startDate: current.nextDate!,
+          months: current.remainingCount,
+          monthlyAmount: current.nextPayment,
+          interestAmount: current.nextInterest,
+          postsTransaction: link.postsTransaction,
+          scheduleId: link.scheduleId,
+          names,
+        });
+        setLinkRaw(
+          JSON.stringify({
+            ...link,
+            amount: current.nextPayment,
+            interest: current.nextInterest,
+            months: current.remainingCount,
+            nextDate: current.nextDate!,
+          } satisfies SavedLink),
+        );
+        setRefreshNote(
+          t(
+            'Updated automatically for this month: {{amount}}, of which interest {{interest}} and principal {{principal}}.',
+            {
+              amount: formatShekel(current.nextPayment),
+              interest: formatShekel(current.nextInterest),
+              principal: formatShekel(current.nextPrincipal),
+            },
+          ),
+        );
+      } catch (err) {
+        console.error('Updating the mortgage payment failed', err);
+      }
+    })();
+    // runs once per visit, when the connected schedule is known to be active
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [scheduleState?.kind, link?.nextDate]);
 
   const onLink = async () => {
     if (!progress.nextDate) return;
@@ -180,10 +265,15 @@ export function BudgetLinkSection({
           postsTransaction,
           linkedAt: new Date().toISOString(),
           amount: progress.nextPayment,
+          interest: progress.nextInterest,
           months: progress.remainingCount,
           nextDate: progress.nextDate,
           mixName,
-          mix: JSON.stringify(mix),
+          // keep the first month fixed, so later months count as paid
+          mix: JSON.stringify({
+            ...mix,
+            startMonth: mix.startMonth || progress.firstDate.slice(0, 7),
+          }),
         } satisfies SavedLink),
       );
       setMessage({
@@ -458,10 +548,15 @@ export function BudgetLinkSection({
           </>
         )}
       </View>
-      {isLinked && !message && !mixChanged && (
+      {refreshNote && (
+        <Text role="status" style={{ color: theme.noticeTextDark }}>
+          {refreshNote}
+        </Text>
+      )}
+      {isLinked && !message && !mixChanged && !refreshNote && (
         <Text style={{ fontSize: 13, color: theme.pageTextSubdued }}>
           {t(
-            'If the prime or the CPI changed, press "Update" from time to time so the amount stays accurate.',
+            'The amounts are brought up to date every month when you open this page. If the prime or the CPI changed, update the mix and press "Update".',
           )}
         </Text>
       )}
