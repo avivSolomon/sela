@@ -70,8 +70,8 @@ export function ReportCard({
       ref={ref}
       style={{
         backgroundColor: theme.tableBackground,
-        borderBottomLeftRadius: 2,
-        borderBottomRightRadius: 2,
+        borderEndStartRadius: 2,
+        borderEndEndRadius: 2,
         width: '100%',
         height: '100%',
         boxShadow: '0 2px 6px rgba(0, 0, 0, .15)',

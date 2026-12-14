@@ -1021,7 +1021,15 @@ function CustomReportInner({
                     }}
                   >
                     <AlignedText
-                      left={<Block>{balanceType}:</Block>}
+                      left={
+                        <Block>
+                          {/* the translated name, not the stored key */}
+                          {ReportOptions.balanceType.find(
+                            option => option.key === balanceType,
+                          )?.description ?? balanceType}
+                          :
+                        </Block>
+                      }
                       right={
                         <FinancialText>
                           <PrivacyFilter>

@@ -78,8 +78,15 @@ layer, and maps the light theme to its own palette in `palette.css`: warm
 stone100-150, text #24221e) in place of navy, and a calm **steel blue** accent
 (`--palette-steel*`, primary steel500) in place of purple. The accent is kept
 apart from the green and red that mean money in and out. The dark and midnight
-themes are unchanged. Sela pages group their content in white cards (8px
+themes use the same steel accent. Sela pages group their content in white cards (8px
 radius, 1px border) on the stone page.
+
+**Right-to-left.** Sela runs in Hebrew. Use logical directions only
+(`marginInlineStart/End`, `paddingInline*`, `borderInline*`, `textAlign:
+'start' | 'end'`, `borderStartStartRadius`…), never `marginLeft`/`Right` or
+`textAlign: 'left' | 'right'`. Icons that point left or right are mirrored in
+right-to-left pages by a CSS rule in `index.html`; charts are drawn left to
+right (their tooltips and legends follow the page).
 
 **Creative North Star: "The Home Office"**
 

@@ -2,10 +2,10 @@
   --color-pageBackground: var(--palette-stone100);
   --color-pageBackgroundModalActive: var(--palette-stone200);
   --color-pageBackgroundTopLeft: var(--palette-stone100);
-  --color-pageBackgroundBottomRight: var(--palette-blue150);
+  --color-pageBackgroundBottomRight: var(--palette-steel125);
   --color-pageBackgroundLineTop: var(--palette-white);
   --color-pageBackgroundLineMid: var(--palette-stone100);
-  --color-pageBackgroundLineBottom: var(--palette-blue150);
+  --color-pageBackgroundLineBottom: var(--palette-steel125);
   --color-pageText: #24221e;
   --color-pageTextLight: var(--palette-stone500);
   --color-pageTextSubdued: var(--palette-stone300);

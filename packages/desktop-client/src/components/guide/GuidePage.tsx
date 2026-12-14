@@ -36,7 +36,7 @@ export function GuidePage() {
       >
         <Text style={{ color: theme.pageTextLight, fontSize: 15 }}>
           {t(
-            'What you need to know to run the budget in Sela, in short. Every page can open its own subject from "Help".',
+            'What you need to know to run the budget in Sela, in short. On a computer, "Help" opens the subject of the page you are on; on a phone, the guide is in the menu.',
           )}
         </Text>
 

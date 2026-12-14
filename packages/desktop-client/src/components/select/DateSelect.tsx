@@ -226,8 +226,8 @@ const DatePicker = forwardRef<DatePickerForwardedRef, DatePickerProps>(
           pickerStyles,
           attached && {
             '& .react-aria-Calendar': {
-              borderBottomLeftRadius: 0,
-              borderBottomRightRadius: 0,
+              borderEndStartRadius: 0,
+              borderEndEndRadius: 0,
               boxShadow: 'none',
             },
           },
@@ -554,8 +554,8 @@ function DateSelectDesktop({
               onMouseDown={e => e.preventDefault()}
               style={{
                 padding: '6px 8px',
-                borderBottomLeftRadius: 4,
-                borderBottomRightRadius: 4,
+                borderEndStartRadius: 4,
+                borderEndEndRadius: 4,
                 backgroundColor: theme.calendarBackground,
                 color: theme.calendarText,
               }}
