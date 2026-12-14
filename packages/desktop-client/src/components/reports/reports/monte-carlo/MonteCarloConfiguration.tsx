@@ -461,7 +461,7 @@ export function MonteCarloConfiguration({
                 })
               }
             >
-              <SvgAdd width={10} height={10} style={{ marginRight: 5 }} />
+              <SvgAdd width={10} height={10} style={{ marginInlineEnd: 5 }} />
               <Trans>Add pot</Trans>
             </Button>
           </View>

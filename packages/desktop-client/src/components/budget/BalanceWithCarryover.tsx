@@ -32,7 +32,7 @@ export function CarryoverIndicator({ style }: CarryoverIndicatorProps) {
   return (
     <View
       style={{
-        marginLeft: 2,
+        marginInlineStart: 2,
         position: 'absolute',
         right: '-4px',
         alignSelf: 'center',
@@ -142,7 +142,7 @@ export function BalanceWithCarryover({
         ...getBalanceAmountStyle(balanceValue),
         overflow: 'hidden',
         textOverflow: 'ellipsis',
-        textAlign: 'right',
+        textAlign: 'end',
         ...(!isDisabled && {
           cursor: 'pointer',
         }),

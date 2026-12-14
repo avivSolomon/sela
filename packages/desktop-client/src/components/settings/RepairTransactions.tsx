@@ -152,7 +152,7 @@ export function RepairTransactions() {
           examples of bugs include seeing blank payees on splits or incorrect
           account balances. This tool does six things:
         </Text>
-        <ul style={{ margin: 0, paddingLeft: '1.5em' }}>
+        <ul style={{ margin: 0, paddingInlineStart: '1.5em' }}>
           <li style={{ marginBottom: '0.5em' }}>
             Ensures that deleted split transactions are fully deleted. In
             previous versions of the app, certain split transactions may appear

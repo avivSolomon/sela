@@ -184,7 +184,7 @@ const dropdownChevron = (
   <SvgCheveronDown
     width={14}
     height={14}
-    style={{ color: theme.pageTextSubdued, marginRight: 8 }}
+    style={{ color: theme.pageTextSubdued, marginInlineEnd: 8 }}
   />
 );
 
@@ -219,7 +219,7 @@ export function Status({
         fontSize: 11,
         color,
         fontStyle: 'italic',
-        textAlign: 'left',
+        textAlign: 'start',
       }}
     >
       {isSplit
@@ -279,8 +279,8 @@ function Footer({
     <View
       data-testid="transaction-form-footer"
       style={{
-        paddingLeft: styles.mobileEditingPadding,
-        paddingRight: styles.mobileEditingPadding,
+        paddingInlineStart: styles.mobileEditingPadding,
+        paddingInlineEnd: styles.mobileEditingPadding,
         paddingTop: 10,
         paddingBottom: 'calc(10px + env(safe-area-inset-bottom))',
         backgroundColor: theme.tableHeaderBackground,
@@ -300,7 +300,7 @@ function Footer({
           <Text
             style={{
               ...styles.text,
-              marginLeft: 6,
+              marginInlineStart: 6,
             }}
           >
             <Trans>Schedule</Trans>
@@ -318,7 +318,7 @@ function Footer({
           <Text
             style={{
               ...styles.text,
-              marginLeft: 6,
+              marginInlineStart: 6,
             }}
           >
             {!emptySplitTransaction ? (
@@ -358,7 +358,7 @@ function Footer({
           <Text
             style={{
               ...styles.text,
-              marginLeft: 6,
+              marginInlineStart: 6,
             }}
           >
             <Trans>Select account</Trans>
@@ -375,7 +375,7 @@ function Footer({
           <Text
             style={{
               ...styles.text,
-              marginLeft: 5,
+              marginInlineStart: 5,
             }}
           >
             <Trans>Add transaction</Trans>
@@ -392,7 +392,7 @@ function Footer({
           <Text
             style={{
               ...styles.text,
-              marginLeft: 6,
+              marginInlineStart: 6,
             }}
           >
             <Trans>Save changes</Trans>
@@ -575,8 +575,8 @@ const ChildTransactionEdit = forwardRef<
             style={{
               height: 40,
               borderWidth: 0,
-              marginLeft: styles.mobileEditingPadding,
-              marginRight: styles.mobileEditingPadding,
+              marginInlineStart: styles.mobileEditingPadding,
+              marginInlineEnd: styles.mobileEditingPadding,
               marginTop: 10,
               backgroundColor: 'transparent',
             }}
@@ -589,7 +589,7 @@ const ChildTransactionEdit = forwardRef<
             <Text
               style={{
                 color: theme.errorText,
-                marginLeft: 5,
+                marginInlineStart: 5,
                 userSelect: 'none',
               }}
             >
@@ -1276,7 +1276,7 @@ const TransactionEditInner = memo<TransactionEditInnerProps>(
                     <SvgLocation
                       width={10}
                       height={10}
-                      style={{ marginLeft: 4 }}
+                      style={{ marginInlineStart: 4 }}
                     />
                   </Button>
                 ) : nearestPayee && !transaction.payee ? (
@@ -1298,7 +1298,7 @@ const TransactionEditInner = memo<TransactionEditInnerProps>(
                     <SvgLocation
                       width={10}
                       height={10}
-                      style={{ marginLeft: 4 }}
+                      style={{ marginInlineStart: 4 }}
                     />
                   </Button>
                 ) : onRequestLocation && !transaction.payee ? (
@@ -1320,7 +1320,7 @@ const TransactionEditInner = memo<TransactionEditInnerProps>(
                     <SvgLocation
                       width={10}
                       height={10}
-                      style={{ marginLeft: 4 }}
+                      style={{ marginInlineStart: 4 }}
                     />
                   </Button>
                 ) : (
@@ -1401,8 +1401,8 @@ const TransactionEditInner = memo<TransactionEditInnerProps>(
                 style={{
                   height: 40,
                   borderWidth: 0,
-                  marginLeft: styles.mobileEditingPadding,
-                  marginRight: styles.mobileEditingPadding,
+                  marginInlineStart: styles.mobileEditingPadding,
+                  marginInlineEnd: styles.mobileEditingPadding,
                   marginTop: 10,
                   backgroundColor: 'transparent',
                 }}
@@ -1415,7 +1415,7 @@ const TransactionEditInner = memo<TransactionEditInnerProps>(
                 />
                 <Text
                   style={{
-                    marginLeft: 5,
+                    marginInlineStart: 5,
                     userSelect: 'none',
                     color: theme.formLabelText,
                   }}
@@ -1520,8 +1520,8 @@ const TransactionEditInner = memo<TransactionEditInnerProps>(
                 style={{
                   height: 40,
                   borderWidth: 0,
-                  marginLeft: styles.mobileEditingPadding,
-                  marginRight: styles.mobileEditingPadding,
+                  marginInlineStart: styles.mobileEditingPadding,
+                  marginInlineEnd: styles.mobileEditingPadding,
                   marginTop: 10,
                   backgroundColor: 'transparent',
                 }}
@@ -1534,7 +1534,7 @@ const TransactionEditInner = memo<TransactionEditInnerProps>(
                 <Text
                   style={{
                     color: theme.errorText,
-                    marginLeft: 5,
+                    marginInlineStart: 5,
                     userSelect: 'none',
                   }}
                 >
@@ -1677,7 +1677,7 @@ function NoteTagAutocomplete({
           alignItems: 'end',
           flexWrap: 'nowrap',
           gap: 4,
-          paddingRight: 8,
+          paddingInlineEnd: 8,
         }}
       >
         {filteredTags.map(tag => (
@@ -2269,7 +2269,7 @@ function FillRemainingButton({
       <Text
         style={{
           ...styles.text,
-          marginLeft: 6,
+          marginInlineStart: 6,
         }}
       >
         <Trans>

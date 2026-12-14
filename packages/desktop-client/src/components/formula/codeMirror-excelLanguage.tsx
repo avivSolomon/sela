@@ -830,8 +830,8 @@ const autocompletePopoverTheme = EditorView.baseTheme({
   '.cm-tooltip.cm-tooltip-autocomplete > ul > completion-section, .cm-tooltip.cm-tooltip-autocomplete li.cm-completionSection':
     {
       padding: '7px 12px 3px !important',
-      paddingLeft: '12px !important',
-      paddingRight: '12px !important',
+      paddingInlineStart: '12px !important',
+      paddingInlineEnd: '12px !important',
       fontSize: '11px',
       lineHeight: '1em',
       textTransform: 'uppercase',
@@ -858,8 +858,8 @@ const autocompletePopoverTheme = EditorView.baseTheme({
   '.cm-tooltip.cm-tooltip-autocomplete li.cm-completionItem, .cm-tooltip.cm-tooltip-autocomplete li[role="option"]':
     {
       padding: '5px 14px !important',
-      paddingLeft: '14px !important',
-      paddingRight: '14px !important',
+      paddingInlineStart: '14px !important',
+      paddingInlineEnd: '14px !important',
       lineHeight: '1.2',
       cursor: 'default',
       display: 'flex',
@@ -904,7 +904,7 @@ const autocompletePopoverTheme = EditorView.baseTheme({
   '.cm-tooltip.cm-tooltip-autocomplete .cm-completionDetail': {
     fontSize: '12px',
     color: theme.menuKeybindingText,
-    marginLeft: 'auto',
+    marginInlineStart: 'auto',
     whiteSpace: 'nowrap',
   },
   '.cm-tooltip.cm-tooltip-autocomplete li.cm-completionItem[aria-selected] .cm-completionDetail':
@@ -924,7 +924,7 @@ const autocompletePopoverTheme = EditorView.baseTheme({
     ...styles.shadowLarge,
     border: 'none',
     borderRadius: '6px',
-    marginLeft: '8px',
+    marginInlineStart: '8px',
   },
 });
 

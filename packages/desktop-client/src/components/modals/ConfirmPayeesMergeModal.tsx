@@ -92,12 +92,15 @@ export function ConfirmPayeesMergeModal({
             </Information>
 
             <ModalButtons style={{ marginTop: 20 }} focusButton>
-              <Button style={{ marginRight: 10 }} onPress={() => state.close()}>
+              <Button
+                style={{ marginInlineEnd: 10 }}
+                onPress={() => state.close()}
+              >
                 <Trans>Cancel</Trans>
               </Button>
               <Button
                 variant="primary"
-                style={{ marginRight: 10 }}
+                style={{ marginInlineEnd: 10 }}
                 onPress={async () => {
                   onConfirm?.();
                   state.close();

@@ -161,7 +161,7 @@ export function FixEncryptionKeyModal({
                 variant="normal"
                 style={{
                   height: isNarrowWidth ? styles.mobileMinHeight : undefined,
-                  marginRight: 10,
+                  marginInlineEnd: 10,
                 }}
                 onPress={() => state.close()}
               >

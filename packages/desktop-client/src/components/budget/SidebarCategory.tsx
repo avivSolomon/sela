@@ -99,7 +99,7 @@ export function SidebarCategory({
       ref={triggerRef}
     >
       <TextOneLine data-testid="category-name">{category.name}</TextOneLine>
-      <View style={{ flexShrink: 0, marginLeft: 5 }}>
+      <View style={{ flexShrink: 0, marginInlineStart: 5 }}>
         <Button
           variant="bare"
           className="hover-visible"
@@ -173,7 +173,10 @@ export function SidebarCategory({
           }
         }}
         onBlur={() => onEditName(null)}
-        style={{ paddingLeft: 13, ...(isLast && { borderBottomWidth: 0 }) }}
+        style={{
+          paddingInlineStart: 13,
+          ...(isLast && { borderBottomWidth: 0 }),
+        }}
         inputProps={{
           placeholder: temporary ? t('New category name') : '',
         }}

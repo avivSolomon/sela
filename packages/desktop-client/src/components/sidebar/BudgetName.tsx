@@ -118,7 +118,7 @@ function EditableBudgetName() {
         color: theme.sidebarBudgetName,
         fontSize: 16,
         fontWeight: 500,
-        marginLeft: -5,
+        marginInlineStart: -5,
         flex: '0 auto',
       }}
       onClick={handleContextMenu}
@@ -129,7 +129,7 @@ function EditableBudgetName() {
       <SvgExpandArrow
         width={7}
         height={7}
-        style={{ flexShrink: 0, marginLeft: 5 }}
+        style={{ flexShrink: 0, marginInlineStart: 5 }}
       />
     </Button>
   );

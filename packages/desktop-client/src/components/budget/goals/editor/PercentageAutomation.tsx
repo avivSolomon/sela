@@ -70,8 +70,8 @@ export const PercentageAutomation = ({
               value={selectedCategoryName}
               placeholder={t('Select a category')}
               style={{
-                marginLeft: 0,
-                marginRight: 0,
+                marginInlineStart: 0,
+                marginInlineEnd: 0,
                 boxSizing: 'border-box',
               }}
               onPress={() =>

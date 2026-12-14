@@ -74,7 +74,7 @@ export function Item({
         }}
         forceActive={forceActive}
         activeStyle={{
-          borderLeft: '4px solid ' + theme.sidebarItemTextSelected,
+          borderInlineStart: '4px solid ' + theme.sidebarItemTextSelected,
           paddingInlineStart: 19 + indent - 4,
           color: theme.sidebarItemTextSelected,
         }}

@@ -206,7 +206,7 @@ export function MonteCarloTaxConfiguration({
 
           <View style={{ flexDirection: 'row' }}>
             <Button onPress={addBand}>
-              <SvgAdd width={10} height={10} style={{ marginRight: 5 }} />
+              <SvgAdd width={10} height={10} style={{ marginInlineEnd: 5 }} />
               <Trans>Add band</Trans>
             </Button>
           </View>

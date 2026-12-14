@@ -48,7 +48,7 @@ export function SharedArrayBufferWarning() {
         })}
       >
         <Trans>Warning</Trans>
-        <SvgAlertTriangle width={13} style={{ marginLeft: '6px' }} />
+        <SvgAlertTriangle width={13} style={{ marginInlineStart: '6px' }} />
       </Link>
     </Tooltip>
   );

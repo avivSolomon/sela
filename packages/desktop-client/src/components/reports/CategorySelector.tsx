@@ -84,7 +84,7 @@ export function CategorySelector({
                 <SvgViewShow
                   width={15}
                   height={15}
-                  style={{ marginRight: 5 }}
+                  style={{ marginInlineEnd: 5 }}
                 />
                 <Text>
                   <Trans>Show unchecked</Trans>
@@ -100,7 +100,7 @@ export function CategorySelector({
                 <SvgViewHide
                   width={15}
                   height={15}
-                  style={{ marginRight: 5 }}
+                  style={{ marginInlineEnd: 5 }}
                 />
                 <Text
                   style={{
@@ -124,7 +124,7 @@ export function CategorySelector({
             onSelect={() => {
               setSelectedCategories(selectAll);
             }}
-            style={{ marginRight: 5, padding: 8 }}
+            style={{ marginInlineEnd: 5, padding: 8 }}
           >
             <SvgCheckAll width={15} height={15} />
           </GraphButton>
@@ -144,9 +144,9 @@ export function CategorySelector({
       <ul
         style={{
           listStyle: 'none',
-          marginLeft: 0,
-          paddingLeft: 0,
-          paddingRight: 10,
+          marginInlineStart: 0,
+          paddingInlineStart: 0,
+          paddingInlineEnd: 10,
           flexGrow: 1,
           overflowY: 'auto',
         }}
@@ -212,9 +212,9 @@ export function CategorySelector({
                   <ul
                     style={{
                       listStyle: 'none',
-                      marginLeft: 0,
+                      marginInlineStart: 0,
                       marginBottom: 10,
-                      paddingLeft: 10,
+                      paddingInlineStart: 10,
                     }}
                   >
                     {filteredGroup(categoryGroup).map(category => {

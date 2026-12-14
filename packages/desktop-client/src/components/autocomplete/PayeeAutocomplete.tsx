@@ -674,12 +674,12 @@ export function CreatePayeeButton({
       {...props}
     >
       {Icon ? (
-        <Icon style={{ marginRight: 5, display: 'inline-block' }} />
+        <Icon style={{ marginInlineEnd: 5, display: 'inline-block' }} />
       ) : (
         <SvgAdd
           width={iconSize}
           height={iconSize}
-          style={{ marginRight: 5, display: 'inline-block' }}
+          style={{ marginInlineEnd: 5, display: 'inline-block' }}
         />
       )}
       <Trans>Create payee "{{ payeeName }}"</Trans>
@@ -730,7 +730,7 @@ function PayeeItem({
       <SvgBookmark
         width={iconSize}
         height={iconSize}
-        style={{ marginRight: 5, display: 'inline-block' }}
+        style={{ marginInlineEnd: 5, display: 'inline-block' }}
       />
     );
     paddingLeftOverFromIcon -= iconSize + 5;
@@ -771,10 +771,10 @@ function PayeeItem({
             : theme.menuAutoCompleteItemText,
           borderRadius: embedded ? 4 : 0,
           padding: 4,
-          paddingLeft: paddingLeftOverFromIcon,
+          paddingInlineStart: paddingLeftOverFromIcon,
           border: 'none',
           font: 'inherit',
-          textAlign: 'left',
+          textAlign: 'start',
           ...narrowStyle,
         }),
       )}
@@ -824,7 +824,7 @@ function NearbyPayeeItem({
       <SvgBookmark
         width={iconSize}
         height={iconSize}
-        style={{ marginRight: 5, display: 'inline-block' }}
+        style={{ marginInlineEnd: 5, display: 'inline-block' }}
       />
     );
     paddingLeftOverFromIcon -= iconSize + 5;
@@ -854,7 +854,7 @@ function NearbyPayeeItem({
             : theme.menuAutoCompleteItemText,
           borderRadius: embedded ? 4 : 0,
           padding: 4,
-          paddingLeft: paddingLeftOverFromIcon,
+          paddingInlineStart: paddingLeftOverFromIcon,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -874,7 +874,7 @@ function NearbyPayeeItem({
           border: 'none',
           font: 'inherit',
           color: 'inherit',
-          textAlign: 'left',
+          textAlign: 'start',
           padding: 0,
           cursor: 'pointer',
         })}
@@ -891,7 +891,7 @@ function NearbyPayeeItem({
               color: highlighted
                 ? theme.menuAutoCompleteItemTextHover
                 : theme.pageTextSubdued,
-              marginLeft: itemIcon ? iconSize + 5 : 0,
+              marginInlineStart: itemIcon ? iconSize + 5 : 0,
             }}
           >
             {distanceText}
@@ -912,7 +912,11 @@ function NearbyPayeeItem({
           }}
         >
           <Trans i18nKey="forget">Forget</Trans>
-          <SvgLocation width={10} height={10} style={{ marginLeft: 4 }} />
+          <SvgLocation
+            width={10}
+            height={10}
+            style={{ marginInlineStart: 4 }}
+          />
         </Button>
       )}
     </div>

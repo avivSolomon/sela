@@ -241,7 +241,7 @@ export function MonteCarloSpendingPhases({
 
       <View style={{ flexDirection: 'row' }}>
         <Button onPress={addPhase}>
-          <SvgAdd width={10} height={10} style={{ marginRight: 5 }} />
+          <SvgAdd width={10} height={10} style={{ marginInlineEnd: 5 }} />
           <Trans>Add phase</Trans>
         </Button>
       </View>

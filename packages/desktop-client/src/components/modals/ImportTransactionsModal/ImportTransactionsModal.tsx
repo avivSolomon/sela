@@ -903,25 +903,25 @@ export function ImportTransactionsModal({
     headers.push({
       name: t('In/Out'),
       width: 90,
-      style: { textAlign: 'left' },
+      style: { textAlign: 'start' },
     });
   }
   if (splitMode) {
     headers.push({
       name: t('Outflow'),
       width: 90,
-      style: { textAlign: 'right' },
+      style: { textAlign: 'end' },
     });
     headers.push({
       name: t('Inflow'),
       width: 90,
-      style: { textAlign: 'right' },
+      style: { textAlign: 'end' },
     });
   } else {
     headers.push({
       name: t('Amount'),
       width: 90,
-      style: { textAlign: 'right' },
+      style: { textAlign: 'end' },
     });
   }
 
@@ -942,7 +942,7 @@ export function ImportTransactionsModal({
           />
           {error && !error.parsed && (
             <View style={{ alignItems: 'center', marginBottom: 15 }}>
-              <Text style={{ marginRight: 10, color: theme.errorText }}>
+              <Text style={{ marginInlineEnd: 10, color: theme.errorText }}>
                 <strong>
                   <Trans>Error:</Trans>
                 </strong>{' '}
@@ -1160,7 +1160,7 @@ export function ImportTransactionsModal({
 
                 {/* CSV Options */}
                 {filetype === 'csv' && (
-                  <View style={{ marginLeft: 10, gap: 5 }}>
+                  <View style={{ marginInlineStart: 10, gap: 5 }}>
                     <SectionLabel title={t('CSV OPTIONS')} />
                     <label
                       htmlFor="csv-delimiter-select"
@@ -1267,7 +1267,7 @@ export function ImportTransactionsModal({
 
                 <View style={{ flex: 1 }} />
 
-                <View style={{ marginRight: 10, gap: 5 }}>
+                <View style={{ marginInlineEnd: 10, gap: 5 }}>
                   <SectionLabel title={t('AMOUNT OPTIONS')} />
                   <CheckboxToggle
                     id="form_flip"

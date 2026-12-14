@@ -299,8 +299,8 @@ function SpendingInternal({ widget }: SpendingInternalProps) {
     >
       <View
         style={{
-          paddingLeft: 20,
-          paddingRight: 20,
+          paddingInlineStart: 20,
+          paddingInlineEnd: 20,
           paddingTop: 15,
           paddingBottom: 20,
           flexShrink: 0,
@@ -320,8 +320,8 @@ function SpendingInternal({ widget }: SpendingInternalProps) {
                 width: 1,
                 height: 28,
                 backgroundColor: theme.pillBorderDark,
-                marginRight: 10,
-                marginLeft: 10,
+                marginInlineEnd: 10,
+                marginInlineStart: 10,
               }}
             />
 
@@ -356,8 +356,8 @@ function SpendingInternal({ widget }: SpendingInternalProps) {
                 width: 1,
                 height: 28,
                 backgroundColor: theme.pillBorderDark,
-                marginRight: 15,
-                marginLeft: 15,
+                marginInlineEnd: 15,
+                marginInlineStart: 15,
               }}
             />
 
@@ -402,8 +402,8 @@ function SpendingInternal({ widget }: SpendingInternalProps) {
                 width: 1,
                 height: 28,
                 backgroundColor: theme.pillBorderDark,
-                marginRight: 10,
-                marginLeft: 10,
+                marginInlineEnd: 10,
+                marginInlineStart: 10,
               }}
             />
 
@@ -434,13 +434,13 @@ function SpendingInternal({ widget }: SpendingInternalProps) {
                     ...styles.tooltip,
                     lineHeight: 1.5,
                     padding: '6px 10px',
-                    marginLeft: 10,
+                    marginInlineStart: 10,
                   }}
                 >
                   <Button
                     variant="primary"
                     style={{
-                      marginLeft: 10,
+                      marginInlineStart: 10,
                     }}
                     onPress={onSaveWidget}
                   >

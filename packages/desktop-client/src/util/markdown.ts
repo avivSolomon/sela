@@ -62,23 +62,23 @@ export const markdownBaseStyles = css({
   '& ul, & ol': {
     listStylePosition: 'inside',
     margin: 0,
-    paddingLeft: 0,
+    paddingInlineStart: 0,
   },
   '&>* ul, &>* ol': {
-    marginLeft: '1.5rem',
+    marginInlineStart: '1.5rem',
   },
   '& li>p': {
     display: 'contents',
   },
   '& blockquote': {
-    paddingLeft: '0.75rem',
-    borderLeft: '3px solid ' + theme.markdownDark,
+    paddingInlineStart: '0.75rem',
+    borderInlineStart: '3px solid ' + theme.markdownDark,
     margin: 0,
   },
   '& hr': {
     borderTop: 'none',
-    borderLeft: 'none',
-    borderRight: 'none',
+    borderInlineStart: 'none',
+    borderInlineEnd: 'none',
     borderBottom: '1px solid ' + theme.markdownNormal,
   },
   '& code': {
@@ -89,7 +89,7 @@ export const markdownBaseStyles = css({
   '& pre': {
     padding: '0.5rem',
     backgroundColor: theme.markdownLight,
-    textAlign: 'left',
+    textAlign: 'start',
     borderRadius: '0.5rem',
     margin: 0,
     ':not(:first-child)': {

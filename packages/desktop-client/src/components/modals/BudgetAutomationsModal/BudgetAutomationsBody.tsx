@@ -199,7 +199,7 @@ export function BudgetAutomationsBody({
             {categoryName}
           </Text>
         </View>
-        <View style={{ textAlign: 'right', flexShrink: 0, minWidth: 220 }}>
+        <View style={{ textAlign: 'end', flexShrink: 0, minWidth: 220 }}>
           <View
             style={{
               flexDirection: 'row',
@@ -277,7 +277,7 @@ export function BudgetAutomationsBody({
           className={ALWAYS_SCROLL_CLASS}
           style={{
             width: RULE_LIST_WIDTH,
-            borderRight: `1px solid ${theme.tableBorder}`,
+            borderInlineEnd: `1px solid ${theme.tableBorder}`,
             padding: 10,
             overflowY: 'scroll',
             gap: 4,

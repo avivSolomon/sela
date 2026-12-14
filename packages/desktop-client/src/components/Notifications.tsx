@@ -226,7 +226,7 @@ function Notification({
         style={{
           position: 'relative',
           padding: '14px 14px',
-          paddingRight: 40,
+          paddingInlineEnd: 40,
           borderRadius: 8,
           ...styles.mediumText,
           backgroundColor: positive
@@ -274,7 +274,7 @@ function Notification({
               style={{
                 ...styles.mediumText,
                 fontWeight: 700,
-                paddingRight: 20,
+                paddingInlineEnd: 20,
               }}
             >
               {title}

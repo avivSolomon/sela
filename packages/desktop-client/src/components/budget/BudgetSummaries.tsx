@@ -82,8 +82,8 @@ export function BudgetSummaries() {
       className={css([
         { flex: 1, overflow: 'hidden' },
         months.length === 1 && {
-          marginLeft: -4,
-          marginRight: -4,
+          marginInlineStart: -4,
+          marginInlineEnd: -4,
         },
       ])}
       ref={containerRef}
@@ -103,8 +103,8 @@ export function BudgetSummaries() {
               key={month}
               style={{
                 flex: `0 0 ${monthWidth}px`,
-                paddingLeft: 4,
-                paddingRight: 4,
+                paddingInlineStart: 4,
+                paddingInlineEnd: 4,
               }}
             >
               <SummaryComponent month={month} />

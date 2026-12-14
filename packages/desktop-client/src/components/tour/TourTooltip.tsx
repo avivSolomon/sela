@@ -54,7 +54,7 @@ export function TourTooltip({
             ...styles.mediumText,
             fontWeight: 700,
             marginBottom: 8,
-            paddingRight: 24,
+            paddingInlineEnd: 24,
           }}
         >
           {step.title}

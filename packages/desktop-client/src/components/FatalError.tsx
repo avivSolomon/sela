@@ -184,7 +184,7 @@ function SharedArrayBufferOverride() {
     <Link
       variant="text"
       onClick={() => setExpanded(true)}
-      style={{ marginLeft: 5 }}
+      style={{ marginInlineStart: 5 }}
     >
       <Trans>Advanced options</Trans>
     </Link>

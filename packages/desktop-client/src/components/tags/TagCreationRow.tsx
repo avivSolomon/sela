@@ -179,7 +179,7 @@ export const TagCreationRow = ({ onClose, tags }: TagCreationRowProps) => {
         <SpaceBetween
           gap={10}
           style={{
-            marginLeft: 'auto',
+            marginInlineStart: 'auto',
             alignItems: 'center',
             justifyContent: 'flex-end',
           }}

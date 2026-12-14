@@ -126,7 +126,7 @@ function DiscoverSchedulesTable({
         <Field width="auto" style={{ flex: 1.5 }}>
           <Trans>When</Trans>
         </Field>
-        <Field width={100} style={{ textAlign: 'right' }}>
+        <Field width={100} style={{ textAlign: 'end' }}>
           <Trans>Amount</Trans>
         </Field>
       </TableHeader>

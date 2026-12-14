@@ -52,7 +52,7 @@ export function FilterExpression<T extends RuleConditionEntity>({
         borderRadius: 4,
         flexDirection: 'row',
         alignItems: 'center',
-        marginRight: 10,
+        marginInlineEnd: 10,
         marginTop: 10,
         ...style,
       }}
@@ -71,8 +71,8 @@ export function FilterExpression<T extends RuleConditionEntity>({
         <div
           style={{
             paddingBlock: 1,
-            paddingLeft: 5,
-            paddingRight: 2,
+            paddingInlineStart: 5,
+            paddingInlineEnd: 2,
             overflow: 'hidden',
             textOverflow: 'ellipsis',
           }}

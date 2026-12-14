@@ -151,7 +151,7 @@ function TransactionRow({
             );
           case 'amount':
             return (
-              <Field key={i} width={75} style={{ textAlign: 'right' }}>
+              <Field key={i} width={75} style={{ textAlign: 'end' }}>
                 <FinancialText>
                   {format(transaction.amount, 'financial')}
                 </FinancialText>
@@ -263,7 +263,7 @@ export function SimpleTransactionsTable({
                 );
               case 'amount':
                 return (
-                  <Field key={i} width={75} style={{ textAlign: 'right' }}>
+                  <Field key={i} width={75} style={{ textAlign: 'end' }}>
                     <Trans>Amount</Trans>
                   </Field>
                 );

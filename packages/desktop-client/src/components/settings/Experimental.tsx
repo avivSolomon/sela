@@ -169,7 +169,7 @@ export function ExperimentalFeatures() {
               <Trans>Goal templates</Trans>
             </FeatureToggle>
             {showGoalTemplatesUI && (
-              <View style={{ paddingLeft: 22 }}>
+              <View style={{ paddingInlineStart: 22 }}>
                 <FeatureToggle
                   flag="goalTemplatesUIEnabled"
                   feedbackLink="https://github.com/actualbudget/actual/issues/7692"

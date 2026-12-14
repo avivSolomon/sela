@@ -106,7 +106,7 @@ export function PayeesListItem({
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
               flex: 1,
-              textAlign: 'left',
+              textAlign: 'start',
             }}
             title={label}
           >

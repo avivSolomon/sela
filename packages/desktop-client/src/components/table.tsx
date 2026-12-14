@@ -865,7 +865,7 @@ export function SelectedItemsButton<Name extends string>({
         <SvgExpandArrow
           width={8}
           height={8}
-          style={{ marginRight: 5, color: theme.pageText }}
+          style={{ marginInlineEnd: 5, color: theme.pageText }}
         />
         {buttonLabel}
       </Button>

@@ -15,7 +15,7 @@ type CalendarProps = {
 function Calendar({ color, onClick }: CalendarProps) {
   return (
     <SvgCalendar
-      style={{ width: 13, height: 13, color, marginRight: 5 }}
+      style={{ width: 13, height: 13, color, marginInlineEnd: 5 }}
       onClick={onClick}
     />
   );
@@ -55,7 +55,7 @@ export function MonthCountSelector({
     <View
       style={{
         flexDirection: 'row',
-        marginRight: 20,
+        marginInlineEnd: 20,
         marginTop: -1,
         WebkitAppRegion: 'no-drag',
         '& svg': {

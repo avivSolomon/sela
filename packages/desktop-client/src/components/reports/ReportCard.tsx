@@ -116,7 +116,7 @@ export function ReportCard({
             width: '100%',
             background: 'transparent',
             padding: 0,
-            textAlign: 'left',
+            textAlign: 'start',
             overflow: 'visible',
           }}
         >

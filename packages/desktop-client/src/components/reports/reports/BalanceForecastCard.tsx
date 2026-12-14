@@ -177,7 +177,7 @@ export function BalanceForecastCard({
             <DateRange start={start} end={end} />
           </View>
           {endingPoint && (
-            <View style={{ textAlign: 'right' }}>
+            <View style={{ textAlign: 'end' }}>
               <Block
                 style={{
                   ...styles.mediumText,

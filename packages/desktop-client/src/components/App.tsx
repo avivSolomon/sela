@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { I18nProvider } from 'react-aria-components';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { ErrorBoundary, useErrorBoundary } from 'react-error-boundary';
@@ -165,6 +166,9 @@ function ErrorFallback({ error }: FallbackProps) {
 
 export function App() {
   const store = useStore();
+  // Sela: popovers, menus and selects (react-aria) follow the app language,
+  // so in Hebrew they open right-to-left like the rest of the page
+  const { i18n } = useTranslation();
   const isTestEnv = useIsTestEnv();
   const queryClient = useQueryClient();
 
@@ -194,48 +198,52 @@ export function App() {
   const [theme] = useTheme();
 
   return (
-    <BrowserRouter>
-      <ExposeNavigate />
-      <HotkeysProvider initiallyActiveScopes={['app']}>
-        <SpreadsheetProvider>
-          <SidebarProvider>
-            <BudgetMonthCountProvider>
-              <DndProvider backend={HTML5Backend}>
-                <View
-                  data-theme={theme}
-                  style={{
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                  }}
-                >
+    <I18nProvider locale={i18n.language || 'en'}>
+      <BrowserRouter>
+        <ExposeNavigate />
+        <HotkeysProvider initiallyActiveScopes={['app']}>
+          <SpreadsheetProvider>
+            <SidebarProvider>
+              <BudgetMonthCountProvider>
+                <DndProvider backend={HTML5Backend}>
                   <View
-                    key={hiddenScrollbars ? 'hidden-scrollbars' : 'scrollbars'}
+                    data-theme={theme}
                     style={{
-                      flexGrow: 1,
-                      overflow: 'hidden',
-                      ...styles.lightScrollbar,
+                      height: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
                     }}
                   >
-                    <ErrorBoundary FallbackComponent={ErrorFallback}>
-                      {import.meta.env.REACT_APP_REVIEW_ID && !isTestEnv && (
-                        <DevelopmentTopBar />
-                      )}
-                      <AppInner />
-                    </ErrorBoundary>
-                    <ThemeStyle />
-                    <CustomThemeStyle />
-                    <ErrorBoundary FallbackComponent={FatalError}>
-                      <Modals />
-                    </ErrorBoundary>
-                    <UpdateNotification />
+                    <View
+                      key={
+                        hiddenScrollbars ? 'hidden-scrollbars' : 'scrollbars'
+                      }
+                      style={{
+                        flexGrow: 1,
+                        overflow: 'hidden',
+                        ...styles.lightScrollbar,
+                      }}
+                    >
+                      <ErrorBoundary FallbackComponent={ErrorFallback}>
+                        {import.meta.env.REACT_APP_REVIEW_ID && !isTestEnv && (
+                          <DevelopmentTopBar />
+                        )}
+                        <AppInner />
+                      </ErrorBoundary>
+                      <ThemeStyle />
+                      <CustomThemeStyle />
+                      <ErrorBoundary FallbackComponent={FatalError}>
+                        <Modals />
+                      </ErrorBoundary>
+                      <UpdateNotification />
+                    </View>
                   </View>
-                </View>
-              </DndProvider>
-            </BudgetMonthCountProvider>
-          </SidebarProvider>
-        </SpreadsheetProvider>
-      </HotkeysProvider>
-    </BrowserRouter>
+                </DndProvider>
+              </BudgetMonthCountProvider>
+            </SidebarProvider>
+          </SpreadsheetProvider>
+        </HotkeysProvider>
+      </BrowserRouter>
+    </I18nProvider>
   );
 }

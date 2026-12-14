@@ -81,7 +81,7 @@ export function DashboardSelector({
             flexGrow: 0,
             flexShrink: 0,
             flexBasis: 'auto',
-            marginLeft: 5,
+            marginInlineStart: 5,
           }}
         />
       </Button>

@@ -53,7 +53,7 @@ export function DashboardHeader({ dashboard }: DashboardHeaderProps) {
         flexDirection: 'row',
         alignItems: 'center',
         whiteSpace: 'nowrap',
-        marginLeft: 20,
+        marginInlineStart: 20,
         gap: 3,
         '& .hover-visible': {
           opacity: 0,
@@ -77,6 +77,8 @@ export function DashboardHeader({ dashboard }: DashboardHeaderProps) {
           flexGrow: 0,
           flexShrink: 0,
           flexBasis: 'auto',
+          // a space between "Reports:" and the dashboard name
+          marginInlineEnd: 8,
         }}
       >
         <Trans>Reports</Trans>:
@@ -104,7 +106,7 @@ export function DashboardHeader({ dashboard }: DashboardHeaderProps) {
             style={{
               fontSize: 25,
               fontWeight: 500,
-              marginRight: 5,
+              marginInlineEnd: 5,
               flexGrow: 0,
               flexShrink: 1,
               flexBasis: 'auto',
@@ -121,7 +123,7 @@ export function DashboardHeader({ dashboard }: DashboardHeaderProps) {
             aria-label={t('Rename dashboard')}
             className="hover-visible"
             style={{
-              marginRight: 5,
+              marginInlineEnd: 5,
             }}
             onPress={() => setEditingName(true)}
           >

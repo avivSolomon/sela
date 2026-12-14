@@ -218,8 +218,8 @@ export function MonteCarlo() {
         style={{
           flex: 1,
           overflowY: 'auto',
-          paddingLeft: !isNarrowWidth ? 20 : 10,
-          paddingRight: !isNarrowWidth ? 20 : 10,
+          paddingInlineStart: !isNarrowWidth ? 20 : 10,
+          paddingInlineEnd: !isNarrowWidth ? 20 : 10,
           paddingBottom: 20,
           gap: 10,
         }}

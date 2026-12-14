@@ -108,7 +108,7 @@ export function FieldMapping({
           <TableHeader>
             <Cell
               width={calculatedActualFieldWidth}
-              style={{ paddingLeft: '10px' }}
+              style={{ paddingInlineStart: '10px' }}
               plain
             >
               <Text
@@ -121,13 +121,13 @@ export function FieldMapping({
             <Cell
               value={t('Bank field')}
               width={calculatedSelectWidth}
-              style={{ paddingLeft: 0, ...selectStyle }}
+              style={{ paddingInlineStart: 0, ...selectStyle }}
             />
             <Cell value="" width={equalsCellWidth} style={{ padding: 0 }} />
             <Cell
               value={t('Example')}
               width="flex"
-              style={{ paddingLeft: 0 }}
+              style={{ paddingInlineStart: 0 }}
             />
           </TableHeader>
 
@@ -147,7 +147,7 @@ export function FieldMapping({
               >
                 <Cell
                   width={calculatedActualFieldWidth}
-                  style={{ ...commonCellStyle, paddingLeft: '10px' }}
+                  style={{ ...commonCellStyle, paddingInlineStart: '10px' }}
                   plain
                 >
                   <Text style={{ whiteSpace: 'nowrap', fontSize: 13 }}>
@@ -221,7 +221,7 @@ export function FieldMapping({
                     )?.example
                   }
                   width="flex"
-                  style={{ ...commonCellStyle, paddingLeft: 0 }}
+                  style={{ ...commonCellStyle, paddingInlineStart: 0 }}
                 />
               </Row>
             );

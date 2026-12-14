@@ -75,7 +75,7 @@ const EnvelopeSheetCell = <FieldName extends SheetFields<'envelope-budget'>>(
 const headerLabelStyle: CSSProperties = {
   flex: 1,
   padding: '0 5px',
-  textAlign: 'right',
+  textAlign: 'end',
 };
 
 const cellStyle: CSSProperties = {
@@ -89,7 +89,7 @@ export const BudgetTotalsMonth = memo(function BudgetTotalsMonth() {
       style={{
         flex: 1,
         flexDirection: 'row',
-        marginRight: styles.monthRightPadding,
+        marginInlineEnd: styles.monthRightPadding,
         paddingTop: 10,
         paddingBottom: 10,
         backgroundColor: theme.budgetCurrentMonth,
@@ -137,11 +137,11 @@ export function IncomeHeaderMonth() {
       style={{
         color: theme.tableHeaderText,
         alignItems: 'center',
-        paddingRight: 10,
+        paddingInlineEnd: 10,
         backgroundColor: theme.budgetCurrentMonth,
       }}
     >
-      <View style={{ flex: 1, textAlign: 'right' }}>
+      <View style={{ flex: 1, textAlign: 'end' }}>
         <Trans>Received</Trans>
       </View>
     </Row>
@@ -189,7 +189,7 @@ export const ExpenseGroupMonth = memo(function ExpenseGroupMonth({
             type: 'financial',
           }}
         />
-        <Field name="spent" width="flex" style={{ textAlign: 'right' }}>
+        <Field name="spent" width="flex" style={{ textAlign: 'end' }}>
           <EnvelopeCellValue
             binding={envelopeBudget.groupSumAmount(id)}
             type="financial"
@@ -209,8 +209,8 @@ export const ExpenseGroupMonth = memo(function ExpenseGroupMonth({
           name="balance"
           width="flex"
           style={{
-            textAlign: 'right',
-            paddingRight: styles.monthRightPadding,
+            textAlign: 'end',
+            paddingInlineEnd: styles.monthRightPadding,
           }}
         >
           <Text
@@ -260,7 +260,7 @@ export const ExpenseGroupMonth = memo(function ExpenseGroupMonth({
         textAlign="right"
         style={{
           fontWeight: 600,
-          paddingRight: styles.monthRightPadding,
+          paddingInlineEnd: styles.monthRightPadding,
           ...styles.tnum,
         }}
         valueProps={{
@@ -390,7 +390,7 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
           <>
             <View
               style={{
-                paddingLeft: 3,
+                paddingInlineStart: 3,
                 alignItems: 'center',
                 justifyContent: 'center',
                 borderTopWidth: 1,
@@ -408,7 +408,7 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
               style={{
                 flexDirection: 'row',
                 flexShrink: 1,
-                paddingLeft: 3,
+                paddingInlineStart: 3,
                 alignItems: 'center',
                 justifyContent: 'center',
                 borderTopWidth: 1,
@@ -523,7 +523,7 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
           }}
         />
       </View>
-      <Field name="spent" width="flex" style={{ textAlign: 'right' }}>
+      <Field name="spent" width="flex" style={{ textAlign: 'end' }}>
         <View
           data-testid="category-month-spent"
           onClick={() => onShowActivity(category.id, month)}
@@ -598,7 +598,7 @@ export const ExpenseCategoryMonth = memo(function ExpenseCategoryMonth({
         ref={balanceMenuTriggerRef}
         name="balance"
         width="flex"
-        style={{ paddingRight: styles.monthRightPadding, textAlign: 'right' }}
+        style={{ paddingInlineEnd: styles.monthRightPadding, textAlign: 'end' }}
       >
         <Button
           variant="bare"
@@ -690,7 +690,7 @@ export function IncomeGroupMonth({ month }: IncomeGroupMonthProps) {
         textAlign="right"
         style={{
           fontWeight: 600,
-          paddingRight: styles.monthRightPadding,
+          paddingInlineEnd: styles.monthRightPadding,
           ...styles.tnum,
           backgroundColor: monthUtils.isCurrentMonth(month)
             ? theme.budgetHeaderCurrentMonth
@@ -739,7 +739,7 @@ export function IncomeCategoryMonth({
         truncate={false}
         ref={incomeMenuTriggerRef}
         style={{
-          textAlign: 'right',
+          textAlign: 'end',
           ...(isLast && { borderBottomWidth: 0 }),
           backgroundColor: monthUtils.isCurrentMonth(month)
             ? theme.budgetCurrentMonth
@@ -774,7 +774,7 @@ export function IncomeCategoryMonth({
             style={{
               background: 'transparent',
               padding: 0,
-              paddingRight: styles.monthRightPadding,
+              paddingInlineEnd: styles.monthRightPadding,
             }}
           >
             <BalanceWithCarryover

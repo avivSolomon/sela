@@ -74,7 +74,7 @@ export function IncomeGroup({
           justifyContent: 'flex-end',
           marginTop: 50,
           marginBottom: 5,
-          marginRight: 15,
+          marginInlineEnd: 15,
         }}
       >
         {budgetType === 'tracking' && (
@@ -130,8 +130,8 @@ function IncomeGroupHeader({
         borderColor: theme.tableBorder,
         flexDirection: 'row',
         alignItems: 'center',
-        paddingLeft: 5,
-        paddingRight: 5,
+        paddingInlineStart: 5,
+        paddingInlineEnd: 5,
         opacity: group.hidden ? 0.5 : undefined,
         backgroundColor: monthUtils.isCurrentMonth(month)
           ? theme.budgetHeaderCurrentMonth
@@ -184,7 +184,7 @@ function IncomeGroupName({
           '&[data-pressed]': {
             backgroundColor: 'transparent',
           },
-          marginLeft: -5,
+          marginInlineStart: -5,
         })}
         onPress={() => onToggleCollapse(group.id)}
       >
@@ -216,7 +216,7 @@ function IncomeGroupName({
             style={{
               ...styles.lineClamp(2),
               width: sidebarColumnWidth,
-              textAlign: 'left',
+              textAlign: 'start',
               ...styles.smallText,
             }}
             data-testid="category-group-name"
@@ -258,7 +258,7 @@ function IncomeGroupCells({ group }: IncomeGroupCellsProps) {
         flexDirection: 'row',
         justifyContent: 'flex-end',
         alignItems: 'center',
-        paddingRight: 5,
+        paddingInlineEnd: 5,
       }}
     >
       {budgeted && (
@@ -280,8 +280,8 @@ function IncomeGroupCells({ group }: IncomeGroupCellsProps) {
                     width: columnWidth,
                     justifyContent: 'center',
                     alignItems: 'flex-end',
-                    paddingLeft: 5,
-                    textAlign: 'right',
+                    paddingInlineStart: 5,
+                    textAlign: 'end',
                     fontSize: 12,
                     fontWeight: '500',
                   }}
@@ -311,8 +311,8 @@ function IncomeGroupCells({ group }: IncomeGroupCellsProps) {
                   width: columnWidth,
                   justifyContent: 'center',
                   alignItems: 'flex-end',
-                  paddingLeft: 5,
-                  textAlign: 'right',
+                  paddingInlineStart: 5,
+                  textAlign: 'end',
                   fontSize: 12,
                   fontWeight: '500',
                 }}

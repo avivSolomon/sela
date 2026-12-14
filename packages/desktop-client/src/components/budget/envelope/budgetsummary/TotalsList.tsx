@@ -67,8 +67,8 @@ export function TotalsList({ prevMonthName, month, style }: TotalsListProps) {
     >
       <View
         style={{
-          textAlign: 'right',
-          marginRight: 10,
+          textAlign: 'end',
+          marginInlineEnd: 10,
           minWidth: 50,
         }}
       >

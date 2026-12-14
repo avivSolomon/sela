@@ -57,7 +57,7 @@ function CustomTooltip({ active, payload }: CustomTooltipProps) {
           <div style={{ marginBottom: 10 }}>
             <strong>{payload[0].payload.x}</strong>
             {payload[0].payload.isProjection ? (
-              <span style={{ marginLeft: 8, opacity: 0.7 }}>
+              <span style={{ marginInlineStart: 8, opacity: 0.7 }}>
                 {t('(projected)')}
               </span>
             ) : null}

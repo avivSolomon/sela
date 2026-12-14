@@ -129,8 +129,8 @@ export function CalendarGraph({
                     >
                       <View
                         style={{
-                          textAlign: 'right',
-                          marginRight: 4,
+                          textAlign: 'end',
+                          marginInlineEnd: 4,
                         }}
                       >
                         <Trans>Income:</Trans>
@@ -151,7 +151,9 @@ export function CalendarGraph({
                           ''
                         )}
                       </View>
-                      <View style={{ marginLeft: 4, flexDirection: 'row' }}>
+                      <View
+                        style={{ marginInlineStart: 4, flexDirection: 'row' }}
+                      >
                         (
                         <PrivacyFilter>
                           {Math.round(day.incomeSize * 100) / 100 + '%'}
@@ -160,8 +162,8 @@ export function CalendarGraph({
                       </View>
                       <View
                         style={{
-                          textAlign: 'right',
-                          marginRight: 4,
+                          textAlign: 'end',
+                          marginInlineEnd: 4,
                         }}
                       >
                         <Trans>Expenses:</Trans>
@@ -182,7 +184,9 @@ export function CalendarGraph({
                           ''
                         )}
                       </View>
-                      <View style={{ marginLeft: 4, flexDirection: 'row' }}>
+                      <View
+                        style={{ marginInlineStart: 4, flexDirection: 'row' }}
+                      >
                         (
                         <PrivacyFilter>
                           {Math.round(day.expenseSize * 100) / 100 + '%'}

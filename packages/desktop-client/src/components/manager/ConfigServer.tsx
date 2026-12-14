@@ -170,7 +170,7 @@ export function ElectronServerConfig({
           }}
         >
           <View style={{ flexDirection: 'column', gap: 5, flex: 1 }}>
-            <Label title={t('Domain')} style={{ textAlign: 'left' }} />
+            <Label title={t('Domain')} style={{ textAlign: 'start' }} />
             <BigInput
               value="localhost"
               disabled
@@ -187,7 +187,7 @@ export function ElectronServerConfig({
           <View style={{ flexDirection: 'column', gap: 5 }}>
             <Label
               title={t('Port')}
-              style={{ textAlign: 'left', width: '7ch' }}
+              style={{ textAlign: 'start', width: '7ch' }}
             />
             <BigInput
               name="port"
@@ -217,7 +217,7 @@ export function ElectronServerConfig({
               justifyContent: 'end',
             }}
           >
-            <Label title={t('')} style={{ textAlign: 'left', width: '7ch' }} />
+            <Label title={t('')} style={{ textAlign: 'start', width: '7ch' }} />
             {!electronSyncServerRunning ? (
               <ButtonWithLoading
                 variant="primary"
@@ -503,7 +503,7 @@ export function ConfigServer() {
               placeholder={t('https://example.com')}
               value={url || ''}
               onChangeValue={setUrl}
-              style={{ flex: 1, marginRight: 10 }}
+              style={{ flex: 1, marginInlineEnd: 10 }}
               onEnter={onSubmit}
             />
             <ButtonWithLoading

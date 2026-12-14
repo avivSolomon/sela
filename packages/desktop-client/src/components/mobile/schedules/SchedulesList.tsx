@@ -75,8 +75,8 @@ export function SchedulesList({
             fontSize: 16,
             color: theme.pageTextSubdued,
             textAlign: 'center',
-            paddingLeft: 10,
-            paddingRight: 10,
+            paddingInlineStart: 10,
+            paddingInlineEnd: 10,
           }}
         >
           {t('No schedules found. Create your first schedule to get started!')}

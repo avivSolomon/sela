@@ -116,7 +116,7 @@ export function ScheduleLink({
             {ids.length === 1 && (
               <Button
                 variant="primary"
-                style={{ marginLeft: 15, padding: '4px 10px' }}
+                style={{ marginInlineStart: 15, padding: '4px 10px' }}
                 onPress={() => {
                   state.close();
                   void onCreate();

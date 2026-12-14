@@ -8,7 +8,11 @@ export function UserAccessHeader() {
 
   return (
     <TableHeader>
-      <Cell value={t('Access')} width={100} style={{ paddingLeft: 15 }} />
+      <Cell
+        value={t('Access')}
+        width={100}
+        style={{ paddingInlineStart: 15 }}
+      />
       <Cell value={t('User')} width="flex" />
       <Cell value={t('Owner')} width={100} />
     </TableHeader>

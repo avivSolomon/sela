@@ -67,7 +67,7 @@ export function SecondaryItem({
         to={to}
         onClick={onClick}
         activeStyle={{
-          borderLeft: '4px solid ' + theme.sidebarItemTextSelected,
+          borderInlineStart: '4px solid ' + theme.sidebarItemTextSelected,
           paddingInlineStart: 14 - 4 + indent,
           color: theme.sidebarItemTextSelected,
           fontWeight: bold ? fontWeight : null,

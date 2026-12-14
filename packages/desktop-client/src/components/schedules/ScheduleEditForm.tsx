@@ -469,7 +469,7 @@ export function ScheduleEditForm({
                   style={{
                     color: theme.pageTextLight,
                     fontSize: 13,
-                    textAlign: 'right',
+                    textAlign: 'end',
                     width: 350,
                   }}
                 >
@@ -511,7 +511,7 @@ export function ScheduleEditForm({
                     transactionsMode === 'linked'
                       ? theme.pageTextLink
                       : theme.pageTextSubdued,
-                  marginRight: 10,
+                  marginInlineEnd: 10,
                   fontSize: 14,
                 }}
                 onPress={() => onSwitchTransactions('linked')}

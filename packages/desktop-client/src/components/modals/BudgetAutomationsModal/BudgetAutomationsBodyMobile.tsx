@@ -308,7 +308,7 @@ export function BudgetAutomationsBodyMobile({
             {categoryName}
           </Text>
         </View>
-        <View style={{ textAlign: 'right', flexShrink: 0 }}>
+        <View style={{ textAlign: 'end', flexShrink: 0 }}>
           <Text
             style={{
               fontSize: 10,

@@ -70,8 +70,8 @@ export function SingleInputModal({
                 <FormError
                   style={{
                     paddingTop: 5,
-                    marginLeft: styles.mobileEditingPadding,
-                    marginRight: styles.mobileEditingPadding,
+                    marginInlineStart: styles.mobileEditingPadding,
+                    marginInlineEnd: styles.mobileEditingPadding,
                   }}
                 >
                   * {errorMessage}
@@ -90,8 +90,8 @@ export function SingleInputModal({
                 variant="primary"
                 style={{
                   height: styles.mobileMinHeight,
-                  marginLeft: styles.mobileEditingPadding,
-                  marginRight: styles.mobileEditingPadding,
+                  marginInlineStart: styles.mobileEditingPadding,
+                  marginInlineEnd: styles.mobileEditingPadding,
                 }}
               >
                 {buttonText}

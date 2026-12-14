@@ -86,7 +86,7 @@ export function Select<const Value = string>({
         >
           <span
             style={{
-              textAlign: 'left',
+              textAlign: 'start',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',

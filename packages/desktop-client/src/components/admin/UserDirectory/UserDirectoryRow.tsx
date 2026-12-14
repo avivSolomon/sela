@@ -100,7 +100,7 @@ export const UserDirectoryRow = memo(
           name="role"
           width={100}
           plain
-          style={{ padding: '0 15px', paddingLeft: 5 }}
+          style={{ padding: '0 15px', paddingInlineStart: 5 }}
         >
           <View>{PossibleRoles[user.role]}</View>
         </Cell>
@@ -109,7 +109,7 @@ export const UserDirectoryRow = memo(
           name="enabled"
           width={100}
           plain
-          style={{ padding: '0 15px', paddingLeft: 5 }}
+          style={{ padding: '0 15px', paddingInlineStart: 5 }}
         >
           <Checkbox checked={user.enabled} disabled />
         </Cell>
@@ -118,7 +118,7 @@ export const UserDirectoryRow = memo(
           name="owner"
           width={100}
           plain
-          style={{ padding: '0 15px', paddingLeft: 5 }}
+          style={{ padding: '0 15px', paddingInlineStart: 5 }}
         >
           <Checkbox checked={user.owner} disabled />
         </Cell>
@@ -127,7 +127,7 @@ export const UserDirectoryRow = memo(
           name="edit"
           width={80}
           plain
-          style={{ padding: 0, paddingLeft: 5 }}
+          style={{ padding: 0, paddingInlineStart: 5 }}
         >
           <Button
             style={{ margin: 4, fontSize: 14, color: theme.pageTextLink }}

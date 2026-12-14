@@ -121,8 +121,8 @@ export function AccountReconcileModal({
                 style={{
                   height: styles.mobileMinHeight,
                   marginTop: 5,
-                  marginLeft: styles.mobileEditingPadding,
-                  marginRight: styles.mobileEditingPadding,
+                  marginInlineStart: styles.mobileEditingPadding,
+                  marginInlineEnd: styles.mobileEditingPadding,
                 }}
                 onPress={() => {
                   setAmount(lastSyncedBalance);
@@ -145,8 +145,8 @@ export function AccountReconcileModal({
               isDisabled={amount == null}
               style={{
                 height: styles.mobileMinHeight,
-                marginLeft: styles.mobileEditingPadding,
-                marginRight: styles.mobileEditingPadding,
+                marginInlineStart: styles.mobileEditingPadding,
+                marginInlineEnd: styles.mobileEditingPadding,
               }}
               onPress={() => {
                 onSubmit(amount);

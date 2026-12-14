@@ -412,8 +412,8 @@ export const GenericInput = ({
                   placeholder: dateFormat.toLowerCase(),
                   className: hideNativeDateIconClassName,
                   style: {
-                    marginLeft: 0,
-                    marginRight: 0,
+                    marginInlineStart: 0,
+                    marginInlineEnd: 0,
                     // ios renders native date inputs taller than other fields;
                     // border-box + appearance reset bring it back in line
                     boxSizing: 'border-box',

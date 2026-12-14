@@ -95,7 +95,7 @@ export function ScheduleAmountCell({
       width={100}
       plain
       style={{
-        textAlign: 'right',
+        textAlign: 'end',
         flexDirection: 'row',
         alignItems: 'center',
         padding: '0 5px',
@@ -105,10 +105,10 @@ export function ScheduleAmountCell({
       {isApprox && (
         <View
           style={{
-            textAlign: 'left',
+            textAlign: 'start',
             color: theme.pageTextSubdued,
             lineHeight: '1em',
-            marginRight: 10,
+            marginInlineEnd: 10,
           }}
           title={cellText}
         >
@@ -118,10 +118,10 @@ export function ScheduleAmountCell({
       {isBetween && (
         <View
           style={{
-            textAlign: 'left',
+            textAlign: 'start',
             color: theme.pageTextSubdued,
             lineHeight: '1em',
-            marginRight: 10,
+            marginInlineEnd: 10,
           }}
           title={cellText}
         >
@@ -434,7 +434,7 @@ export function SchedulesTable({
             <Trans>Status</Trans>
           </Text>
         </Field>
-        <Field width={100} style={{ textAlign: 'right' }}>
+        <Field width={100} style={{ textAlign: 'end' }}>
           <Text title={t('The amount each time.')}>
             <Trans>Amount</Trans>
           </Text>

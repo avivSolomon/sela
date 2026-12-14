@@ -14,8 +14,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         ref={ref}
         style={{
           marginTop: 15,
-          marginLeft: 5,
-          marginRight: 5,
+          marginInlineStart: 5,
+          marginInlineEnd: 5,
           borderRadius: 6,
           backgroundColor: theme.cardBackground,
           borderColor: theme.cardBorder,

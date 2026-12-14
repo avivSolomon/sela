@@ -76,7 +76,7 @@ export function OpenIDEnableModal({
                 <Button
                   key="cancel"
                   variant="bare"
-                  style={{ marginRight: 10 }}
+                  style={{ marginInlineEnd: 10 }}
                   onPress={() => dispatch(popModal())}
                 >
                   <Trans>Cancel</Trans>

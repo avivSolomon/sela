@@ -30,8 +30,8 @@ export function MonthInput({ id, value, onChange }: MonthInputProps) {
         className={hideNativeDateIconClassName}
         style={{
           width: '100%',
-          marginLeft: 0,
-          marginRight: 0,
+          marginInlineStart: 0,
+          marginInlineEnd: 0,
           boxSizing: 'border-box',
           WebkitAppearance: 'none',
           appearance: 'none',

@@ -55,7 +55,10 @@ export function ConfirmUnlinkAccountModal({
                 justifyContent: 'flex-end',
               }}
             >
-              <Button style={{ marginRight: 10 }} onPress={() => state.close()}>
+              <Button
+                style={{ marginInlineEnd: 10 }}
+                onPress={() => state.close()}
+              >
                 <Trans>Cancel</Trans>
               </Button>
               <InitialFocus>

@@ -216,7 +216,7 @@ export function CrossoverCard({
             {/* Date range is now fixed and not configurable */}
           </View>
           {data && (
-            <View style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+            <View style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
               <Block
                 style={{
                   ...styles.mediumText,

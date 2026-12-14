@@ -251,8 +251,8 @@ export function Budget() {
       <View
         style={{
           ...styles.page,
-          paddingLeft: 8,
-          paddingRight: 8,
+          paddingInlineStart: 8,
+          paddingInlineEnd: 8,
           overflow: 'hidden',
         }}
       >

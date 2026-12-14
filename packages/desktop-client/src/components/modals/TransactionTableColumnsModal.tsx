@@ -192,7 +192,10 @@ export function TransactionTableColumnsModal({
                 </Button>
               }
             >
-              <Button style={{ marginRight: 10 }} onPress={() => state.close()}>
+              <Button
+                style={{ marginInlineEnd: 10 }}
+                onPress={() => state.close()}
+              >
                 <Trans>Cancel</Trans>
               </Button>
               <Button

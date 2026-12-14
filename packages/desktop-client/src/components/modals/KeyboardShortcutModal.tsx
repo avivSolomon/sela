@@ -505,12 +505,16 @@ export function KeyboardShortcutModal() {
                     setSearchText('');
                     setSelectedCategoryId(null);
                   }}
-                  style={{ marginRight: 10, marginLeft: 15, zIndex: 3000 }}
+                  style={{
+                    marginInlineEnd: 10,
+                    marginInlineStart: 15,
+                    zIndex: 3000,
+                  }}
                 >
                   <SvgArrowLeft
                     width={10}
                     height={10}
-                    style={{ marginRight: 5, color: 'currentColor' }}
+                    style={{ marginInlineEnd: 5, color: 'currentColor' }}
                   />
                   <Trans>Back</Trans>
                 </Button>

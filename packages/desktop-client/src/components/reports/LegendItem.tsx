@@ -24,7 +24,7 @@ export function LegendItem({
     >
       <View
         style={{
-          marginRight: 5,
+          marginInlineEnd: 5,
           borderRadius: 1000,
           width: 14,
           height: 14,

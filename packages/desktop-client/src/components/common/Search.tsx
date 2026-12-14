@@ -66,7 +66,7 @@ export function Search({
           flexShrink: 0,
           color: value ? theme.menuItemTextSelected : 'inherit',
           margin: 5,
-          marginRight: 0,
+          marginInlineEnd: 0,
         }}
       />
 

@@ -56,7 +56,7 @@ export function BankSyncStatus() {
                   animating
                   iconStyle={{ color: theme.pillTextSelected }}
                 />
-                <Text style={{ marginLeft: 5 }}>
+                <Text style={{ marginInlineStart: 5 }}>
                   <Trans count={accountsSyncingCount}>
                     Syncing... {{ count }} accounts remaining
                   </Trans>

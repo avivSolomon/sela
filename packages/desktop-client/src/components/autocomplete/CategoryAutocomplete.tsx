@@ -318,9 +318,9 @@ function SplitTransactionButton({
     >
       <Text style={{ lineHeight: 0 }}>
         {Icon ? (
-          <Icon style={{ marginRight: 5 }} />
+          <Icon style={{ marginInlineEnd: 5 }} />
         ) : (
-          <SvgSplit width={10} height={10} style={{ marginRight: 5 }} />
+          <SvgSplit width={10} height={10} style={{ marginInlineEnd: 5 }} />
         )}
       </Text>
       <Trans>Split Transaction</Trans>
@@ -390,7 +390,7 @@ function CategoryItem({
             ? theme.menuAutoCompleteItemTextHover
             : theme.menuAutoCompleteItemText,
           padding: 4,
-          paddingLeft: 20,
+          paddingInlineStart: 20,
           borderRadius: embedded ? 4 : 0,
           border: 'none',
           font: 'inherit',
@@ -409,7 +409,7 @@ function CategoryItem({
         <TextOneLine
           style={{
             display: !showBalances ? 'none' : undefined,
-            marginLeft: 5,
+            marginInlineStart: 5,
             flexShrink: 0,
             ...makeAmountFullStyle((isToBudgetItem ? toBudget : balance) || 0, {
               positiveColor: theme.noticeTextMenu,

@@ -208,7 +208,7 @@ export function BudgetCell<
                 style={{
                   ...styles.tnum,
                   maxWidth: columnWidth,
-                  textAlign: 'right',
+                  textAlign: 'end',
                   fontSize: 12,
                 }}
               >

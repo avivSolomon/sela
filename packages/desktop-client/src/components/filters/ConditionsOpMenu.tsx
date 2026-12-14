@@ -17,7 +17,7 @@ export function ConditionsOpMenu({
   conditions: RuleConditionEntity[];
 }) {
   return conditions.length > 1 ? (
-    <Text style={{ color: theme.pageText, marginTop: 11, marginRight: 5 }}>
+    <Text style={{ color: theme.pageText, marginTop: 11, marginInlineEnd: 5 }}>
       <FieldSelect
         style={{ display: 'inline-flex' }}
         fields={[

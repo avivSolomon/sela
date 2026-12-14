@@ -94,7 +94,7 @@ function ToBudget({ toBudget, onPress, show3Columns }: ToBudgetProps) {
                 ...(amount < 0 ? styles.smallText : {}),
                 color: theme.formInputText,
                 flexShrink: 0,
-                textAlign: 'left',
+                textAlign: 'start',
               }}
             />
           </View>
@@ -131,7 +131,7 @@ function ToBudget({ toBudget, onPress, show3Columns }: ToBudgetProps) {
           style={{
             flexShrink: 0,
             color: theme.mobileHeaderTextSubdued,
-            marginLeft: 5,
+            marginInlineStart: 5,
           }}
           width={14}
           height={14}
@@ -179,7 +179,7 @@ function Saved({ projected, onPress, show3Columns }: SavedProps) {
                 title={t('Projected savings')}
                 style={{
                   color: theme.formInputText,
-                  textAlign: 'left',
+                  textAlign: 'start',
                   fontSize: 12,
                 }}
               />
@@ -189,7 +189,7 @@ function Saved({ projected, onPress, show3Columns }: SavedProps) {
               title={isNegative ? t('Overspent') : t('Saved')}
               style={{
                 color: theme.formInputText,
-                textAlign: 'left',
+                textAlign: 'start',
               }}
             />
           )}
@@ -209,7 +209,7 @@ function Saved({ projected, onPress, show3Columns }: SavedProps) {
                     mode="oneline"
                     style={{
                       ...styles.tnum,
-                      textAlign: 'left',
+                      textAlign: 'start',
                       fontSize: 12,
                       fontWeight: '700',
                       color: projected
@@ -230,7 +230,7 @@ function Saved({ projected, onPress, show3Columns }: SavedProps) {
           style={{
             flexShrink: 0,
             color: theme.mobileHeaderTextSubdued,
-            marginLeft: 5,
+            marginInlineStart: 5,
           }}
           width={14}
           height={14}
@@ -435,7 +435,7 @@ function BudgetTableHeader({
   const amountStyle: CSSProperties = {
     ...styles.tnum,
     color: theme.budgetNumberNeutral,
-    textAlign: 'right',
+    textAlign: 'end',
     fontSize: 12,
     fontWeight: '500',
   };
@@ -449,7 +449,7 @@ function BudgetTableHeader({
         alignItems: 'center',
         flexShrink: 0,
         padding: '10px 15px',
-        paddingLeft: 10,
+        paddingInlineStart: 10,
         backgroundColor: monthUtils.isCurrentMonth(month)
           ? theme.budgetHeaderCurrentMonth
           : theme.budgetHeaderOtherMonth,
@@ -514,7 +514,7 @@ function BudgetTableHeader({
                         style={{
                           flexShrink: 0,
                           color: theme.pageTextSubdued,
-                          marginRight: 5,
+                          marginInlineEnd: 5,
                         }}
                       />
                     )}
@@ -525,7 +525,10 @@ function BudgetTableHeader({
                         maxFontSizePx={12}
                         mode="multiline"
                         title={t('Budgeted')}
-                        style={{ color: theme.formInputText, paddingRight: 4 }}
+                        style={{
+                          color: theme.formInputText,
+                          paddingInlineEnd: 4,
+                        }}
                       />
                     </View>
                   </View>
@@ -539,7 +542,7 @@ function BudgetTableHeader({
                         mode="oneline"
                         style={{
                           ...amountStyle,
-                          paddingRight: 4,
+                          paddingInlineEnd: 4,
                         }}
                       >
                         {format(
@@ -582,7 +585,7 @@ function BudgetTableHeader({
                         style={{
                           flexShrink: 0,
                           color: theme.pageTextSubdued,
-                          marginRight: 5,
+                          marginInlineEnd: 5,
                         }}
                       />
                     )}
@@ -593,7 +596,10 @@ function BudgetTableHeader({
                         maxFontSizePx={12}
                         mode="oneline"
                         title={t('Spent')}
-                        style={{ color: theme.formInputText, paddingRight: 4 }}
+                        style={{
+                          color: theme.formInputText,
+                          paddingInlineEnd: 4,
+                        }}
                       />
                     </View>
                   </View>
@@ -607,7 +613,7 @@ function BudgetTableHeader({
                         mode="oneline"
                         style={{
                           ...amountStyle,
-                          paddingRight: 4,
+                          paddingInlineEnd: 4,
                         }}
                       >
                         {format(value, type)}

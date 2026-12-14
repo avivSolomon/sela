@@ -392,11 +392,11 @@ function SummaryInner({ widget }: SummaryInnerProps) {
             padding: 16,
           }}
         >
-          <span style={{ marginRight: 4 }}>
+          <span style={{ marginInlineEnd: 4 }}>
             <Trans>Show as</Trans>
           </span>
           <FieldSelect
-            style={{ marginRight: 16 }}
+            style={{ marginInlineEnd: 16 }}
             fields={[
               ['sum', t('Sum')],
               ['avgPerMonth', t('Average per month')],
@@ -424,7 +424,7 @@ function SummaryInner({ widget }: SummaryInnerProps) {
           />
         </View>
         {content.type === 'percentage' && (
-          <View style={{ flexDirection: 'row', marginLeft: 16 }}>
+          <View style={{ flexDirection: 'row', marginInlineStart: 16 }}>
             <Checkbox
               id="enabled-field"
               checked={content.divisorAllTimeDateRange ?? false}
@@ -472,7 +472,7 @@ function SummaryInner({ widget }: SummaryInnerProps) {
           {content.type !== 'sum' && (
             <>
               {!isNarrowWidth && (
-                <SvgEquals width={50} style={{ marginLeft: 56 }} />
+                <SvgEquals width={50} style={{ marginInlineStart: 56 }} />
               )}
               <View style={{ padding: 16 }}>
                 <Text style={fractionNumberStyle}>
@@ -500,7 +500,7 @@ function SummaryInner({ widget }: SummaryInnerProps) {
             </>
           )}
           {!isNarrowWidth && (
-            <SvgEquals width={50} style={{ marginLeft: 16 }} />
+            <SvgEquals width={50} style={{ marginInlineStart: 16 }} />
           )}
           <View
             style={{
@@ -510,7 +510,7 @@ function SummaryInner({ widget }: SummaryInnerProps) {
               maxWidth: totalWidth,
               justifyItems: 'center',
               alignItems: 'center',
-              marginLeft: isNarrowWidth ? 0 : 16,
+              marginInlineStart: isNarrowWidth ? 0 : 16,
               fontSize: isNarrowWidth ? '40px' : '50px',
               justifyContent: 'center',
               color:
@@ -645,7 +645,7 @@ function SumWithRange({
         style={{
           position: 'relative',
           height: sigmaSize,
-          marginRight: isNarrowWidth ? 28 : 50,
+          marginInlineEnd: isNarrowWidth ? 28 : 50,
         }}
       >
         <SvgSum width={sigmaSize} height={sigmaSize} />
@@ -657,9 +657,9 @@ function SumWithRange({
       <SvgOpenParenthesis width={15} style={{ height: '100%' }} />
       <View
         style={{
-          marginLeft: conditionsMargin,
+          marginInlineStart: conditionsMargin,
           maxWidth: isNarrowWidth ? '150px' : '220px',
-          marginRight: conditionsMargin,
+          marginInlineEnd: conditionsMargin,
         }}
       >
         {(filterObject.conditions?.length ?? 0) === 0 ? (

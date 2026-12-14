@@ -169,7 +169,7 @@ export function CashFlowCard({
             <DateRange start={start} end={end} />
           </View>
           {data && (
-            <View style={{ textAlign: 'right' }}>
+            <View style={{ textAlign: 'end' }}>
               <PrivacyFilter activationFilters={[!isCardHovered]}>
                 <Change amount={income - expenses} />
               </PrivacyFilter>

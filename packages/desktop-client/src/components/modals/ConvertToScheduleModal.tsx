@@ -72,7 +72,7 @@ export function ConvertToScheduleModal({
               <Button
                 aria-label={t('Cancel')}
                 style={{
-                  marginRight: 10,
+                  marginInlineEnd: 10,
                   ...narrowButtonStyle,
                   ...(isNarrowWidth && { flex: 1 }),
                 }}

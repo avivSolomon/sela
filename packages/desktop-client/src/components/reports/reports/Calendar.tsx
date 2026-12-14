@@ -964,7 +964,7 @@ function CalendarCardHeader({
     <View
       style={{
         ...styles.smallText,
-        marginLeft: isNarrowWidth ? 0 : 16,
+        marginInlineStart: isNarrowWidth ? 0 : 16,
         marginTop: isNarrowWidth ? 16 : 0,
         justifyContent: isNarrowWidth ? 'center' : 'flex-end',
         flexDirection: 'row',
@@ -991,8 +991,8 @@ function CalendarCardHeader({
           >
             <View
               style={{
-                textAlign: 'right',
-                marginRight: 4,
+                textAlign: 'end',
+                marginInlineEnd: 4,
               }}
             >
               <Trans>Income:</Trans>
@@ -1003,8 +1003,8 @@ function CalendarCardHeader({
 
             <View
               style={{
-                textAlign: 'right',
-                marginRight: 4,
+                textAlign: 'end',
+                marginInlineEnd: 4,
               }}
             >
               <Trans>Expenses:</Trans>

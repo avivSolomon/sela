@@ -96,7 +96,7 @@ export const MonthPicker = ({
           onPress={() => onSelect(currentMonth)}
           style={{
             padding: '3px 3px',
-            marginRight: '12px',
+            marginInlineEnd: '12px',
           }}
         >
           <View title={t('Today')}>
@@ -114,7 +114,7 @@ export const MonthPicker = ({
           onPress={() => onSelect(monthUtils.prevMonth(startMonth))}
           style={{
             padding: '3px 3px',
-            marginRight: '12px',
+            marginInlineEnd: '12px',
           }}
         >
           <View title={t('Previous month')}>
@@ -243,7 +243,7 @@ export const MonthPicker = ({
           onPress={() => onSelect(monthUtils.nextMonth(startMonth))}
           style={{
             padding: '3px 3px',
-            marginLeft: '12px',
+            marginInlineStart: '12px',
           }}
         >
           <View title={t('Next month')}>
@@ -259,7 +259,7 @@ export const MonthPicker = ({
         <span
           style={{
             width: '22px',
-            marginLeft: '12px',
+            marginInlineStart: '12px',
           }}
         />
       </View>

@@ -83,7 +83,7 @@ export function AccountSelector({
                 <SvgViewShow
                   width={15}
                   height={15}
-                  style={{ marginRight: 5 }}
+                  style={{ marginInlineEnd: 5 }}
                 />
                 <Text>
                   <Trans>Show unchecked</Trans>
@@ -99,7 +99,7 @@ export function AccountSelector({
                 <SvgViewHide
                   width={15}
                   height={15}
-                  style={{ marginRight: 5 }}
+                  style={{ marginInlineEnd: 5 }}
                 />
                 <Text
                   style={{
@@ -123,7 +123,7 @@ export function AccountSelector({
             onSelect={() => {
               setSelectedAccountIds(accounts.map(account => account.id));
             }}
-            style={{ marginRight: 5, padding: 8 }}
+            style={{ marginInlineEnd: 5, padding: 8 }}
           >
             <SvgCheckAll width={15} height={15} />
           </GraphButton>
@@ -143,9 +143,9 @@ export function AccountSelector({
       <ul
         style={{
           listStyle: 'none',
-          marginLeft: 0,
-          paddingLeft: 0,
-          paddingRight: 10,
+          marginInlineStart: 0,
+          paddingInlineStart: 0,
+          paddingInlineEnd: 10,
           flexGrow: 1,
           overflowY: 'auto',
         }}
@@ -207,7 +207,7 @@ export function AccountSelector({
                     display: !isChecked && uncheckedHidden ? 'none' : 'flex',
                     flexDirection: 'row',
                     marginBottom: 4,
-                    marginLeft: 16,
+                    marginInlineStart: 16,
                   }}
                 >
                   <Checkbox
@@ -296,7 +296,7 @@ export function AccountSelector({
                     display: !isChecked && uncheckedHidden ? 'none' : 'flex',
                     flexDirection: 'row',
                     marginBottom: 4,
-                    marginLeft: 16,
+                    marginInlineStart: 16,
                   }}
                 >
                   <Checkbox
@@ -384,7 +384,7 @@ export function AccountSelector({
                     display: !isChecked && uncheckedHidden ? 'none' : 'flex',
                     flexDirection: 'row',
                     marginBottom: 4,
-                    marginLeft: 16,
+                    marginInlineStart: 16,
                   }}
                 >
                   <Checkbox

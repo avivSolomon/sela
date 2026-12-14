@@ -24,7 +24,7 @@ import {
 const remarkPlugins = [sequentialNewlinesPlugin, remarkGfm, remarkBreaks];
 
 const markdownStyles = css(markdownBaseStyles, {
-  paddingRight: 20,
+  paddingInlineEnd: 20,
   '& table': {
     display: 'inline-table',
     ':not(:last-child)': {
@@ -108,7 +108,7 @@ export function MarkdownCard({
         style={{
           flex: 1,
           paddingTop: 5,
-          paddingLeft: 20,
+          paddingInlineStart: 20,
           overflowY: 'auto',
           height: '100%',
           textAlign: meta.text_align,
@@ -121,7 +121,7 @@ export function MarkdownCard({
               border: 0,
               marginTop: 11,
               marginBottom: 11,
-              marginRight: 20,
+              marginInlineEnd: 20,
               color: theme.formInputText,
               backgroundColor: theme.tableBackground,
             }}

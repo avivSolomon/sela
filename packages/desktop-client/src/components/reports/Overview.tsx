@@ -510,7 +510,7 @@ export function Overview({ dashboard }: OverviewProps) {
             style={{
               flexDirection: 'row',
               justifyContent: 'space-between',
-              marginRight: 15,
+              marginInlineEnd: 15,
               alignItems: 'center',
             }}
           >
@@ -535,10 +535,10 @@ export function Overview({ dashboard }: OverviewProps) {
                   <View
                     style={{
                       height: 'auto',
-                      borderLeft: `1.5px solid ${theme.pillBorderDark}`,
+                      borderInlineStart: `1.5px solid ${theme.pillBorderDark}`,
                       borderRadius: 0.75,
-                      marginLeft: 7,
-                      marginRight: 7,
+                      marginInlineStart: 7,
+                      marginInlineEnd: 7,
                     }}
                   />
 

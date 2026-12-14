@@ -28,14 +28,14 @@ export function MobileBackButton({
       {...props}
     >
       <SvgCheveronLeft
-        style={{ width: 30, height: 30, margin: -10, marginLeft: -5 }}
+        style={{ width: 30, height: 30, margin: -10, marginInlineStart: -5 }}
       />
       <Text
         style={{
           ...styles.text,
           fontWeight: 500,
-          marginLeft: 5,
-          marginRight: 5,
+          marginInlineStart: 5,
+          marginInlineEnd: 5,
         }}
       >
         <Trans>Back</Trans>

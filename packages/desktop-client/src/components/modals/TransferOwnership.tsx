@@ -175,7 +175,7 @@ export function TransferOwnership({
           >
             {error && <Text style={{ color: theme.errorText }}>{error}</Text>}
             <Button
-              style={{ marginRight: 10 }}
+              style={{ marginInlineEnd: 10 }}
               onPress={() => dispatch(popModal())}
             >
               <Trans>Cancel</Trans>

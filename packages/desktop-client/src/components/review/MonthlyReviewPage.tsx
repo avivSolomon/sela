@@ -163,7 +163,9 @@ export function MonthlyReviewPage() {
 
   return (
     <Page header={t('Monthly review')}>
-      <View style={{ gap: 20, paddingBottom: 40, maxWidth: 1100 }}>
+      <View
+        style={{ gap: 20, paddingBottom: 40, maxWidth: 1100, flexShrink: 0 }}
+      >
         <GuideLink section="review" />
         <Text style={{ color: theme.pageTextSubdued }}>
           {t(
@@ -222,7 +224,12 @@ export function MonthlyReviewPage() {
                 <ComposedChart data={chartData}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="month" />
-                  <YAxis width={70} />
+                  <YAxis
+                    width={70}
+                    tickFormatter={value =>
+                      Number(value).toLocaleString(locale.code)
+                    }
+                  />
                   <Tooltip
                     formatter={(value, name) => [
                       money(Math.round(Number(value) * 100)),

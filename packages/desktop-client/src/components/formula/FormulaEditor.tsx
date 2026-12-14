@@ -541,7 +541,7 @@ function BadgeMenuButton({
         padding: '7px 8px',
         background: selected ? theme.menuItemBackgroundHover : 'transparent',
         color: theme.pageText,
-        textAlign: 'left',
+        textAlign: 'start',
         fontSize: 13,
         cursor: 'pointer',
       }}

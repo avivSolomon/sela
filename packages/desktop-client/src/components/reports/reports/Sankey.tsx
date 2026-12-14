@@ -199,7 +199,7 @@ function TopNSelector({ value, onChange }: TopNSelectorProps) {
         aria-label={t('Change category limit')}
       >
         <SvgList style={{ width: 12, height: 12 }} />
-        <span style={{ marginLeft: 5 }}>
+        <span style={{ marginInlineStart: 5 }}>
           {t('Show up to {{n}}', { n: displayN(value, t) })}
         </span>
       </Button>
@@ -259,7 +259,7 @@ function CategorySortSelector({ value, onChange }: CategorySortSelectorProps) {
         aria-label={t('Change category sort order')}
       >
         <SvgArrowDown style={{ width: 12, height: 12 }} />
-        <span style={{ marginLeft: 5 }}>{currentLabel}</span>
+        <span style={{ marginInlineStart: 5 }}>{currentLabel}</span>
       </Button>
       <Popover
         triggerRef={triggerRef}
@@ -313,7 +313,7 @@ function LayerSelector({
           direction: translatedDirection,
         })}
       >
-        <span style={{ marginLeft: 5 }}>{layerLabels[value]}</span>
+        <span style={{ marginInlineStart: 5 }}>{layerLabels[value]}</span>
       </Button>
       <Popover
         triggerRef={triggerRef}
@@ -863,8 +863,8 @@ function SankeyInner({ widget }: SankeyInnerProps) {
                 width: 1,
                 height: 28,
                 backgroundColor: theme.pillBorderDark,
-                marginRight: 10,
-                marginLeft: 10,
+                marginInlineEnd: 10,
+                marginInlineStart: 10,
               }}
             />
             <SvgLayers style={{ width: 12, height: 12 }} />
@@ -893,7 +893,7 @@ function SankeyInner({ widget }: SankeyInnerProps) {
           </>
         }
       >
-        <View style={{ marginRight: 4 }}>
+        <View style={{ marginInlineEnd: 4 }}>
           <OptionsButton
             showPercentages={showPercentages}
             onTogglePercentages={() => setShowPercentages(v => !v)}
@@ -1024,7 +1024,7 @@ function SankeyInner({ widget }: SankeyInnerProps) {
                         <strong>View options:</strong>
                       </Paragraph>
                       <Paragraph>
-                        <ul style={{ marginTop: 0, paddingLeft: 20 }}>
+                        <ul style={{ marginTop: 0, paddingInlineStart: 20 }}>
                           <li style={{ marginBottom: 5 }}>
                             <strong>Spent:</strong> Displays actual spending by
                             category from transactions.

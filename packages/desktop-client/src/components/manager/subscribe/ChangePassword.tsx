@@ -92,7 +92,7 @@ export function ChangePassword() {
         buttons={
           <Button
             variant="bare"
-            style={{ fontSize: 15, marginRight: 10 }}
+            style={{ fontSize: 15, marginInlineEnd: 10 }}
             onPress={() => navigate('/')}
           >
             <Trans>Cancel</Trans>

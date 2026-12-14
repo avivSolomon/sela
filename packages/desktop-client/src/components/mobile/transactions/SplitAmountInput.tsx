@@ -56,8 +56,8 @@ export const SplitAmountInput = memo(function SplitAmountInput({
         onFocus={onFocus}
         style={{
           ...styles.smallText,
-          marginRight: 8,
-          textAlign: 'right',
+          marginInlineEnd: 8,
+          textAlign: 'end',
           minWidth: 0,
         }}
         value={value}
@@ -72,7 +72,7 @@ export const SplitAmountInput = memo(function SplitAmountInput({
       focused={focused}
       inputStyle={{
         ...styles.smallText,
-        textAlign: 'right',
+        textAlign: 'end',
         minWidth: 0,
       }}
       onBlur={event => {
@@ -90,7 +90,7 @@ export const SplitAmountInput = memo(function SplitAmountInput({
           onChange?.(nextAmount);
         }
       }}
-      style={{ marginRight: 8 }}
+      style={{ marginInlineEnd: 8 }}
       value={amountToInteger(value)}
       zeroSign={negate ? '-' : '+'}
     />

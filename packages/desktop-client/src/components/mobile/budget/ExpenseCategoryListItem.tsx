@@ -82,7 +82,7 @@ function ExpenseCategoryName({
             style={{
               ...styles.lineClamp(2),
               width: sidebarColumnWidth,
-              textAlign: 'left',
+              textAlign: 'start',
               ...styles.smallText,
             }}
             data-testid="category-name"
@@ -430,8 +430,8 @@ export function ExpenseCategoryListItem({
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
-          paddingLeft: 5,
-          paddingRight: 5,
+          paddingInlineStart: 5,
+          paddingInlineEnd: 5,
           borderBottomWidth: 1,
           opacity: isHidden ? 0.5 : undefined,
           backgroundColor: monthUtils.isCurrentMonth(month)

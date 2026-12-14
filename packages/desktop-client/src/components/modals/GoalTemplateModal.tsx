@@ -162,7 +162,7 @@ export function GoalTemplateModal() {
             </Row>
             <div
               style={{
-                textAlign: 'right',
+                textAlign: 'end',
                 fontSize: '1em',
                 color: theme.pageTextLight,
                 marginTop: 3,

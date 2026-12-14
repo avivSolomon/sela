@@ -218,7 +218,7 @@ export function UnmigrateBudgetAutomationsModal({
             >
               {saving && (
                 <AnimatedLoading
-                  style={{ width: 16, height: 16, marginRight: 6 }}
+                  style={{ width: 16, height: 16, marginInlineEnd: 6 }}
                 />
               )}
               <Trans>Save notes & un-migrate</Trans>

@@ -51,8 +51,8 @@ export function HoldBufferModal({ onSubmit }: HoldBufferModalProps) {
                 autoDecimals={String(hideFraction) !== 'true'}
                 zeroSign="+"
                 style={{
-                  marginLeft: styles.mobileEditingPadding,
-                  marginRight: styles.mobileEditingPadding,
+                  marginInlineStart: styles.mobileEditingPadding,
+                  marginInlineEnd: styles.mobileEditingPadding,
                 }}
                 inputStyle={{
                   height: styles.mobileMinHeight,
@@ -76,8 +76,8 @@ export function HoldBufferModal({ onSubmit }: HoldBufferModalProps) {
               variant="primary"
               style={{
                 height: styles.mobileMinHeight,
-                marginLeft: styles.mobileEditingPadding,
-                marginRight: styles.mobileEditingPadding,
+                marginInlineStart: styles.mobileEditingPadding,
+                marginInlineEnd: styles.mobileEditingPadding,
               }}
               onPress={() => _onSubmit(amount)}
             >

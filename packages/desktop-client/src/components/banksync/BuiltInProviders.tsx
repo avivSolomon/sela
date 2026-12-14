@@ -52,7 +52,7 @@ export function BuiltInProviders({
         style={{ alignSelf: 'flex-start' }}
       >
         {title}
-        <Cheveron width={20} height={20} style={{ marginLeft: 5 }} />
+        <Cheveron width={20} height={20} style={{ marginInlineStart: 5 }} />
       </Button>
     );
   }
@@ -68,7 +68,7 @@ export function BuiltInProviders({
             style={{ alignSelf: 'flex-start' }}
           >
             {title}
-            <Cheveron width={20} height={20} style={{ marginLeft: 5 }} />
+            <Cheveron width={20} height={20} style={{ marginInlineStart: 5 }} />
           </Button>
         ) : (
           title

@@ -148,16 +148,16 @@ function StackedTooltip({
         <div style={{ marginBottom: 10, fontWeight: 'bold' }}>
           {payload[0].payload.date}
         </div>
-        <table style={{ borderSpacing: '15px 0', marginLeft: '-15px' }}>
+        <table style={{ borderSpacing: '15px 0', marginInlineStart: '-15px' }}>
           <thead>
             <tr>
-              <th style={{ textAlign: 'left', paddingLeft: 15 }}>
+              <th style={{ textAlign: 'start', paddingInlineStart: 15 }}>
                 <Trans>Account</Trans>
               </th>
-              <th style={{ textAlign: 'right' }}>
+              <th style={{ textAlign: 'end' }}>
                 <Trans>Value</Trans>
               </th>
-              {showPercentage && <th style={{ textAlign: 'right' }}>%</th>}
+              {showPercentage && <th style={{ textAlign: 'end' }}>%</th>}
             </tr>
           </thead>
           <tbody>
@@ -172,8 +172,8 @@ function StackedTooltip({
                 <tr key={accountId} style={{ color: entry.color }}>
                   <td
                     style={{
-                      textAlign: 'left',
-                      paddingLeft: 15,
+                      textAlign: 'start',
+                      paddingInlineStart: 15,
                       textDecoration:
                         hoveredAccountId === accountId
                           ? 'underline'
@@ -182,7 +182,7 @@ function StackedTooltip({
                   >
                     {accountName}
                   </td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td style={{ textAlign: 'end' }}>
                     <span style={{ color: theme.pageText }}>
                       <FinancialText>
                         {format(value, 'financial')}
@@ -190,7 +190,7 @@ function StackedTooltip({
                     </span>
                   </td>
                   {showPercentage && (
-                    <td style={{ textAlign: 'right' }}>
+                    <td style={{ textAlign: 'end' }}>
                       <span style={{ color: theme.pageText }}>
                         <FinancialText>{percent.toFixed(1)}%</FinancialText>
                       </span>
@@ -205,14 +205,20 @@ function StackedTooltip({
                 borderTop: '1px solid ' + theme.tableBorder,
               }}
             >
-              <td style={{ textAlign: 'left', paddingLeft: 15, paddingTop: 5 }}>
+              <td
+                style={{
+                  textAlign: 'start',
+                  paddingInlineStart: 15,
+                  paddingTop: 5,
+                }}
+              >
                 <Trans>Total</Trans>
               </td>
-              <td style={{ textAlign: 'right', paddingTop: 5 }}>
+              <td style={{ textAlign: 'end', paddingTop: 5 }}>
                 <FinancialText>{format(total, 'financial')}</FinancialText>
               </td>
               {showPercentage && (
-                <td style={{ textAlign: 'right', paddingTop: 5 }}>100.0%</td>
+                <td style={{ textAlign: 'end', paddingTop: 5 }}>100.0%</td>
               )}
             </tr>
           </tbody>

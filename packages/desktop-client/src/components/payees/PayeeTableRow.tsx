@@ -56,7 +56,10 @@ function RuleButton({ ruleCount, focused, onEdit, onClick }: RuleButtonProps) {
         onEdit={onEdit}
         onSelect={onClick}
       >
-        <PayeeRuleCountLabel count={ruleCount} style={{ paddingRight: 5 }} />
+        <PayeeRuleCountLabel
+          count={ruleCount}
+          style={{ paddingInlineEnd: 5 }}
+        />
         <SvgArrowThinRight style={{ width: 8, height: 8 }} />
       </CellButton>
     </Cell>

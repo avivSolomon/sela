@@ -180,7 +180,9 @@ export function DuplicateFileModal({
               </InitialFocus>
             </InlineField>
             {nameError && (
-              <FormError style={{ marginLeft: 150, color: theme.warningText }}>
+              <FormError
+                style={{ marginInlineStart: 150, color: theme.warningText }}
+              >
                 {nameError}
               </FormError>
             )}
@@ -221,7 +223,7 @@ export function DuplicateFileModal({
                   variant={loadingState !== null ? 'bare' : 'primary'}
                   isLoading={loadingState === 'cloud'}
                   style={{
-                    marginLeft: 10,
+                    marginInlineStart: 10,
                   }}
                   onPress={() => handleDuplicate('cloudSync')}
                 >
@@ -239,7 +241,7 @@ export function DuplicateFileModal({
                   }
                   isLoading={loadingState === 'local'}
                   style={{
-                    marginLeft: 10,
+                    marginInlineStart: 10,
                   }}
                   onPress={() => handleDuplicate('localOnly')}
                 >

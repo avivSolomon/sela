@@ -321,8 +321,8 @@ export function BudgetTable(props: BudgetTableProps) {
                   overflowY: 'scroll',
                   overflowAnchor: 'none',
                   flex: 1,
-                  paddingLeft: 5,
-                  paddingRight: 5,
+                  paddingInlineStart: 5,
+                  paddingInlineEnd: 5,
                 }}
               >
                 <View

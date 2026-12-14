@@ -263,8 +263,10 @@ function LockToggle({ style, onToggleSave }: LockToggleProps) {
         )
       }
     >
-      {hover && <SvgLockOpen style={{ ...style, marginRight: 5 }} />}
-      {!hover && <SvgLockClosed style={{ ...style, marginRight: 5 }} />}{' '}
+      {hover && <SvgLockOpen style={{ ...style, marginInlineEnd: 5 }} />}
+      {!hover && (
+        <SvgLockClosed style={{ ...style, marginInlineEnd: 5 }} />
+      )}{' '}
       <Trans>Transfer ownership</Trans>
     </Button>
   );

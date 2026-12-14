@@ -356,7 +356,7 @@ function NetWorthInner({ widget }: NetWorthInnerProps) {
       >
         <View
           style={{
-            textAlign: 'right',
+            textAlign: 'end',
             paddingTop: 20,
           }}
         >
@@ -429,7 +429,7 @@ function IntervalSelector({
         aria-label={t('Change interval')}
       >
         <SvgCalendar style={{ width: 12, height: 12 }} />
-        <span style={{ marginLeft: 5 }}>{currentLabel}</span>
+        <span style={{ marginInlineStart: 5 }}>{currentLabel}</span>
       </Button>
 
       <Popover
@@ -482,7 +482,7 @@ function ModeSelector({
         aria-label={t('Change mode')}
       >
         <SvgChart style={{ width: 12, height: 12 }} />
-        <span style={{ marginLeft: 5 }}>{currentLabel}</span>
+        <span style={{ marginInlineStart: 5 }}>{currentLabel}</span>
       </Button>
 
       <Popover
