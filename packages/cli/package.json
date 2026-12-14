@@ -18,7 +18,6 @@
   "type": "module",
   "imports": {
     "#cache": "./src/cache.ts",
-    "#commands/*": "./src/commands/*.ts",
     "#config": "./src/config.ts",
     "#connection": "./src/connection.ts",
     "#input": "./src/input.ts",
