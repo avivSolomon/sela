@@ -168,8 +168,8 @@ export const styles: CSSProperties = {
   tableContainer: {
     flex: 1,
     border: '1px solid ' + theme.tableBorder,
-    borderTopLeftRadius: 6,
-    borderTopRightRadius: 6,
+    borderStartStartRadius: 6,
+    borderStartEndRadius: 6,
     overflow: 'hidden',
   },
 };

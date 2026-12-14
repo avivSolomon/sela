@@ -3,19 +3,19 @@
   --color-pageBackgroundModalActive: var(--palette-gray700);
   --color-pageBackgroundTopLeft: var(--palette-gray800);
   --color-pageBackgroundBottomRight: var(--palette-gray700);
-  --color-pageBackgroundLineTop: var(--palette-purple300);
+  --color-pageBackgroundLineTop: var(--palette-steel300);
   --color-pageBackgroundLineMid: var(--palette-gray900);
   --color-pageBackgroundLineBottom: var(--palette-gray150);
   --color-pageText: var(--palette-gray100);
   --color-pageTextLight: var(--palette-gray200);
   --color-pageTextSubdued: var(--palette-gray400);
   --color-pageTextDark: var(--palette-gray100);
-  --color-pageTextPositive: var(--palette-purple200);
-  --color-pageTextLink: var(--palette-purple300);
-  --color-pageTextLinkLight: var(--palette-purple300);
+  --color-pageTextPositive: var(--palette-steel200);
+  --color-pageTextLink: var(--palette-steel300);
+  --color-pageTextLinkLight: var(--palette-steel300);
 
   --color-cardBackground: var(--palette-gray800);
-  --color-cardBorder: var(--palette-purple300);
+  --color-cardBorder: var(--palette-steel300);
   --color-cardShadow: var(--palette-gray900);
 
   --color-tableBackground: var(--palette-gray800);
@@ -31,10 +31,10 @@
   --color-tableHeaderText: var(--palette-gray200);
   --color-tableHeaderBackground: var(--palette-gray900);
   --color-tableBorder: var(--palette-gray600);
-  --color-tableBorderSelected: var(--palette-purple400);
-  --color-tableBorderHover: var(--palette-purple300);
+  --color-tableBorderSelected: var(--palette-steel400);
+  --color-tableBorderHover: var(--palette-steel300);
   --color-tableBorderSeparator: var(--palette-gray400);
-  --color-tableRowBackgroundHighlight: var(--palette-purple150);
+  --color-tableRowBackgroundHighlight: var(--palette-steel150);
   --color-tableRowBackgroundHighlightText: var(--palette-gray800);
   --color-tableRowHeaderBackground: var(--palette-gray700);
   --color-tableRowHeaderText: var(--palette-gray150);
@@ -56,11 +56,11 @@
   --color-sidebarItemBackgroundPending: var(--palette-orange200);
   --color-sidebarItemBackgroundPositive: var(--palette-green400);
   --color-sidebarItemBackgroundFailed: var(--palette-red300);
-  --color-sidebarItemAccentSelected: var(--palette-purple200);
+  --color-sidebarItemAccentSelected: var(--palette-steel200);
   --color-sidebarItemBackgroundHover: var(--palette-gray700);
   --color-sidebarItemText: var(--palette-gray100);
   --color-sidebarItemTextUpdated: var(--color-sidebarItemText);
-  --color-sidebarItemTextSelected: var(--palette-purple200);
+  --color-sidebarItemTextSelected: var(--palette-steel200);
   --color-sidebarBudgetName: var(--palette-gray300);
 
   --color-menuBackground: var(--palette-gray700);
@@ -68,38 +68,38 @@
   --color-menuItemBackgroundHover: var(--palette-gray500);
   --color-menuItemText: var(--palette-gray100);
   --color-menuItemTextHover: var(--palette-gray50);
-  --color-menuItemTextSelected: var(--palette-purple400);
-  --color-menuItemTextHeader: var(--palette-purple200);
+  --color-menuItemTextSelected: var(--palette-steel400);
+  --color-menuItemTextHeader: var(--palette-steel200);
   --color-menuBorder: var(--palette-gray800);
-  --color-menuBorderHover: var(--palette-purple300);
-  --color-menuKeybindingText: var(--palette-purple200);
+  --color-menuBorderHover: var(--palette-steel300);
+  --color-menuKeybindingText: var(--palette-steel200);
   --color-menuAutoCompleteBackground: var(--palette-gray600);
   --color-menuAutoCompleteBackgroundHover: var(--palette-gray500);
   --color-menuAutoCompleteText: var(--palette-gray100);
   --color-menuAutoCompleteTextHover: var(--palette-green400);
-  --color-menuAutoCompleteTextHeader: var(--palette-purple200);
+  --color-menuAutoCompleteTextHeader: var(--palette-steel200);
   --color-menuAutoCompleteItemTextHover: var(--palette-gray50);
   --color-menuAutoCompleteItemText: var(--color-menuItemText);
   --color-modalBackground: var(--palette-gray700);
   --color-modalBorder: var(--palette-gray200);
   --color-mobileHeaderBackground: var(--palette-gray900);
-  --color-mobileHeaderText: var(--palette-purple200);
+  --color-mobileHeaderText: var(--palette-steel200);
   --color-mobileHeaderTextSubdued: var(--palette-gray200);
   --color-mobileHeaderTextHover: rgba(200, 200, 200, 0.15);
   --color-mobilePageBackground: var(--palette-gray900);
   --color-mobileNavBackground: var(--palette-gray600);
   --color-mobileNavItem: var(--palette-gray150);
-  --color-mobileNavItemSelected: var(--palette-purple200);
+  --color-mobileNavItemSelected: var(--palette-steel200);
   --color-mobileAccountShadow: var(--color-cardShadow);
   --color-mobileAccountText: var(--palette-blue800);
-  --color-mobileTransactionSelected: var(--palette-purple300);
+  --color-mobileTransactionSelected: var(--palette-steel300);
 
   --color-mobileViewTheme: var(--color-mobileHeaderBackground);
-  --color-mobileConfigServerViewTheme: var(--palette-purple500);
+  --color-mobileConfigServerViewTheme: var(--palette-steel500);
 
-  --color-markdownNormal: var(--palette-purple700);
-  --color-markdownDark: var(--palette-purple500);
-  --color-markdownLight: var(--palette-purple800);
+  --color-markdownNormal: var(--palette-steel700);
+  --color-markdownDark: var(--palette-steel500);
+  --color-markdownLight: var(--palette-steel800);
 
   --color-buttonMenuText: var(--palette-gray200);
   --color-buttonMenuTextHover: var(--color-buttonMenuText);
@@ -114,7 +114,7 @@
 
   --color-buttonPrimaryText: var(--palette-white);
   --color-buttonPrimaryTextHover: var(--color-buttonPrimaryText);
-  --color-buttonPrimaryBackground: var(--palette-purple300);
+  --color-buttonPrimaryBackground: var(--palette-steel300);
   --color-buttonPrimaryBackgroundHover: var(--color-buttonPrimaryBackground);
   --color-buttonPrimaryBorder: var(--color-buttonPrimaryBackground);
   --color-buttonPrimaryShadow: rgba(0, 0, 0, 0.6);
@@ -131,7 +131,7 @@
   --color-buttonNormalBorder: var(--palette-gray300);
   --color-buttonNormalShadow: rgba(0, 0, 0, 0.4);
   --color-buttonNormalSelectedText: var(--palette-white);
-  --color-buttonNormalSelectedBackground: var(--palette-purple500);
+  --color-buttonNormalSelectedBackground: var(--palette-steel500);
   --color-buttonNormalDisabledText: var(--palette-gray400);
   --color-buttonNormalDisabledBackground: var(--palette-gray700);
   --color-buttonNormalDisabledBorder: var(--palette-gray500);
@@ -143,7 +143,7 @@
   --color-calendarSelectedBackground: var(
     --color-buttonNormalSelectedBackground
   );
-  --color-datePickerRangeBackground: var(--palette-purple600);
+  --color-datePickerRangeBackground: var(--palette-steel600);
 
   --color-buttonBareText: var(--color-pageText);
   --color-buttonBareTextHover: var(--color-pageText);
@@ -173,42 +173,42 @@
   --color-errorTextDarker: var(--color-errorTextDark);
   --color-errorTextMenu: var(--palette-red200);
   --color-errorBorder: var(--palette-red500);
-  --color-upcomingBackground: var(--palette-purple800);
-  --color-upcomingText: var(--palette-purple200);
+  --color-upcomingBackground: var(--palette-steel800);
+  --color-upcomingText: var(--palette-steel200);
   --color-upcomingBorder: var(--color-tableBorder);
 
-  --color-formLabelText: var(--palette-purple150);
+  --color-formLabelText: var(--palette-steel150);
   --color-formLabelBackground: var(--palette-blue900);
   --color-formInputBackground: var(--palette-gray800);
   --color-formInputBackgroundSelected: var(--palette-gray700);
-  --color-formInputBackgroundSelection: var(--palette-purple400);
+  --color-formInputBackgroundSelection: var(--palette-steel400);
   --color-formInputBorder: var(--palette-gray600);
   --color-formInputTextReadOnlySelection: var(--palette-gray800);
-  --color-formInputBorderSelected: var(--palette-purple300);
+  --color-formInputBorderSelected: var(--palette-steel300);
   --color-formInputText: var(--palette-gray150);
   --color-formInputTextSelected: var(--palette-black);
   --color-formInputTextPlaceholder: var(--palette-gray150);
   --color-formInputTextPlaceholderSelected: var(--palette-gray100);
   --color-formInputTextSelection: var(--palette-gray800);
-  --color-formInputShadowSelected: var(--palette-purple400);
-  --color-formInputTextHighlight: var(--palette-purple200);
+  --color-formInputShadowSelected: var(--palette-steel400);
+  --color-formInputTextHighlight: var(--palette-steel200);
   --color-checkboxText: var(--color-tableText);
-  --color-checkboxBackgroundSelected: var(--palette-purple300);
-  --color-checkboxBorderSelected: var(--palette-purple300);
-  --color-checkboxShadowSelected: var(--palette-purple500);
+  --color-checkboxBackgroundSelected: var(--palette-steel300);
+  --color-checkboxBorderSelected: var(--palette-steel300);
+  --color-checkboxShadowSelected: var(--palette-steel500);
   --color-checkboxToggleBackground: var(--palette-gray400);
-  --color-checkboxToggleBackgroundSelected: var(--palette-purple300);
+  --color-checkboxToggleBackgroundSelected: var(--palette-steel300);
   --color-checkboxToggleDisabled: var(--palette-gray700);
 
   --color-pillBackground: var(--palette-gray500);
   --color-pillBackgroundLight: var(--palette-gray900);
   --color-pillText: var(--palette-gray200);
-  --color-pillTextHighlighted: var(--palette-purple200);
+  --color-pillTextHighlighted: var(--palette-steel200);
   --color-pillBorder: var(--palette-gray500);
   --color-pillBorderDark: var(--color-pillBorder);
-  --color-pillBackgroundSelected: var(--palette-purple600);
+  --color-pillBackgroundSelected: var(--palette-steel600);
   --color-pillTextSelected: var(--palette-gray150);
-  --color-pillBorderSelected: var(--palette-purple300);
+  --color-pillBorderSelected: var(--palette-steel300);
   --color-pillTextSubdued: var(--palette-gray500);
 
   --color-reportsRed: var(--palette-red300);
@@ -222,10 +222,10 @@
   --color-reportsNumberNeutral: var(--color-numberNeutral);
   --color-reportsChartFill: var(--color-reportsNumberPositive);
 
-  --color-noteTagBackground: var(--palette-purple800);
-  --color-noteTagBackgroundHover: var(--palette-purple600);
-  --color-noteTagDefault: var(--palette-purple700);
-  --color-noteTagText: var(--palette-purple100);
+  --color-noteTagBackground: var(--palette-steel800);
+  --color-noteTagBackgroundHover: var(--palette-steel600);
+  --color-noteTagDefault: var(--palette-steel700);
+  --color-noteTagText: var(--palette-steel100);
 
   --color-budgetOtherMonth: var(--palette-gray700);
   --color-budgetCurrentMonth: var(--color-tableBackground);
@@ -233,8 +233,8 @@
   --color-budgetHeaderCurrentMonth: var(--color-tableHeaderBackground);
 
   --color-floatingActionBarBackground: var(--palette-gray900);
-  --color-floatingActionBarBorder: var(--palette-purple300);
-  --color-floatingActionBarText: var(--palette-purple200);
+  --color-floatingActionBarBorder: var(--palette-steel300);
+  --color-floatingActionBarText: var(--palette-steel200);
 
   --color-tooltipText: var(--palette-gray100);
   --color-tooltipBackground: var(--palette-gray800);

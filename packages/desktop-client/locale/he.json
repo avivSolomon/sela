@@ -3078,8 +3078,8 @@
   "To cover a red balance, move money to it from another category: click the balance and choose where from.": "כדי לכסות יתרה אדומה, מעבירים אליה כסף מקטגוריה אחרת: לוחצים על היתרה ובוחרים מאיפה.",
   "To try things without touching real data, use \"Create a demo budget\" on the files screen.": "כדי לנסות בלי לגעת בנתונים אמיתיים, השתמשו ב\"יצירת תקציב לדוגמה\" במסך הקבצים.",
   "Transactions come from a bank file or are added by hand, each with a category. That is how the budget knows what was spent.": "התנועות מגיעות מקובץ של הבנק או מוזנות ידנית, כל אחת עם קטגוריה. כך התקציב יודע על מה הוצא כסף.",
-  "What you need to know to run the budget in Sela, in short. Every page can open its own subject from \"Help\".": "מה שצריך לדעת כדי לנהל את התקציב בסלע, בקצרה. מכל עמוד אפשר לפתוח את הנושא שלו מתוך \"עזרה\".",
   "When a category turns red: move money to it from another category right away.": "כשקטגוריה נצבעת באדום: מעבירים אליה כסף מקטגוריה אחרת מיד.",
   "Who you paid, or who paid you.": "למי שילמתם, או מי ששילם לכם.",
-  "With \"Record the transaction automatically\" it is entered in the account on its date. Without it, Sela waits for the matching transaction from the bank file and links them.": "עם \"רישום אוטומטי של התנועה\" היא נרשמת בחשבון במועד שלה. בלי זה, סלע ממתין לתנועה התואמת מקובץ הבנק ומחבר ביניהן."
+  "With \"Record the transaction automatically\" it is entered in the account on its date. Without it, Sela waits for the matching transaction from the bank file and links them.": "עם \"רישום אוטומטי של התנועה\" היא נרשמת בחשבון במועד שלה. בלי זה, סלע ממתין לתנועה התואמת מקובץ הבנק ומחבר ביניהן.",
+  "What you need to know to run the budget in Sela, in short. On a computer, \"Help\" opens the subject of the page you are on; on a phone, the guide is in the menu.": "מה שצריך לדעת כדי לנהל את התקציב בסלע, בקצרה. במחשב, \"עזרה\" פותח את הנושא של העמוד שבו אתם נמצאים; בטלפון, המדריך נמצא בתפריט."
 }

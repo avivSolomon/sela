@@ -201,13 +201,13 @@ export const MonthPicker = ({
                   }),
                 ...((idx === firstSelectedIndex ||
                   (idx === hoverId && !selected)) && {
-                  borderTopLeftRadius: 2,
-                  borderBottomLeftRadius: 2,
+                  borderStartStartRadius: 2,
+                  borderEndStartRadius: 2,
                 }),
                 ...((idx === lastSelectedIndex ||
                   (idx === lastHoverId && !selected)) && {
-                  borderTopRightRadius: 2,
-                  borderBottomRightRadius: 2,
+                  borderStartEndRadius: 2,
+                  borderEndEndRadius: 2,
                 }),
                 ...(current && { fontWeight: 'bold' }),
               }}

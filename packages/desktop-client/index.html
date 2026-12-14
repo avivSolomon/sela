@@ -73,6 +73,37 @@
         outline: none;
       }
 
+      /* Sela: chart drawings (axes, ticks, labels) are laid out left to right
+         in every language; in a right-to-left page SVG text would flip its
+         anchor and draw axis numbers over the chart. Tooltips and legends
+         hold Hebrew text, so they keep the page direction. */
+      .recharts-wrapper {
+        direction: ltr;
+      }
+      [dir='rtl'] .recharts-wrapper .recharts-tooltip-wrapper,
+      [dir='rtl'] .recharts-wrapper .recharts-legend-wrapper {
+        direction: rtl;
+      }
+
+      /* Sela: icons that point left or right mean back/forward, previous/next
+         or "goes to"; in a right-to-left page they are mirrored. Matched by
+         the drawing of each icon (the icons are generated files). The
+         "scale" property composes with a rotation set inline, so a chevron
+         that turns down when a list opens still works. */
+      [dir='rtl'] svg:has(> path[d^='M7.05 9.293 6.343 10 12 15.657']),
+      [dir='rtl'] svg:has(> path[d^='m12.95 10.707.707-.707L8 4.343']),
+      [dir='rtl'] svg:has(> path[d^='m3.828 9 6.071-6.071-1.414-1.4']),
+      [dir='rtl'] svg:has(> path[d^='m16.172 9-6.071-6.071 1.414-1.']),
+      [dir='rtl'] svg:has(> path[d^='M10 7H2v6h8v5l8-8-8-8z']),
+      [dir='rtl'] svg:has(> path[d^='M10.416 12a2.64 2.64 0 0 1 .77']),
+      [dir='rtl'] svg:has(> path[d^='M13.584 12a2.64 2.64 0 0 1-.77']),
+      [dir='rtl'] svg:has(> path[d^='M.25 12a2.64 2.64 0 0 1 .775-1']),
+      [dir='rtl'] svg:has(> path[d^='M4.092 3.658 1.267 6.484l.708.']),
+      [dir='rtl'] svg:has(> path[d^='M63.004.003a3 3 0 0 0-1.875 5.']),
+      [dir='rtl'] svg:has(> path[d^='M30.256 48.614a3.14 3.14 0 0 0']) {
+        scale: -1 1;
+      }
+
       input,
       textarea {
         font-size: 1em;
