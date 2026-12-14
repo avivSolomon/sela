@@ -2906,7 +2906,6 @@
   "Expected recurring transactions": "תנועות קבועות צפויות",
   "Fix the errors in the mortgage details before connecting.": "תקנו את השגיאות בפרטי המשכנתא לפני החיבור.",
   "From Last Month:": "מהחודש הקודם:",
-  "If the prime or the CPI changed, press \"Update\" from time to time so the amount stays accurate.": "אם הפריים או המדד השתנו, לחצו מדי פעם על \"עדכון\" כדי שהסכום יישאר מדויק.",
   "Includes {{amount}} expected from recurring transactions": "כולל {{amount}} צפויים מתנועות קבועות",
   "Load the connected mix": "טעינת התמהיל המחובר",
   "Loading…": "טוען…",
@@ -2944,5 +2943,8 @@
   "To see how much was already paid, enter the month of the first payment above (under \"Affordability and payoff\").": "כדי לראות כמה כבר שולם, הזינו למעלה את חודש התשלום הראשון (בחלק \"יכולת החזר ומועד סילוק\").",
   "Update the mortgage payment in the budget": "עדכון תשלום המשכנתא בתקציב",
   "What happened in every month: how much came in, how much went out, where the budget was overspent, and how the accounts got to where they are today.": "מה קרה בכל חודש: כמה נכנס, כמה יצא, איפה הייתה חריגה מהתקציב, ואיך החשבונות הגיעו למצב של היום.",
-  "Where the mortgage stands today": "המשכנתא נכון להיום"
+  "Where the mortgage stands today": "המשכנתא נכון להיום",
+  "Create a demo budget": "יצירת תקציב לדוגמה",
+  "Updated automatically for this month: {{amount}}, of which interest {{interest}} and principal {{principal}}.": "עודכן אוטומטית לחודש הנוכחי: {{amount}}, מתוכם ריבית {{interest}} וקרן {{principal}}.",
+  "The amounts are brought up to date every month when you open this page. If the prime or the CPI changed, update the mix and press \"Update\".": "הסכומים מתעדכנים לחודש הנוכחי בכל פעם שפותחים את העמוד. אם הפריים או המדד השתנו, עדכנו את התמהיל ולחצו על \"עדכון\"."
 }

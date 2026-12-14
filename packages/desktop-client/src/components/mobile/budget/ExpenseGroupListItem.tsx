@@ -19,9 +19,11 @@ import type {
 import { css } from '@emotion/css';
 import { AutoTextSize } from 'auto-text-size';
 
+import { makeBalanceAmountStyle } from '#components/budget/util';
 import { PrivacyFilter } from '#components/PrivacyFilter';
 import { CellValue } from '#components/spreadsheet/CellValue';
 import { useFormat } from '#hooks/useFormat';
+import { useScheduledGroupProjection } from '#hooks/useScheduledProjection';
 import { useSyncedPref } from '#hooks/useSyncedPref';
 import { envelopeBudget, trackingBudget } from '#spreadsheet/bindings';
 
@@ -161,6 +163,7 @@ export function ExpenseGroupHeader({
         show3Columns={show3Columns}
       />
       <ExpenseGroupCells
+        month={month}
         group={categoryGroup}
         show3Columns={show3Columns}
         showBudgetedColumn={showBudgetedColumn}
@@ -270,17 +273,22 @@ function ExpenseGroupName({
 
 type ExpenseGroupCellsProps = {
   group: CategoryGroupEntity;
+  month: string;
   show3Columns: boolean;
   showBudgetedColumn: boolean;
 };
 
 function ExpenseGroupCells({
   group,
+  month,
   show3Columns,
   showBudgetedColumn,
 }: ExpenseGroupCellsProps) {
   const [budgetType = 'envelope'] = useSyncedPref('budgetType');
   const format = useFormat();
+  // Sela: recurring transactions still to come in this group
+  const projection = useScheduledGroupProjection(group.id, month);
+  const projectedStyle: CSSProperties = { fontStyle: 'italic' };
 
   const columnWidth = getColumnWidth({ show3Columns });
 
@@ -353,7 +361,39 @@ function ExpenseGroupCells({
           binding={spent}
           type="financial"
         >
-          {({ type, value }) => (
+          {({ type, value: posted }) => {
+            const value = (posted ?? 0) + (projection?.expected ?? 0);
+            return (
+              <View>
+                <PrivacyFilter>
+                  <AutoTextSize
+                    key={value}
+                    as={Text}
+                    minFontSizePx={6}
+                    maxFontSizePx={12}
+                    mode="oneline"
+                    style={{
+                      ...amountStyle,
+                      ...(projection?.expected
+                        ? { ...projectedStyle, color: theme.upcomingText }
+                        : {}),
+                    }}
+                  >
+                    {format(value, type)}
+                  </AutoTextSize>
+                </PrivacyFilter>
+              </View>
+            );
+          }}
+        </CellValue>
+      </View>
+      <CellValue<'envelope-budget' | 'tracking-budget', 'group-leftover'>
+        binding={balance}
+        type="financial"
+      >
+        {({ type, value: actual }) => {
+          const value = projection ? projection.projected : actual;
+          return (
             <View>
               <PrivacyFilter>
                 <AutoTextSize
@@ -362,35 +402,19 @@ function ExpenseGroupCells({
                   minFontSizePx={6}
                   maxFontSizePx={12}
                   mode="oneline"
-                  style={amountStyle}
+                  style={{
+                    ...amountStyle,
+                    ...(projection
+                      ? { ...projectedStyle, ...makeBalanceAmountStyle(value) }
+                      : {}),
+                  }}
                 >
                   {format(value, type)}
                 </AutoTextSize>
               </PrivacyFilter>
             </View>
-          )}
-        </CellValue>
-      </View>
-      <CellValue<'envelope-budget' | 'tracking-budget', 'group-leftover'>
-        binding={balance}
-        type="financial"
-      >
-        {({ type, value }) => (
-          <View>
-            <PrivacyFilter>
-              <AutoTextSize
-                key={value}
-                as={Text}
-                minFontSizePx={6}
-                maxFontSizePx={12}
-                mode="oneline"
-                style={amountStyle}
-              >
-                {format(value, type)}
-              </AutoTextSize>
-            </PrivacyFilter>
-          </View>
-        )}
+          );
+        }}
       </CellValue>
     </View>
   );

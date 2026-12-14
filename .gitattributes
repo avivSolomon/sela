@@ -11,6 +11,12 @@
 *.ts text eol=lf
 *.sh text eol=lf
 *.tsx text eol=lf
+*.mts text eol=lf
+# Sela: files that tools rewrite with LF (vitest snapshots, oxfmt, i18n), so
+# Windows checkouts do not show them as changed after every test run
+*.snap text eol=lf
+*.json text eol=lf
+*.md text eol=lf
 
 **/bin/* text eol=lf
 

@@ -34,7 +34,10 @@ import type { SheetCellProps } from '#components/table';
 import { useCategoryScheduleGoalTemplateIndicator } from '#hooks/useCategoryScheduleGoalTemplateIndicator';
 import { useFormat } from '#hooks/useFormat';
 import { useNavigate } from '#hooks/useNavigate';
-import { useScheduledProjection } from '#hooks/useScheduledProjection';
+import {
+  useScheduledGroupProjection,
+  useScheduledProjection,
+} from '#hooks/useScheduledProjection';
 import { useSheetValue } from '#hooks/useSheetValue';
 import { useUndo } from '#hooks/useUndo';
 import type { Binding, SheetFields } from '#spreadsheet';
@@ -147,6 +150,75 @@ export const GroupMonth = memo(function GroupMonth({
   group,
 }: CategoryGroupMonthProps) {
   const { id } = group;
+  const format = useFormat();
+  // Sela: recurring transactions still to come in this group
+  const projection = useScheduledGroupProjection(id, month);
+  const projectionTitle = projection
+    ? t('Includes {{amount}} expected from recurring transactions', {
+        amount: format(projection.expected, 'financial'),
+      })
+    : undefined;
+
+  if (projection && !group.is_income) {
+    const cell = {
+      fontWeight: 600,
+      fontStyle: 'italic',
+      ...styles.tnum,
+    } as const;
+    return (
+      <View
+        style={{
+          flex: 1,
+          flexDirection: 'row',
+          backgroundColor: monthUtils.isCurrentMonth(month)
+            ? theme.budgetHeaderCurrentMonth
+            : theme.budgetHeaderOtherMonth,
+        }}
+      >
+        <TrackingSheetCell
+          name="budgeted"
+          width="flex"
+          textAlign="right"
+          style={{ fontWeight: 600, ...styles.tnum }}
+          valueProps={{
+            binding: trackingBudget.groupBudgeted(id),
+            type: 'financial',
+          }}
+        />
+        <Field name="spent" width="flex" style={{ textAlign: 'right' }}>
+          <TrackingCellValue
+            binding={trackingBudget.groupSumAmount(id)}
+            type="financial"
+          >
+            {props => (
+              <span title={projectionTitle}>
+                <CellValueText
+                  {...props}
+                  value={(props.value ?? 0) + projection.expected}
+                  className={css({ ...cell, color: theme.upcomingText })}
+                />
+              </span>
+            )}
+          </TrackingCellValue>
+        </Field>
+        <Field
+          name="balance"
+          width="flex"
+          style={{
+            textAlign: 'right',
+            paddingRight: styles.monthRightPadding,
+          }}
+        >
+          <Text
+            title={projectionTitle}
+            style={{ ...cell, ...makeBalanceAmountStyle(projection.projected) }}
+          >
+            {format(projection.projected, 'financial')}
+          </Text>
+        </Field>
+      </View>
+    );
+  }
 
   return (
     <View
